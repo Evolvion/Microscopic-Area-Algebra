@@ -1,0 +1,305 @@
+\section{A uniform bound for the specified packet}\label{app:packet}
+
+We prove \eqref{cert:bounds}. First we bound the error from
+both stationary displacements for a general standing wave.
+Then we control the crossing by moments of its free energy.
+Only the last step uses the specified bump.
+
+Write $u=h(0)$, $\dot h(0)=0$ and
+\[
+ \mathcal E=\|\nabla u\|_2^2=32\epsilon M,\qquad
+ a=\frac{\|u\|_2}{\sqrt{\mathcal E}},\quad
+ b=\frac{\|\partial_n u\|_2}{\sqrt{\mathcal E}} .
+\]
+Here $n$ points along the scan. Use $w=|y|$, $z=n\cdot y$
+in global coordinates, and set
+\[
+ X=\frac{\|z\nabla u\|_2}{\sqrt{\mathcal E}},\qquad
+ Y=\frac{\|w\nabla u\|_2}{\sqrt{\mathcal E}} .
+\]
+For any spatial weight $F$ let
+\[
+ W_F=\frac{\int F(|\dot h|^2+|\nabla h|^2)}{\mathcal E},
+ \qquad U_F=\frac{\int F|h|^2}{\mathcal E}.
+\]
+In particular $W_1=1$. Assume $u$ is smooth, even under
+inversion and supported in $w\le\rho\le 1/4$.
+
+\subsection{Surface terms for a standing wave}
+
+Let $N$ be the clipped unit lapse at the translated center.
+For the stationary area we claim
+\begin{equation}\label{cert:rim}
+     0\le W_N-d_y/M\le \tfrac32(2a+3a^2).
+\end{equation}
+On the unit rim let $\nu$ be the outward normal,
+$\sigma=h_{\nu\nu}$ and $j=h_{\nu,\mathrm{tan}}$.
+Write $L=\ell(\ell+1)$, with sums over $\ell\ge2$ including
+all multiplicities. In an orthonormal harmonic basis the
+exact difference is
+\begin{equation}\label{cert:surface}
+\begin{aligned}
+ \mathcal E W_N-32\epsilon d_y
+  ={}&\int_{S^2}(\sigma^2+2|j|^2)\\
+   &-\sum\frac{|(\sigma-\operatorname{div} j)_{\ell m}|^2}{L-2}
+     +\sum\frac{|\dot\sigma_{\ell m}|^2}{\ell(\ell-1)} .
+\end{aligned}
+\end{equation}
+Here all traces and angular derivatives refer to the
+translated sphere.
+
+For clarity, the coordinate sphere and coordinate time slice
+give the first term on the right, with the volume restored at
+second order. Indeed in transverse traceless gauge
+\[
+ \mathcal R_2(h)=\tfrac12\Delta |h|^2
+ -\tfrac14|\nabla h|^2
+ -\tfrac12\partial_i\partial_j(h_{ik}h_{jk}).
+\]
+Here are the cancellations in the constraint calculation
+of \eqref{scan:ibp}, cf.~\cite[Appendix~B]{Reconstruction}.
+Put $H=|h|^2$, $B_{ij}=h_{ik}h_{jk}$ and let $h_T$ have
+both indices tangential. Since the interior Hessian of
+$N$ is $-I$ and its outer derivative is $-1$,
+\[
+ \begin{aligned}
+ \int N\Delta H&=-3\int H+\int_{S^2}H,\\
+ \int N\partial_i\partial_j B_{ij}
+      &=-\int H+\int_{S^2}B_{\nu\nu}.
+ \end{aligned}
+\]
+The two divergences in $4\int N\mathcal R_2$ thus cancel
+the volume term $4\int H$. Including the surface determinant
+leaves the integrand
+\[
+ 2(H-B_{\nu\nu})+\sigma^2-2|h_T|^2
+       =\sigma^2+2|j|^2 .
+\]
+In the spatial shift the variation of mean curvature is
+$-\partial_\nu\sigma/2-\sigma-\operatorname{div}j$.
+The radial divergence equation
+$\partial_\nu\sigma+3\sigma+\operatorname{div}j=0$
+reduces this to $(\sigma-\operatorname{div}j)/2$.
+The temporal source is $-\dot\sigma/2$. A source $f/2$
+and Hessian $\lambda$ contribute $-f^2/(8\lambda)$ to
+the stationary value of $A-2V_{\rm geom}$. With the
+factor eight and the opposite Hessian signs in
+Section~\ref{sec:packets} this gives \eqref{cert:surface}.
+
+In the middle term use normalized gradient harmonics.
+For each mode with gradient coefficient $j_{\ell m}$,
+\[
+ \frac{|\sigma_{\ell m}+\sqrt L j_{\ell m}|^2}{L-2}
+ \le\frac{1+L/2}{L-2}(|\sigma_{\ell m}|^2+2|j_{\ell m}|^2).
+\]
+The prefactor is at most one. For the last term set
+$D=\sqrt{-\Delta}$ and
+$p=-\sin(tD)D^{-1}\operatorname{curl}u$, with curl on the
+first index. On transverse traceless tensors this curl
+preserves symmetry and has square $D^2$, as seen on each
+transverse plane in Fourier space. Thus
+$\dot h=\operatorname{curl}p$, and
+\[
+ \dot\sigma=\operatorname{div}_{S^2}((p\nu)\times\nu).
+\]
+Indeed differentiating either normal gives zero in the
+contraction by symmetry and antisymmetry. Since
+$L/[\ell(\ell-1)]\le3$, the last sum in \eqref{cert:surface}
+is bounded by $3\int|p_{\nu,\mathrm{tan}}|^2\le
+\tfrac32\int|p|^2$ on the rim.
+
+For the pair $G=(h,p)$ one has
+$\|G\|_2=\|u\|_2$, $\|\nabla G\|_2=\|\nabla u\|_2$ globally.
+Integrating the divergence of $|G|^2$ times the position
+relative to the center of the unit ball gives
+\[
+ \int_{S^2}|G|^2\le3\|G\|_2^2+2\|G\|_2\|\nabla G\|_2 .
+\]
+Together these bounds prove \eqref{cert:rim}.
+
+\subsection{Moments through the crossing}
+
+For a fixed smooth weight, two time derivatives and the wave
+equation give
+\[
+\begin{aligned}
+ \mathcal E W_F''={}&\int(\Delta F)(|\dot h|^2-|\nabla h|^2)\\
+ &+2\int(\partial_i\partial_j F)\,\partial_i h:\partial_j h .
+\end{aligned}
+\]
+All first time derivatives of these moments vanish initially.
+We obtain
+\begin{equation}\label{cert:moments}
+\begin{aligned}
+ W_{z^2}&\le X^2+t^2 b^2,\\
+ W_{w^2}&=Y^2+t^2+2(U_1-a^2),\\
+ W_{(w^2-t^2)^2}
+ &\le(\rho^2+4t^2)Y^2+4(\rho^2+2\rho|t|)a^2 .
+\end{aligned}
+\end{equation}
+For the first line $W_{z^2}''=U_1''+
+4\|\partial_n h\|_2^2/\mathcal E$. Using $h=\cos(tD)u$,
+the difference $X^2+t^2b^2-W_{z^2}$ equals
+\[
+ \frac1{\mathcal E}\int
+ \left(1-\frac{(n\cdot\xi)^2}{|\xi|^2}\right)
+     \sin^2(t|\xi|)|\widehat u(\xi)|^2\,d^3\xi
+\]
+in the unitary Fourier convention. For the second,
+$W_{w^2}''=2+2U_1''$.
+For the third keep the nonnegative remainder
+\[
+ T=\mathcal E^{-1}\int
+          (w^2|\nabla h|^2-|y\cdot\nabla h|^2) .
+\]
+Since $\Delta w^4=20w^2$ and
+$\mathcal E U_{w^2}''=2\int w^2(|\dot h|^2-|\nabla h|^2)
++6\int |h|^2$, the identity reads
+\[
+ W_{w^4}''=12 W_{w^2}+4U_{w^2}''-24U_1-16T .
+\]
+Substituting the second line cancels $U_1$ exactly.
+Dropping $-16T$, integrating twice and
+subtracting $2t^2W_{w^2}-t^4$ gives the upper bound
+\[
+ W_{w^4}(0)+4t^2Y^2+4(U_{w^2}-t^2U_1)
+\]
+after dropping nonpositive terms. Use finite propagation
+$w\le\rho+|t|$ and $U_1\le a^2$.
+
+For $s\le0$ the two lapses to compare are
+$(c+Z)_+$ and $c_+$ with
+\[
+ c=-s-(s^2+t^2)/2,\qquad Z=(1+s)z-(w^2-t^2)/2.
+\]
+The difference lies between $-(-Z)_+$ and $Z_+$.
+The absolute value of the mean difference is bounded by
+$(\sqrt{W_{Z^2}}+|W_Z|)/2$. The terms odd in $z$ with
+radial coefficients vanish by inversion. For $s\ge0$ the
+target vanishes and the lapse decreases with $s$ on the
+support, so the estimate at $s=0$ suffices. Hence
+\begin{equation}\label{cert:profile}
+\begin{aligned}
+ |W_N-K|&\le\tfrac12\sqrt{P}+\tfrac14Y^2+\tfrac12a^2,\\
+ P&=X^2+b^2/16+(\rho^2/4+1/16)Y^2\\
+  &\hspace{12mm}+(\rho^2+\rho/2)a^2 .
+\end{aligned}
+\end{equation}
+
+\subsection{Explicit data and arithmetic}
+
+Normalize $A(y)=\chi(y/\rho)$ to $\|A\|_2=1$.
+We establish the bounds
+\begin{equation}\label{cert:inputs}
+\begin{aligned}
+ a&\le1/k,\qquad b\le3/(k\rho),\\
+ X&\le0.23\rho,\qquad Y\le0.38\rho,\qquad
+ \|\Delta u\|_2<1.04 k\sqrt{\mathcal E}.
+\end{aligned}
+\end{equation}
+The envelope estimates used below are
+\[
+\begin{aligned}
+ \|D^j A\|_2&\le(8/\rho)^j\quad(1\le j\le6),\\
+ \|\partial_n A\|_2&\le 2.75/\rho,\quad
+ \|zA\|_2\le0.19\rho,\quad\|w A\|_2\le0.33\rho .
+\end{aligned}
+\]
+To see this, $\|w\chi_0\|_2^2/\|\chi_0\|_2^2=3/29$ and,
+writing $\mathrm B$ for the beta function,
+\[
+ \frac{\|D^j\chi_0\|_2^2}{\|\chi_0\|_2^2}
+ =4^j\left(\frac{6!}{(6-j)!}\right)^2
+    \frac{\mathrm B(j+3/2,13-2j)}{\mathrm B(3/2,13)} .
+\]
+In $x=w^2$ the radial operator satisfies
+$x^{1/2}(\Delta/4)^j=\partial_x^j x^{j+1/2}\partial_x^j$.
+Integration by parts gives the formula since the first six
+traces, of orders zero through five, vanish at $x=1$.
+Convolution increases the first spatial moment norm by at
+most $10^{-3}\|\chi_0\|_2$ and decreases the norm by at most
+$10^{-3}\|\nabla\chi_0\|_2<0.005\|\chi_0\|_2$.
+It contracts each derivative norm. Include the dilation
+$1.001$ and use isotropy for each directional norm.
+
+Write $C=\cos(kv\cdot y)$, $S=\sin(kv\cdot y)$ and
+$u=\Pi(e AC)$. For any real scalar or vector $F$,
+\[
+ |2\|FC\|_2^2-\|F\|_2^2|
+ \le\|F\|_2\|\partial_v F\|_2/k
+\]
+by integration by parts, and likewise for $S$. Since
+$k\rho\ge2000$, apply this to $A,\partial_n A,zA,yA$.
+For the last two functions $\|\partial_v(zA)\|_2\le2.75$
+and $\|\partial_v(yA)\|_2\le3.75$ by support, isotropy and
+$v\perp n$. This gives
+\[
+\begin{aligned}
+ \|AC\|_2&>0.70,\quad\|C\partial_n A\|_2<1.96/\rho,\\
+ \|zAS\|_2&<0.135\rho,\qquad\|yAS\|_2<0.235\rho .
+\end{aligned}
+\]
+
+In Fourier space $\Pi(\xi)=|\xi|^4 Q_\xi$ with $Q_\xi$
+the orthogonal projection to the transverse traceless plane.
+For $\theta=\xi/|\xi|$,
+\[
+ |Q_\xi e|^2=1-2|e\theta|^2+\tfrac12(\theta\cdot e\theta)^2
+       \ge(v\cdot\theta)^2
+\]
+since $2e^2=I-vv^{\mathsf T}$. Consequently
+\[
+ \sqrt{\mathcal E}\ge\|\partial_v^5(AC)\|_2
+                  \ge k^5\|AC\|_2 .
+\]
+For the second inequality, integration by parts gives
+\[
+ \|\partial_v(AC)\|_2^2=k^2\|AC\|_2^2+\|C\partial_v A\|_2^2 .
+\]
+Apply Jensen's inequality to the fifth power of the squared
+longitudinal frequency. Also $|Q_\xi e|\le1$, so H\"older
+gives $\|u\|_2\le\mathcal E^{2/5}\|AC\|_2^{1/5}$.
+This proves the bound on $a$.
+
+Set $d=8/(k\rho)\le0.004$, $R_j=(1+d)^j-1$.
+At $\xi=\pm kv+\xi'$ the difference of $|\xi|^j$ from
+$k^j$ is bounded in modulus by $(k+|\xi'|)^j-k^j$.
+Expand this polynomial at each of the two carriers and
+use the envelope derivative bounds. Then
+\[
+\begin{aligned}
+ \|\Delta u\|_2&\le\|D^6(AC)\|_2\le k^6(\|AC\|_2+R_6),\\
+ \|\partial_n u\|_2&\le\|D^4(C\partial_n A)\|_2
+      \le k^4(1.96+8R_4)/\rho .
+\end{aligned}
+\]
+For the gradient subtract the leading carrier term.
+The projection error satisfies
+$|\xi|\,|Q_\xi e-e|\le|\xi'|$ by the same projection formula.
+The remaining symbol difference between $\xi|\xi|^4$ and
+$\pm k^5v$ has norm at most $(k+|\xi'|)^5-k^5$. Thus
+\[
+ \frac{\|\nabla u+k^5 v\otimes e\, AS\|_2}{k^5}
+ \le R_5+d(1+d)^4<0.025 .
+\]
+The remainder is supported in $w\le\rho$. Multiplication by
+$z$ or $w$ now gives the last moment estimates in
+\eqref{cert:inputs}.
+
+Finally $s_P/M\in[10-\rho^2/40,10]$ by the centered
+estimate in Lemma~\ref{scan:packet}. Using $K\le1/2$,
+\eqref{cert:rim} and \eqref{cert:profile} give
+\[
+ \delta_f\le
+ \frac{\sqrt P/2+Y^2/4+3a+5a^2+\rho^2/800}{10-\rho^2/40}.
+\]
+With \eqref{cert:inputs} and $\rho=2/\sqrt k$, the right
+side times $\sqrt k$ is largest at $10^6$ and is less
+than $0.032$. The time-even Fourier weights
+in \eqref{energy:carrier} and Cauchy--Schwarz give
+\[
+ k\le1/a\le\frac{M}{2\pi\|f\|^2}\le k_{\rm eff}
+       \le\frac{\|\Delta u\|_2}{\sqrt{\mathcal E}}.
+\]
+Use \eqref{loss:squeeze} and $q_P\le\|f\|^2/s_P$ for the
+remaining bounds in \eqref{cert:bounds}.

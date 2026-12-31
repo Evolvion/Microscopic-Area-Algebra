@@ -1,0 +1,156 @@
+\subsection{Testing every exterior pulse}\label{sec:allpulses}
+
+At fixed $w$, test each chirality separately
+using every nonzero $g\ge0$ in $C_c^\infty(2,\infty)$,
+including sums. Write $D_L^j(g)$ for the response
+\eqref{curve:dual} in chirality $j=+,-$ and
+$\Delta_w(g)$ for the target \eqref{curve:target}.
+Let $\mathcal C_w(\varepsilon)$ be the infimum of $\chi$
+over the bounded local families of Theorem~\ref{ads:main}
+subject to both
+\begin{equation}\label{all:tests}
+\begin{aligned}
+ \|R_L-R_w\|_* &\le \varepsilon\|R_w\|_* ,\\
+ \sup_{j,g}
+ \frac{|D_L^j(g)-\Delta_w(g)|}{\Delta_w(g)}
+ &\le \varepsilon .
+\end{aligned}
+\end{equation}
+One readout serves the entire supremum. Its operator
+norm may grow as the error decreases.
+
+For $h=4,6,8,\ldots$ set $\lambda_h=h(h-1)$ and
+\begin{equation}\label{all:weights}
+\begin{aligned}
+ D_h&=\lambda_h(\lambda_h-2)(\lambda_h-6),\\
+ b_h&=96(2h-1)/D_h,\qquad
+ r_h=288(\lambda_h-1)/D_h,\\
+ \sigma(c)&=\sum_{h=4,6,\ldots} b_h\,\frac{c}{c+r_h}.
+\end{aligned}
+\end{equation}
+Here $h$ denotes a conformal weight. Put
+$a_*=241-24\pi^2=4.12949\ldots$.
+
+\begin{theorem}[Uniform second response]\label{all:main}
+In the product Virasoro vacuum of Theorem~\ref{curve:main},
+for $c\ge1$,
+\begin{equation}\label{all:price}
+ \mathcal C_w^*:=\lim_{\varepsilon\downarrow0}
+ \mathcal C_w(\varepsilon)
+ =\frac{\pi}{3}\,[c+\sigma(c)]\int w^2 .
+\end{equation}
+The same value is the minimum squared norm under the
+exact tests in the closed real space $\mathcal L$ of
+\eqref{curve:vector}. One has
+\begin{equation}\label{all:bounds}
+\begin{aligned}
+ \frac{a_*}{c+22/5}\le 1-\sigma(c)&\le\frac{a_*}{c+a_*},\\
+ \inf_w\,\mathcal C_w^*&=\frac{\pi}{3d}[c+\sigma(c)] .
+\end{aligned}
+\end{equation}
+The infimum uses the profiles of width $d$ in
+Theorem~\ref{ads:main}.
+Writing $M_d(\varepsilon)=d\inf_w\,\mathcal C_w(\varepsilon)$,
+the two limits satisfy
+\begin{equation}\label{all:limits}
+\begin{aligned}
+ \lim_{d\downarrow0}\,\lim_{\varepsilon\downarrow0}
+ \,M_d(\varepsilon)&=\tfrac{\pi}3[c+\sigma(c)],\\
+ \lim_{\varepsilon\downarrow0}\,\lim_{d\downarrow0}
+ \,M_d(\varepsilon)&=\tfrac{\pi}3 c .
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+For the tests stopping at second order,
+$c+\sigma(c)=c+1-a_*/c+O(c^{-2})$. This coefficient
+depends on where the tests stop, as \eqref{orb:gap}
+will show. The central charge
+and the input length law are held fixed in this
+optimization. For these second-order tests, zero error
+with one bounded observable remains open.
+
+\begin{proof}
+The first tests fix the stress component $q=G^{1/2}q_w$.
+Appendix~\ref{app:pulses} proves the following steps.
+In each chirality, projecting the stress pair off the
+vacuum and single stress leaves orthogonal modules of
+weights $4,6,\ldots$. In weight $h$ the squared norm
+is $1+r_h/c$ times the disconnected answer.
+
+The second tests determine a unique component in each of
+these spaces. Their kernel is the radial average of
+$G_{I_v}^2$. The angular expansion and a Hankel isometry
+give the squared norm of the required component as
+\[
+ \frac{\pi}{6}\frac{b_h}{1+r_h/c}\int w^2 .
+\]
+The ratio is inverted because we solve for a vector
+representing a prescribed functional. The sum belongs
+to the local energy closure. Exterior smoothness bounds
+the normalized tests uniformly, so energy approximation
+works for all pulses at once. Conversely any weak limit
+at vanishing error must have each component. Orthogonality
+adds their costs to $\|q\|^2$, giving \eqref{all:price}.
+
+Finally $b_h=t_h-t_{h+2}$ with
+$t_h=24/[h(h-1)(h-2)(h-3)]$. Thus $\sum b_h=1$.
+Appendix~\ref{app:pulses} gives $\sum b_h r_h=a_*$.
+Bound $1-\sigma(c)$ by averaging $r/(c+r)$ at $r=r_h$.
+The lower bound uses $r_h\le22/5$ in the denominator,
+and the upper bound follows by concavity.
+The radial infimum follows as in \eqref{ads:price}.
+It commutes with the accuracy limit by weak compactness
+of the profiles at fixed $d$ (Appendix~\ref{app:pulses}).
+
+\lead{Fixed positive error.}
+Let $0<\varepsilon<1$ and $\delta=\varepsilon/24$.
+For $1-\delta<v<1$ one has
+\[
+ v^{12}P_{I_1}(f)\le P_{I_v}(f)\le P_{I_1}(f).
+\]
+The upper bound follows from monotonicity of the
+positive Green kernel under interval inclusion. For
+the lower one rescale the integral and use
+$f(vx)\ge v^4f(x)$, since $y-x\ge v(y-vx)$
+for $y\ge2$ and $|x|\le1$. Hence every profile of
+width at most $\delta$ gives a target between
+$(1-\varepsilon/2)\Delta_*$ and $\Delta_*$ for
+every pulse. Any two differ by a relative error
+at most $\varepsilon/(2-\varepsilon)<\varepsilon$.
+
+For $d\le\delta$ keep the first component at width
+$d$ but use the second components for width $\delta$.
+Scale the first by a factor just above $1-\varepsilon$
+and approximate with bounded readouts as before.
+Taking the two profile infima separately gives
+\[
+ 0\le M_d(\varepsilon)-\frac{\pi c}3(1-\varepsilon)^2
+ \le\frac{\pi\sigma(c)}3\,\frac d\delta ,
+\]
+with the lower bound from \eqref{ads:price}. This proves
+the second limit.
+\end{proof}
+
+\lead{Size of the effect.}
+Weight four accounts for $b_4=14/15$ of the limiting
+correction. At $c=1,10,100$ the sums $\sigma(c)$ are
+$0.22313411$, $0.71261945$ and $0.96043674$ to eight
+decimal places. To bracket a sum stopped before weight
+$H$, add between $t_H c/(c+r_H)$ and $t_H$ to the partial
+sum, since $r_h$ decreases. These values use $H=82$.
+
+For comparison, take just one chirality and one pulse.
+Concentrate its exterior density near $R>2$, normalized
+so that $f(0)=1$. Take the pulse limit first and then
+let $d\downarrow0$. At second-order tolerance $\theta$,
+the added cost in \eqref{curve:price} approaches
+\begin{equation}\label{all:one}
+ \frac{(1-\theta)^2}{1+22/(5c)}\,A(R),\qquad
+ A(5/2)\simeq5.073,\quad A(\infty)=\frac{7\pi}{5}.
+\end{equation}
+For the smooth bump on $[2.1,3.1]$ in
+Appendix~\ref{app:pulses}, replace $A(R)$ and $22/5$
+by approximately $5.079$ and $4.39997$. In fact
+$B_g/c^2$ is affine in $1/c$ for every smooth pulse
+by the series \eqref{all:smooth}.

@@ -1,0 +1,441 @@
+\section{When the radiation can carry the response}\label{sec:bounded}
+
+Keep the same frequency band and impose a finite energy budget
+relative to the local signal,
+\begin{equation}\label{budget:class}
+ \mathcal F_{I,\Lambda}
+  =\{f\text{ in }I:\ 0<s_P(f),\ M(f)\le\Lambda s_P(f)\}.
+\end{equation}
+The budget is amplitude independent. We measure local
+tidal fields. Locality of the canonical energy density in
+transverse traceless gauge would need separate
+justification~\cite{Benedetti}.
+
+Theorem~\ref{band:main} also gives a way to apply
+\eqref{energy:single} at a large but finite budget.
+With $R=20$ fix $0<\alpha<1$ and choose
+\[
+  k=\left\lfloor
+       \frac{(1-\alpha)\log\Lambda}{2R\log\log\Lambda}
+     \right\rfloor .
+\]
+Then $M(g_k)/s_P(g_k)=\Lambda^{1-\alpha+o(1)}$, so the
+simulator belongs to the class for all large $\Lambda$.
+Its error budget satisfies
+\begin{equation}\label{budget:packet}
+ \eta_{g_k}\le\eta+C k^{-1/2}
+                  +\frac{(1+o(1))C_A}{\pi R k}.
+\end{equation}
+This bounds the error entering the exponential test at
+a given range. The constants need not give a practical
+threshold. No full comparison with entropy is needed here.
+
+Use the free helicity-two vacuum of \eqref{scan:energy}
+and the two-tower formula of Appendix~\ref{par:section}.
+For the geometric target assume also \eqref{eq:given}.
+The upper construction for entropy itself needs no such
+comparison. Put
+\[
+             L_\eta=\frac{\log(1/\eta)}{\log\log(1/\eta)}
+                  \qquad(0<\eta<e^{-e}) .
+\]
+
+\begin{theorem}[Resolution with an energy budget]\label{budget:main}
+For fixed $I,\Lambda$ and sufficiently small $\eta$, the
+calibration \eqref{scan:calibration} on
+$\mathcal F_{I,\Lambda}$ is possible using bounded, translated
+local observables of the radiation alone, the identity readout
+and coherent preparations. In particular
+\begin{equation}\label{budget:upper}
+      J=0,\qquad B\le C_{I,\Lambda}L_\eta^4,
+             \qquad V\le B^2 .
+\end{equation}
+Adding a mean $w\ge B$ gives an area in $[0,2w]$. With a
+prescribed geometric mean $w$ this is a sufficient range
+condition at the requested accuracy.
+
+Conversely, if the class contains some $f_0$ with strict
+energy inequality, every common readout with $J=0$ obeys
+\begin{equation}\label{budget:lower}
+ \liminf_{\eta\downarrow0}\frac{B+\sqrt{2V}}{L_\eta}
+                    \ge\frac{7\pi}{640}.
+\end{equation}
+The limit is along models calibrated on the same class,
+with the original parent $R=20$.
+\end{theorem}
+
+The fourth power is sharp for the two traces used to bound
+the variance sum below. The optimal detector range is open.
+
+\begin{proof}
+\lead{Local coordinates for the energy.}
+Use coordinates relative to the center of the unit ball at
+its central time. Divide the two real pairs $q_X,p_X$ of
+Appendix~\ref{par:section} by $\sqrt\epsilon$ and denote them
+collectively by $u=(q,p)$. Their squared norm is
+\begin{equation}\label{budget:space}
+ \|u\|_S^2=\int_{B_1}
+     \left[N_1(|y|)(|\nabla q|^2+|p|^2)+|q|^2\right]d^3y
+            =s_D(f).
+\end{equation}
+By \eqref{eq:given} the target descends to these coordinates.
+Polarization gives a bounded positive operator $D_0$ on their
+closed span, $0\le D_0\le4I/3$. Extend by zero on the
+orthogonal complement in the completion of smooth pairs in
+this norm. Write $d(u)=\langle u,D_0u\rangle_S$. We use the
+same form in translated coordinates at every position.
+
+\lead{Local polynomial measurements.}
+Let $\mathcal P_n$ consist of four real polynomials of total
+degree at most $n$ on the unit ball, $n\ge3$. We give the
+bounds used to approximate $d$. For a scalar polynomial $P$
+of this degree with unit $L^2$ norm,
+\begin{equation}\label{budget:inverse}
+ \|\nabla P\|_2\le Cn^2,\qquad
+       \int_{B_1}N_1|\nabla P|^2\le Cn^2 .
+\end{equation}
+For the second inequality slice in each Cartesian direction.
+On a chord $[-a,a]$ the Legendre expansion bounds the integral
+of $(a^2-z^2)|P'|^2$ by $n(n+1)$ times the unweighted
+integral of $|P|^2$, by the Legendre differential equation.
+For the first inequality note that an outer collar of width
+$\rho$ carries at most $Cn^2\rho$ of the squared norm.
+Indeed on each radius in $[1/2,1]$ the squared point
+evaluation norm is at most $C(n+1)^2$ by summing the squares
+of normalized Legendre polynomials. Take $\rho=c/n^2$ for
+small fixed $c$. Apply the collar estimate to each derivative
+and use $N_1\ge\rho/2$ on the remaining ball.
+
+Choose a radial cutoff $0\le\chi_n\le1$ equal to one except
+in this collar, compactly supported in the ball, with
+derivatives of order $j$ bounded by $C_j n^{2j}$. The
+weighted mass matrix in any $L^2$ orthonormal polynomial
+basis has spectrum in $[1/2,1]$. Let $P_n u$ be the
+weighted least squares fit of each component against $\chi_n$.
+It reproduces polynomials and has $L^2$ operator norm at most
+two. Each coefficient of the fit is an integral against
+$\chi_n$ times a polynomial of bounded $L^2$ norm, by the
+inverse mass matrix bound.
+
+Normalize the input by $s_P=1$. Then $\|u\|_S\le1$ by
+restriction. Each curvature component and its time derivative
+has a Fourier amplitude of $L^1$ norm at most
+$C_I\sqrt{\epsilon\Lambda}$ by Cauchy--Schwarz in the
+fixed band and \eqref{scan:energy}. Taylor expansion on the unit ball gives
+polynomials approximating $u$ with error in $L^2$ and in
+$\|\cdot\|_S$ bounded by $C_I^n\sqrt\Lambda/n!$, enlarging
+$C_I$ when needed. In detail, stop at degree $n-2$ before
+multiplication by $y^i y^j$. The angular inverse in
+Appendix~\ref{par:section}, zero on the two lowest degrees,
+preserves polynomial degree by the harmonic decomposition of
+homogeneous polynomials. It is bounded on $L^2$ and $H^1$
+by radial and angular Parseval. The one derivative of the
+Taylor remainder costs only a polynomial factor in $n$.
+All these estimates are uniform under translation since
+the global Fourier amplitudes acquire only phases.
+Using reproduction and \eqref{budget:inverse} gives
+\[
+\begin{aligned}
+ \|P_nu-u\|_S&\le z_n:=C_I^n n\sqrt{\Lambda}/n!,\\
+ |d(P_nu)-d(u)|&\le \tfrac43 z_n(2+z_n).
+\end{aligned}
+\]
+Thus $n=\lceil 2L_\eta\rceil$ suffices for fixed $I,\Lambda$
+and small $\eta$, by Stirling's formula.
+
+\lead{A bounded local observable.}
+Use ordinary $L^2$ polynomial coordinates for
+$(nP_n q,P_n p)$. Equation~\eqref{budget:inverse} bounds
+the matrix of $d(P_nu)$ in these rescaled coordinates by a
+constant. Diagonalize to write the form as
+$\sum_i\lambda_i m_i(f)^2$ with $O(n^3)$ terms,
+$0\le\lambda_i\le C$. Each $m_i$ is a real linear
+combination of the rescaled coordinates with unit vector
+of coefficients. It is the coherent shift of a local field
+$Y_i$ obtained by smearing electric and magnetic curvatures
+and their time derivatives. To see the localization, move
+the self-adjoint angular inverse onto the test polynomial.
+It commutes with the radial cutoff, preserves the degree and
+has bounded $L^2$ norm. Multiplication by $y^i y^j$ is smooth
+on the entire ball. Equal-time fields are limits of smooth
+spacetime smearings inside the diamond. In particular their
+Weyl operators belong to its algebra.
+
+We claim that the vacuum variances $\sigma_i^2$ satisfy
+\begin{equation}\label{budget:variance}
+                    \sum_i\lambda_i\sigma_i^2\le C n^4 .
+\end{equation}
+The angular projection removes two powers of momentum
+from each field amplitude. Summing with the weights of the
+quadratic form then saves one power of $n$ over a count
+of modes times the largest variance.
+
+\lead{Vacuum weights of the two towers.}
+Write $K=\sqrt{-\Delta}$ on $\mathbb R^3$, with symbol
+$k=|\mathbf k|$. For a real smooth test $g$ compactly
+supported in the ball we have, for $X=E,B$,
+\[
+\begin{aligned}
+ \operatorname{Var} q_X(g)&\le C\|K^{-1/2}g\|_2^2,\\
+ \operatorname{Var} p_X(g)&\le C\|K^{1/2}g\|_2^2 .
+\end{aligned}
+\]
+Here the fields have the same rescaling by $\epsilon^{-1/2}$
+as their coherent shifts. Indeed the metric vacuum measure
+is proportional to $\epsilon\,\Pi(\mathbf k)\,d^3k/k$,
+with $\Pi$ the transverse trace-free projector
+\cite[Appendix A]{Reconstruction}. On a plane wave the
+electric curvature multiplies the metric by $k^2/2$.
+The magnetic curvature is the spatial curl of $\dot h/2$
+up to sign. It differs from the electric curvature by a
+quarter turn on one transverse index, which preserves
+the space and norm of symmetric trace-free $2\times2$
+polarizations.
+
+Write $\mathcal A$ for the angular inverse in
+Appendix~\ref{par:section}. In centered coordinates the
+tensor test is $F_{ij}=y^iy^j\mathcal A g$. Fourier
+transformation commutes with $\mathcal A$ by rotations.
+Thus, with $\mathcal D$ the trace-free Hessian on $S^2$,
+\[
+       \Pi(\mathbf k)\widehat F
+            =-k^{-2}\mathcal D\mathcal A\widehat g .
+\]
+In fact the tangential part of the Euclidean Hessian
+has just one additional term, a radial derivative times
+the metric. It drops out of the projection. Integration by
+parts using unit Ricci curvature gives
+$\mathcal D^*\mathcal D=\mathcal L(\mathcal L-2)/2$.
+Consequently $\|\mathcal D\mathcal A\|^2=1/8$ on the
+angular degrees $\ell\ge2$ and the lower degrees vanish.
+The factor $k^{-2}$ cancels the curvature factor, and
+$p_X$ has one extra time derivative. This proves the
+vacuum weights, also justifying the equal-time limit by
+smooth time averaging.
+
+\lead{Summing the variances.}
+Let $\Pi_n$ be the ordinary $L^2(B_1)$ projection onto
+scalar polynomials of degree at most $n$. On that space put
+\[
+ M_n=\Pi_n\chi_n\Pi_n,\qquad W_n=\Pi_n N_1\Pi_n .
+\]
+Let $T\phi=\chi_n\phi$ extended by zero to $\mathbb R^3$
+and $U=TM_n^{-1}$. The fitted coordinate along $\phi$
+uses the test $U\phi$. In the rescaled coordinates let
+$D_n$ be the target matrix and $\Sigma_n$ the real
+vacuum covariance of the coordinate fields. With each
+block diagonal repeated for the two towers we have
+\[
+\begin{aligned}
+ D_n&\le C\,\mathrm{diag}(I,W_n),\\
+ \Sigma_n&\le C\,\mathrm{diag}(n^2 U^*K^{-1}U,U^*KU).
+\end{aligned}
+\]
+The first bound uses \eqref{budget:space} and
+\eqref{budget:inverse}. The second uses the vacuum weights.
+The squared norm of a sum of four vectors is at most four
+times the sum of their squared norms, so this allows all
+cross terms. The left side of \eqref{budget:variance}
+is $\operatorname{Tr}(D_n\Sigma_n)$ by diagonalization
+of $D_n$. By monotonicity in each positive factor it
+suffices to bound
+\[
+ n^2 T_1+T_2,\qquad
+ \begin{aligned}
+ T_1&=\operatorname{Tr}(U^*K^{-1}U),\\
+ T_2&=\operatorname{Tr}(W_n U^*KU).
+ \end{aligned}
+\]
+
+For the first trace, in any orthonormal polynomial basis
+$(\phi_a)$ we have
+$\sum_a|\widehat{U\phi_a}(\mathbf k)|^2\le C$ by
+Bessel's inequality applied to the restricted plane wave
+and $\|M_n^{-1}\|\le2$. Integrating with weight $1/k$
+up to $k=n$ costs $O(n^2)$. Above $n$ use $1/k\le1/n$
+and $\sum_a\|U\phi_a\|_2^2=O(n^3)$. Including the factor
+$n^2$ gives $O(n^4)$.
+
+For the second trace write $M_n^{-1}=I+R_n$. We have
+\[
+ \operatorname{Tr}(R_n^2)
+    \le4\operatorname{Tr}(I-M_n)\le Cn^2 .
+\]
+The first inequality follows on each eigenvalue. For the
+second, restriction to the sphere of radius $r$ in the
+collar has squared operator norm at most $Cn^2$ by the
+radial evaluation estimate above. Its rank is at most
+$(n+1)^2$ by spherical harmonics. Integrate the resulting
+bound $Cn^4$ on its squared Hilbert--Schmidt norm over
+the collar of width $c/n^2$. Also
+$\|K^{1/2}T\|^2\le\|T\|\,\|KT\|\le Cn^2$
+by \eqref{budget:inverse} and the cutoff derivative.
+This already gives $\sigma_i^2\le Cn^2$ for each field,
+since $\|K^{-1/2}U\|\le C$ by splitting at $k=1$
+and bounding the low frequencies by the spatial $L^1$
+norm.
+Thus in the squared Hilbert--Schmidt norm of
+$K^{1/2}U W_n^{1/2}$ the term with $TR_n$ costs at
+most $Cn^4$. We may bound the two terms separately
+at a factor of two.
+
+It remains to bound
+\[
+ \operatorname{Tr}(W_n T^*KT)
+   =\sum_a\langle T\phi_a,K T W_n\phi_a\rangle .
+\]
+Choose the basis by degree. Through degree $n-2$ we
+have $W_n\phi_a=N_1\phi_a$, so
+\[
+ \|K T W_n\phi_a\|_2
+    =\|\nabla(\chi_n N_1\phi_a)\|_2\le Cn .
+\]
+Indeed $N_1\nabla\chi_n$ is bounded on the collar and
+$N_1^2\le N_1/2$, so \eqref{budget:inverse} controls
+the gradient term.
+The last two degrees contain only $O(n^2)$ vectors,
+each costing at most $Cn^2$ by the bound on $KT$.
+This proves \eqref{budget:variance}.
+
+\lead{Why the two traces have this order.}
+In fact $T_1\asymp n^2$ and $T_2\asymp n^4$. The lower
+bounds hold for any uniformly bounded family of maps $U$
+from the polynomial space into $L^2(B_1)$ with
+$\Pi_n U=I$, extending the outputs by zero. Our choice
+has this property by the definition of $M_n$.
+
+Write $Q_n=U^*$ on the complexified ball space.
+Since $Q_n\Pi_n=\Pi_n$, the operator $Q_n$ fixes
+every polynomial of degree at most $n$. For the restricted
+plane wave $e_{\mathbf k}(y)=e^{i\mathbf k\cdot y}$,
+$k=|\mathbf k|\le n/8$, its degree-$n$ Taylor polynomial
+$P$ has uniform error at most
+\[
+  \frac{k^{n+1}}{(n+1)!}\le (e/8)^{n+1}.
+\]
+Thus $\|Q_ne_{\mathbf k}-e_{\mathbf k}\|_2
+\le (1+\|Q_n\|)\|e_{\mathbf k}-P\|_2=o(1)$ uniformly.
+Both $\|Q_ne_{\mathbf k}\|_2$ and
+$\|\sqrt{N_1}Q_ne_{\mathbf k}\|_2$ stay bounded below,
+since the corresponding plane-wave norms are the positive
+constants $\|1\|_2$ and $\|\sqrt{N_1}\|_2$.
+
+Expanding the traces in a polynomial basis gives, up to
+the Fourier normalization,
+\[
+ \begin{aligned}
+ T_1&=\int k^{-1}\|Q_ne_{\mathbf k}\|_2^2\,d^3k,\\
+ T_2&=\int k\,\|\sqrt{N_1}Q_ne_{\mathbf k}\|_2^2\,d^3k .
+ \end{aligned}
+\]
+Here the second identity uses $Q_ne_{\mathbf k}\in
+\operatorname{ran}\Pi_n$. The shell $n/16\le k\le n/8$
+alone gives the two lower bounds. This proves sharpness
+for $n^2T_1+T_2$. The preceding matrix comparisons are
+one-sided, so this argument gives no matching lower bound
+on $\operatorname{Tr}(D_n\Sigma_n)$ or on $B$.
+
+\lead{Bounding the range.}
+Omit zero-variance fields, whose coherent shifts vanish. Define
+\begin{equation}\label{budget:cosine}
+\begin{aligned}
+ Z_i&=2\sqrt e\,\sigma_i^2
+       \left(e^{-1/2}I-\cos(Y_i/\sigma_i)\right),\\
+ A&=wI-\sum_i\lambda_i Z_i .
+\end{aligned}
+\end{equation}
+The vacuum mean of $Z_i$ is zero. Its coherent expectation
+is $2\sigma_i^2(1-\cos(\lambda m_i(f)/\sigma_i))$ at
+amplitude $\lambda$, with coefficient $m_i(f)^2$.
+The norm is at most $2(1+\sqrt e)\sigma_i^2$. No commutation
+of distinct $Y_i$ is needed. Thus \eqref{budget:variance}
+gives $\|A-wI\|\le Cn^4$, proving \eqref{budget:upper}
+after restoring the normalization by homogeneity. Translating
+this single observable works for all rows. Its meaning here
+is an approximation to a quadratic response. A microscopic
+law equating it with geometric area is a separate question.
+
+\lead{A converse at zero loss.}
+Fix the sample $(0,-1/4)$. If $J=0$, the optimized
+\eqref{scan:test} implies $\ell(f)=-r_A(f)$ on the class.
+The latter expression is a real quadratic form on the whole
+band by \eqref{scan:fock}. Thus
+$Q=-r_A-d$ is defined even outside the calibrated family.
+It satisfies $|Q(f)|\le\eta s_P(f)$ on that family.
+
+Choose an interior point $f_0$ as in the theorem.
+For any of the band simulators $g=g_k$ from
+Theorem~\ref{band:main}, set $t=c/\sqrt{M(g)}$ with
+$c>0$ small and fixed. Both $f_0\pm t g$ belong to the
+class for large $k$ since the energy square root increases by
+at most $c$ while the entropy square root decreases by at
+most $t\sqrt{s_P(g)}=o(1)$. Their local costs are bounded
+above as well. The parallelogram identity gives
+\begin{equation}\label{budget:extend}
+\begin{aligned}
+ 2t^2 Q(g)&=Q(f_0+tg)+Q(f_0-tg)-2Q(f_0),\\
+ |Q(g)|&\le C\eta M(g) .
+\end{aligned}
+\end{equation}
+Only the quadratic expression is extrapolated. No
+microscopic preparation outside the class is postulated.
+
+For fixed $0<\alpha<1$ take
+$k=\lfloor(1-\alpha)L_\eta/(2R)\rfloor$.
+Then $\log M(g_k)=(1-\alpha+o(1))\log(1/\eta)$,
+so $\eta M(g_k)\to0$. By \eqref{band:local} the normalized
+target at this sample tends to $7/320$, while
+$|r_A(g_k)|/s_P(g_k)\le C_A(1+o(1))/(\pi R k)$.
+Consequently $C_A\ge(7/320-o(1))\pi R k$.
+Letting $\alpha\downarrow0$ proves \eqref{budget:lower}.
+\end{proof}
+
+\subsection{What a scalar variance estimate tests}
+
+For a massless scalar in four dimensions take
+$\hbar=1$ and
+$T_{00}=(\dot\phi^2+|\nabla\phi|^2)/2$. For a Gaussian
+$G_w$ of unit integral and standard deviation $w$ in each
+of the four coordinates, let
+\[
+ Q_w=2\pi\int \big[G_w*(\delta(t)N_1)\big](t,x)
+                      {:}T_{00}(t,x){:}\,dt\,d^3x .
+\]
+We use vacuum normal ordering and average over both
+space and time~\cite{WFS}.
+
+Write $p=|\mathbf p|$, $p'=|\mathbf p'|$,
+$q=|\mathbf p+\mathbf p'|$ and $\omega=p+p'$.
+With Fourier transform $\widehat N_1(q)=4\pi j_2(q)/q^2$,
+where $j_2$ is the spherical Bessel function, Wick contraction
+of the two-creation term gives
+\[
+\begin{aligned}
+ V_w&=\operatorname{Var} Q_w
+   =\frac{1}{8(2\pi)^4}\int\frac{d^3p\,d^3p'}{pp'}\,
+      (pp'+\mathbf p\cdot\mathbf p')^2\\
+   &\hspace{42mm}\times
+       e^{-w^2(q^2+\omega^2)}|\widehat N_1(q)|^2 .
+\end{aligned}
+\]
+At fixed total momentum, integrate the azimuth and use
+$u=(p-p')/q$. The measure $d^3p/(pp')$ becomes
+$\pi\,du\,d\omega$ on $|u|\le1$, $\omega\ge q$, and
+$pp'+\mathbf p\cdot\mathbf p'=q^2(1-u^2)/2$. Thus
+\begin{equation}\label{budget:scalar}
+ V_w=\frac{2}{15}\int_0^\infty q^2 j_2(q)^2 e^{-w^2q^2}
+                      \int_q^\infty e^{-w^2\omega^2}d\omega\,dq .
+\end{equation}
+Rescaling both variables gives $w^2 V_w\to\pi/120$.
+Indeed $qj_2(q)$ is bounded and equals $-\sin q+O(1/q)$
+at infinity. The squared sine averages to $1/2$, and the
+Gaussian integral over the resulting sector is $\pi/8$.
+Numerically $V_w$ is about $2.079$, $260.778$ and
+$26178.456$ at $w=0.1,0.01,0.001$, respectively.
+
+The coherent mean shift equals the averaged classical
+energy. But $Q_w$ is unbounded and Gaussian smearing
+extends outside the diamond. Equation~\eqref{budget:scalar}
+controls neither the response after clipping nor the
+graviton variance. Equation~\eqref{budget:cosine}
+controls its quadratic response directly.

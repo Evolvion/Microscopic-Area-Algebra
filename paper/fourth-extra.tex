@@ -1,0 +1,184 @@
+\subsection{Fluctuations of the paired readout}\label{app:fourth}
+
+We prove Theorem~\ref{th:grouped}. In this appendix $A$ is the
+matrix of annular fractions \eqref{eq:row}. Use
+$r_{ji}=A_{ji}/\sqrt{a_i}$ and write $r_j$ for this vector.
+It has unit norm by the equalizing equations. Put
+$D_j=1-(R_{j-1}/R)^2=y_j(2-y_j)$. For $i\le j$ and $k\ge j$
+the explicit formula in Theorem~\ref{th:equalizer} gives
+\begin{equation}\label{eq:ratios4}
+ \frac{D_j}{2D_i}\le\frac{A_{ik}}{A_{jk}}\le\frac{D_j}{D_i},
+ \qquad
+ 0\le \langle r_i,r_j\rangle\le\frac{D_j}{D_i}.
+\end{equation}
+Indeed, after factoring out $D_j/D_i$ the ratio is that of two
+numbers in $[1,2]$, with the numerator no larger. The overlap
+bound follows by summing on the support of $r_j$.
+
+\subsubsection{The preparation forces second moments}
+
+Use a single index $\alpha=(i,a)$ for the bits. Their standardized
+occupations $e_\alpha$ are centered independent variables of
+variance one. At fixed wave, the exact relative density is
+\begin{equation}\label{eq:law4}
+ \frac{d\mu_{\lambda,x}}{d\mu}
+ =\prod_{i,a}\left(1-\lambda^2
+       \frac{d_i(x)}{2\sqrt{v_i}}e_{ia}\right).
+\end{equation}
+The equality of quadratic coefficients in \eqref{eq:branch4}
+implies
+$\sum_{a=1}^2\mathbb E_\mu F e_{ia}=2\sqrt{v_i}$ for each $i$.
+Indeed take annular limits in the linear identity in $d_i/s_n$.
+These rows span by triangularity. The projection of $F-w$
+onto the span of the individual $e_\alpha$ therefore has
+squared norm at least $2\sum_i v_i=V$.
+
+For each edge $j$ duplicate $r_j$ to a vector $c_j$ on the bits,
+so $c_{j,(i,a)}=r_{ji}$. Comparing the fourth-order coefficients
+of \eqref{eq:branch4} with \eqref{eq:pairQ} gives
+\begin{equation}\label{eq:moment4}
+ \mathbb E_\mu F\sum_{\alpha<\beta}
+   c_{j,\alpha}c_{j,\beta} e_\alpha e_\beta\le-1.
+\end{equation}
+Here we first take the amplitude limit at fixed wave, then divide
+by $s_n^2/(4c)$ and pass to a thin electric annulus. Both sides
+are continuous in the annular fractions. The right hand side is
+$-\|r_j\|^2$. No common amplitude interval over annuli is needed.
+
+Select one $j$ per occupied bin and form
+$P=\sum_j c_j c_j^\top$ over those indices.
+For two selections separated by $d$ occupied bins, the overlap
+of the unduplicated rows is at most $\min(1,2^{2-d})$ by
+\eqref{eq:ratios4}. The sum of this bound over $d\ge1$ is three.
+The Gram matrix of the duplicated vectors thus has row sums at
+most $2(1+2\cdot3)=14$. It has the same nonzero spectrum as $P$,
+so $\|P\|\le14$ and $\operatorname{tr}P^2\le14\operatorname{tr}P=28M$.
+
+Put $T=\sum_{\alpha<\beta}P_{\alpha\beta}e_\alpha e_\beta$.
+Then $\mathbb E_\mu FT\le-M$. The paired monomials are orthonormal
+and orthogonal to the constants and all the individual bits.
+Consequently $\|T\|_2^2\le\tfrac12\operatorname{tr}P^2\le14M$.
+Projecting additionally onto $T$ proves \eqref{eq:linear4}.
+
+\subsubsection{An exponential lower bound}
+
+Assume $g_i\le\log 2$, so $|e_\alpha|\le\sqrt2$. The centered
+variables satisfy $\mathbb E e^{t e_\alpha}\le
+\cosh(\sqrt2 t)\le e^{t^2}$ by convexity on the interval and the
+power series. Independently of the bits choose a random subset
+$S$, including each index independently with probability $1/2$.
+For $B=P_{S,S^c}$, conditional on the values of the bits we have
+$\mathbb E_S e_S^\top B e_{S^c}=T/2$. By Jensen's inequality
+\[
+ \mathbb E_\mu e^{-tT}\le
+   \mathbb E_S\mathbb E_\mu \exp(-2t e_S^\top B e_{S^c}).
+\]
+For each split integrate first over $e_S$. Introduce an independent
+standard Gaussian vector $g$ on that block and then average the
+second block. The inner expectation is bounded by
+\begin{align*}
+ \mathbb E_\mu\exp(4t^2\|B e_{S^c}\|^2)
+ &=\mathbb E_{g,\mu}\exp(\sqrt8\,t g^\top B e_{S^c})\\
+ &\le \mathbb E_g\exp(8t^2\|B^\top g\|^2)
+ \\&=\det(I-16t^2 BB^\top)^{-1/2}.
+\end{align*}
+Both cross blocks occur in $\operatorname{tr}P^2$, hence
+$\|B\|_{\rm HS}^2\le14M$ and $\|B\|\le14$. If
+$16\cdot14^2t^2\le1/2$, the logarithm of this bound is at most
+$16t^2\|B\|_{\rm HS}^2\le224Mt^2$ by $-\log(1-u)\le2u$
+on $[0,1/2]$. The estimate is uniform over the split.
+
+Set $d\nu=F\,d\mu/w$. Jensen's inequality under $\nu$ and the
+entropy inequality against the exponential tilt by $-tT$ give
+\[
+ \log\mathbb E_\mu (F/w)^2
+ \ge D(\nu\Vert\mu)
+ \ge tM/w-224Mt^2
+\]
+for the stated range of $t\ge0$. Taking $t=1/(448w)$ proves
+\eqref{eq:exponential4}.
+\subsubsection{An outer readout with the same order of growth}
+
+For bin $l$ let $I_l$ denote its set of layers. Put
+$W_l=\sum_{i\in I_l}a_i$, $D_l(x)=\sum_{i\in I_l}d_i(x)$, and
+$P_{jl}=\sum_{i\in I_l}A_{ji}$. We use two estimates,
+\begin{equation}\label{eq:binbounds}
+ W_l\le7/3,\qquad
+ \sum_i d_i^2/a_i\le16\sum_l D_l(x)^2 .
+\end{equation}
+For the first, the sum of the $a_i$ on any suffix of the grid
+is the optimum for the corresponding suffix of rows and columns,
+\emph{retaining the original inner cut}. Indeed the backward
+solve restricts unchanged. The same monotonicity of $g_i$ in the
+proof of Theorem~\ref{th:equalizer} makes the new forward solve
+positive starting at the first included row. Both estimates of
+\eqref{eq:Z} apply to this suffix, since the telescoping arguments
+only use the intervals at and after each row. The total width of
+a suffix is at most one. Taking the difference of two suffix sums,
+\[
+ W_l\le\frac13+\sum_{i\in I_l}\frac{h_i}{y_i+y_{i+1}}
+ \le\frac13+2^{l+1}\sum_{i\in I_l}h_i\le7/3 .
+\]
+
+For each row, at least half the probability lies in its starting
+dyadic bin and the next dyadic bin combined. Indeed at the end of
+those cells the uncounted probability is at most $y_{k+1}/y_j$
+by the cumulative bound of Theorem~\ref{th:scales}, with $k$ the
+last included layer. This ratio is at most $1/2$.
+Thus $\sum_l P_{jl}^2\ge1/8$. By \eqref{eq:ratios4}, for $i\le j$,
+\[
+ \sum_l P_{il}P_{jl}\ge\frac{D_j}{2D_i}\sum_l P_{jl}^2
+       \ge\frac1{16}\langle r_i,r_j\rangle .
+\]
+Here $D_i,D_j$ without a wave argument denote the geometric
+denominators in \eqref{eq:ratios4}. Take nonnegative combinations
+of these inequalities with coefficients $\alpha_i\alpha_j$,
+where $\alpha$ gives the normalized profile as a convex combination
+of rows. This proves the second estimate of \eqref{eq:binbounds}.
+
+Choose $c>0$ small enough that $cM\le w$, all gaps on the
+small-gap branch are at most $\log 2$, and each
+$B_l=\sum_{i\in I_l,a} Z_{ia}$ has norm at most one.
+Within each bin and each copy we need a bounded centered variable
+$Y_{la}$ with
+\begin{gather*}
+ \mathbb E_\mu Y_{la}e_{ia}=\sqrt{a_i}\ (i\in I_l),\\
+ \|Y_{la}\|_\infty\le2\sqrt{3W_l},\quad
+ \mathbb E_\mu Y_{la}^2\le3W_l .
+\end{gather*}
+For a linear combination $X=\sum_{i\in I_l}u_i e_{ia}$,
+independence and $\mathbb E e_{ia}^4\le2$ give
+$\mathbb E X^4\le3\|u\|^4$. Interpolation yields
+$\|X\|_1\ge\|u\|/\sqrt3$. Therefore the functional
+$X\mapsto\sum_i u_i\sqrt{a_i}$ has norm at most $\sqrt{3W_l}$
+in $L^1$. Extend it by Hahn--Banach within these bits and
+center its bounded representing variable. Centering preserves
+the specified moments and gives both bounds.
+
+Set
+\[
+ F=w\prod_l\left(1+\frac{B_l-20Y_{l1}Y_{l2}}w\right).
+\]
+Each added numerator has mean zero and absolute value at most
+$1+240W_l\le561$, giving positivity. The linear part is
+uncorrelated with $Y_{l1}Y_{l2}$ by independence of the copies.
+Thus the numerator has variance at most
+$1+400(3W_l)^2\le19601$. Independence across bins and
+$\log(1+x)\le x$ give \eqref{eq:upper4}.
+
+For each copy, \eqref{eq:law4} gives
+\[
+ \mathbb E_{\lambda,x}Y_{la}=-\frac{\lambda^2 D_l(x)}{2\sqrt c}
+ +O_x(\lambda^4).
+\]
+On multiplying the independent means we obtain
+\begin{multline*}
+ w-\mathbb E_{\lambda,x}F=\lambda^2s_n\\
+ +\lambda^4\left(\frac5c\sum_l D_l(x)^2
+            -\frac1w\sum_{l<k}D_l(x)D_k(x)\right)\\
+ +O_x(\lambda^6).
+\end{multline*}
+By \eqref{eq:binbounds} the quartic coefficient exceeds $Q$ by at
+least $(1/c-(M-1)/(2w))\sum_l D_l(x)^2$, strictly positive when
+$s_n>0$. This proves \eqref{eq:branch4} for the outer area and
+completes the proof of Theorem~\ref{th:grouped}.

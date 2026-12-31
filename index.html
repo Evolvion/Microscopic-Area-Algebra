@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Jan Vorel">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Explore how the cost of measuring geodesic length depends on radial width, pulse accuracy and central charge. Investigate area recovery for a ball crossing a wave.">
+  <title>Microscopic Area, Positive Energy and the Cost of Resolving Causal Diamonds · Jan Vorel</title>
+  <link rel="stylesheet" href="guide/main.css">
+  <script defer src="guide/main.js"></script>
+  <noscript><style>.interactive{display:none!important}</style></noscript>
+</head>
+<body class="tg-home area-guide">
+<a class="tg-skip" href="#content">Skip to content</a>
+<header class="tg-mast">
+  <div class="tg-bar">
+    <a class="tg-brand" href="index.html">
+      <svg viewBox="0 0 42 38" width="42" height="38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M21 2 38 19 21 36 4 19Z"/>
+        <path d="M21 5 31 15 21 25 11 15Z" stroke="#ad4926"/>
+        <circle cx="21" cy="15" r="2" fill="currentColor"/>
+      </svg>Microscopic area
+    </a>
+    <nav aria-label="Paper guide">
+      <a href="index.html" aria-current="page">Interactive guide</a>
+      <a href="letter.html">Article</a>
+      <a href="lean.html">Lean proofs</a>
+    </nav>
+    <a class="tg-pdf" href="Microscopic-Area-Algebra.pdf">Paper PDF&nbsp; ↗</a>
+  </div>
+</header>
+<main id="content" class="tg-wrap" tabindex="-1">
+  <section class="intro" id="rim" aria-labelledby="question">
+    <div>
+      <p class="kicker">Jan Vorel <span>31 December 2026</span></p>
+      <h1 id="question">Can area track <em>a&nbsp;passing wave?</em></h1>
+      <p class="lead">Move a ball across a weak gravitational wave. The area response changes slope as the wave crosses the rim. How closely can a quantum measurement follow that turn?</p>
+      <p class="paper-title">A guide to <cite>Microscopic Area, Positive Energy and the Cost of Resolving Causal Diamonds</cite></p>
+      <p class="links"><a class="primary" href="letter.html">Read the article &nbsp;→</a><a href="lean.html">Explore Lean proofs &nbsp;→</a></p>
+    </div>
+    <div class="interactive rim" aria-labelledby="rim-title" role="group">
+      <div class="rim-head">
+        <h2 id="rim-title">Crossing the rim</h2>
+        <div class="times" role="group" aria-label="Time of the scan">
+          <button type="button" data-time="0" aria-pressed="true"><i>t</i> = 0</button>
+          <button type="button" data-time="0.25" aria-pressed="false"><i>t</i> = ¼</button>
+        </div>
+      </div>
+      <svg viewBox="0 0 560 268" role="img" aria-labelledby="rim-description">
+        <title id="rim-description">The ball moves past two rays. The graph shows the area response as a fraction of the parent radiative cost.</title>
+        <defs>
+          <radialGradient id="ball-light" cx=".35" cy=".29" r=".75">
+            <stop stop-color="#6ce2cb" stop-opacity=".47"/>
+            <stop offset=".7" stop-color="#278b8b" stop-opacity=".34"/>
+            <stop offset="1" stop-color="#0b464e" stop-opacity=".35"/>
+          </radialGradient>
+          <linearGradient id="under-curve" x2="0" y2="1">
+            <stop stop-color="#6ce2cb" stop-opacity=".46"/>
+            <stop offset="1" stop-color="#6ce2cb" stop-opacity=".04"/>
+          </linearGradient>
+          <pattern id="rim-grid" width="24" height="24" x="10" y="6" patternUnits="userSpaceOnUse">
+            <path d="M24 0H0V24" fill="none" stroke="#95e5da" stroke-opacity=".14"/>
+          </pattern>
+          <g id="ray-point">
+            <circle r="13" fill="#ffb965" opacity=".18"/>
+            <circle r="6.5" fill="#ffbd73" stroke="#362f26" stroke-width="2"/>
+          </g>
+        </defs>
+        <rect x="10" y="6" width="240" height="240" fill="url(#rim-grid)"/>
+        <path d="M10 126H250" stroke="#c0ebdf" stroke-opacity=".56" stroke-dasharray="4 5"/>
+        <g id="unit-ball" stroke="#a1ede1" fill="none">
+          <circle r="96" fill="url(#ball-light)" stroke-width="1.8"/>
+          <g id="meridians" stroke-width=".85" stroke-opacity=".59"></g>
+          <path d="M-6 0H6M0 -6V6" stroke-width="2"/>
+        </g>
+        <path d="M34 14V238M29 20L34 14 39 20M29 232L34 238 39 232" fill="none" stroke="#ffc783" stroke-width="1.6" stroke-dasharray="6 3"/>
+        <use id="ray-up" href="#ray-point" x="34"/>
+        <use id="ray-down" href="#ray-point" x="34"/>
+        <g class="rim-axes">
+          <path d="M332 62H542M332 142H542M332 222H542M332 30V222M437 30V222M542 30V222"/>
+        </g>
+        <g text-anchor="end">
+          <text x="320" y="68">2%</text><text x="320" y="148">1%</text><text x="320" y="228">0</text>
+        </g>
+        <g text-anchor="middle">
+          <text x="130" y="259" id="rim-position"></text>
+          <text x="332" y="250">−¼</text><text x="437" y="250">0</text><text x="542" y="250">¼</text>
+        </g>
+        <path id="rim-fill" fill="url(#under-curve)"/>
+        <path id="rim-response" fill="none" stroke="#93efda" stroke-width="3.2" stroke-linejoin="round"/>
+        <path id="rim-slice" stroke="#ffce91" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <use id="rim-reading" href="#ray-point"/>
+      </svg>
+      <div class="rim-values">
+        <label for="rim-offset">Ball offset <i>s</i> <output id="rim-value" for="rim-offset"></output></label>
+        <span>Response <output id="rim-cost" for="rim-offset"></output></span>
+      </div>
+      <input id="rim-offset" type="range" min="-0.25" max="0.25" step="any" value="-0.125" aria-describedby="rim-explanation">
+      <div class="rim-range"><span>−¼</span><button type="button" id="at-rim">Move to the rim</button><span>+¼</span></div>
+      <p id="rim-explanation">Orange dots mark the two rays. They coincide at <i>t</i> = 0. The curve shows the <a href="letter.html#scan-rim">area response</a> in units of the parent radiative cost.</p>
+    </div>
+    <noscript><p>At time zero the rays meet the rim at zero offset. At time ¼ they meet it near −0.0318. The area response is zero from that point onward. See the <a href="letter.html#scan-rim">response formula</a>.</p></noscript>
+  </section>
+  <nav class="chapters" aria-label="Guide sections">
+    <a href="#scan"><span>01</span>Wave scan</a>
+    <a href="#packet"><span>02</span>Packet</a>
+    <a href="#geodesic"><span>03</span>Geodesics</a>
+    <a href="#uniform"><span>04</span>Pulses</a>
+    <a href="#nonlinear"><span>05</span>Brackets</a>
+    <a href="#orbit"><span>06</span>Full orbit</a>
+    <a href="#current"><span>07</span>Current</a>
+    <a href="#profiles"><span>08</span>Profiles</a>
+    <a href="#thermal"><span>09</span>Thermal</a>
+    <a href="#cuts"><span>10</span>Nested cuts</a>
+    <a href="#sectors"><span>11</span>All levels</a>
+    <a href="#band"><span>12</span>Bandwidth</a>
+    <a href="#parents"><span>13</span>Nesting</a>
+    <a href="#radii"><span>14</span>Radii</a>
+    <a href="#pair"><span>15</span>Correlations</a>
+    <a href="#proof"><span>16</span>Proofs</a>
+  </nav>
+  <section class="lesson rule" id="scan">
+    <div>
+      <p class="kicker">01 <span>A translated ball</span></p>
+      <h2>What does resolving the rim cost?</h2>
+      <p>For a single packet, add three errors. The model may miss the geometric area, a wave of finite width rounds off the corner, and the radiation may already carry part of the signal. The last term depends on the area range.</p>
+      <p>For arbitrarily narrow packets, the last two terms vanish at fixed range. With a common readout and a translated area in a positive-energy vacuum, the product of vacuum variance <i>V</i> and fourth-order information loss <i>J</i> then grows at least exponentially in inverse calibration error.</p>
+      <p class="links"><a href="letter.html#scan-main">Theorem 1 →</a><a href="letter.html#energy-single">Equation (6) →</a><a href="letter.html#tab-scan">Table I →</a><a href="letter.html#stencil-nodes">Spatial test →</a><a href="lean.html#Stencil">Lean proof steps →</a></p>
+    </div>
+    <div class="lab">
+      <img src="guide/scan.svg" style="width:100%;height:auto;display:block" alt="Standing rays reach the rim of a translated ball. The area curve changes slope. The test probes frequencies outside the allowed double cone.">
+      <div class="interactive">
+        <div class="control"><label for="accuracy">Total error <output id="accuracy-value" for="accuracy">1.0 × 10⁻⁷</output></label><button data-for="accuracy" data-value="10">Set example</button></div>
+        <input id="accuracy" type="range" min="1" max="35" step="1" value="10" aria-label="Total error in units of ten to the minus eight">
+        <div class="readings"><div>Interpolation order <i>m</i><output id="window-size" for="accuracy">9,090</output></div><div>Lower bound on <i>VJ</i><output id="cost-bound" for="accuracy">&gt; 10⁸⁶⁸⁵</output></div></div>
+      </div>
+      <p class="caption">The slider uses the total error in <a href="letter.html#energy-budget">equation (5)</a> for one packet and the calibration tolerance for the full sequence. The test uses 2<i>m</i> + 3 positions and one common time average. The bound is rounded down to a power of ten. <a href="letter.html#tab-scan">Table I</a> gives a separate bound above 20 billion at total error 0.0001 using a continuous time average. <a href="letter.html#energy-physical">Check the energy scale →</a></p>
+    </div>
+  </section>
+  <section class="lesson rule" id="packet">
+    <div>
+      <p class="kicker">02 <span>One compact wave</span></p>
+      <h2>Which errors leave a signal?</h2>
+      <p>Fix the carrier at one million in units of the inverse ball radius. The explicit gravitational packet costs at most 32 parts per million in profile error. Adjust the calibration error and the centered range <i>B</i> to see how much of the signed signal remains.</p>
+      <p>At the paper’s settings the normalized fourth-order loss coefficient exceeds 40,000. The bound rises as the permitted range falls. If the total reaches the signal, this particular test becomes inconclusive.</p>
+      <p>At finite amplitude a separate test uses nine time averages. For one nat in each coherent radiation output it gives a mean loss above 0.0075 nats under the stated calibration and range conditions.</p>
+      <p class="links"><a href="letter.html#cert-packet">Proposition 5 →</a><a href="letter.html#finite-nat">Corollary 7 →</a><a href="letter.html#loss-window">Variance window →</a><a href="letter.html#app-packet">Packet calculation →</a><a href="lean.html#Carrier">Lean proof steps →</a></p>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="sea">Calibration</span><span class="ink">Profile</span><span class="orange">Range</span></div>
+      <svg class="plot" viewBox="0 0 480 116" role="img" id="budget-plot" aria-label="Three errors compared with the lower signal of 104.3 parts per million"></svg>
+      <div class="control"><label for="calibration">Calibration, ppm <output id="calibration-value" for="calibration">10</output></label><button data-for="calibration" data-value="10">Set example</button></div>
+      <input id="calibration" type="range" min="0" max="90" value="10" step="1">
+      <div class="control"><label for="excursion">Centered range <i>B</i> <output id="excursion-value" for="excursion">1,400</output></label><div><button data-for="excursion" data-value="0.347">Binary bound</button><button data-for="excursion" data-value="1400">Set 1,400</button></div></div>
+      <input id="excursion" type="range" min="0.347" max="2400" step="0.001" value="1400">
+      <div class="readings"><div>Total error at most<output id="budget-total" for="calibration excursion">96.1 ppm</output></div><div>Lower bound on <i>J</i><sub>f</sub><output id="budget-cost" for="calibration excursion">&gt; 40,000</output></div></div>
+      <p class="caption">One ppm is one part per million of the parent response. The range contribution uses the largest allowed variance, <i>V</i> ≤ <i>B</i>². The error is rounded up and the cost down using <a href="letter.html#cone-cost">equation (34)</a> and the last row of <a href="letter.html#tab-scan">Table I</a>.</p>
+    </div>
+  </section>
+  <section class="lesson rule" id="geodesic">
+    <div>
+      <p class="kicker">03 <span>Boundary gravitons in AdS₃</span></p>
+      <h2>What does a sharper length measurement require?</h2>
+      <p>Each semicircle is a geodesic. Average the lengths over radii between 1 − <i>d</i> and 1. The first derivative is the response of the stress term in the interval’s vacuum modular Hamiltonian.</p>
+      <p>A bounded local measurement tracking this change must have a nonzero commutator slope <i>χ</i> between nested diamonds. Narrow the radial interval and the least possible slope grows. At fixed relative error, halving the width doubles the cost.</p>
+      <p>Take radii 1 and 0.9 and shift time by 0.05. The measuring diamonds stay nested. In the <a href="letter.html#ads-cross">polynomial example</a>, 33.16% of the sampled pairs have interlacing endpoints. Their Kaplan–Marolf bracket produces the entire signal. Each sharp nested pair gives zero.</p>
+      <p class="links"><a href="letter.html#micro-nested">Theorem 9 →</a><a href="letter.html#ads-main">Theorem 10 →</a><a href="letter.html#ads-cross">Crossing formula →</a><a href="#uniform">Second derivatives ↓</a><a href="#nonlinear">Finite changes ↓</a><a href="lean.html#Geodesic">Lean proof steps →</a></p>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="sea">Unit interval radius</span><span class="orange">Range of radii</span></div>
+      <svg class="plot" viewBox="0 0 480 234" role="img" id="arc-plot" aria-label="Geodesics on a constant-time slice of anti-de Sitter space"></svg>
+      <div class="control"><label for="width">Radial width <i>d</i> <output id="width-value" for="width">0.20</output></label><div><button data-for="width" data-value="20">Wide</button><button data-for="width" data-value="1">Narrow</button></div></div>
+      <input id="width" type="range" min="1" max="60" step="1" value="20">
+      <div class="control"><label for="response">Relative error <i>e</i> <output id="response-value" for="response">10%</output></label><button data-for="response" data-value="10">Set example</button></div>
+      <input id="response" type="range" min="1" max="90" value="10" step="1">
+      <div class="readings"><div>Least slope <i>χ</i> / <i>c</i><output id="slope-cost" for="width response">4.2412</output></div><div>At half this width<output id="slope-half" for="width response">8.4823</output></div></div>
+      <p class="caption">The infimum over radial densities and bounded readouts, divided by the chiral central charge <i>c</i>, is π(1 − <i>e</i>)² / (3<i>d</i>). The readout range may grow. The <a href="letter.html#ads-price">sharp interval</a> has no bounded readout with exact response on all pulses.</p>
+    </div>
+  </section>
+  <section class="lesson rule" id="uniform">
+    <div>
+      <p class="kicker">04 <span>Every exterior pulse</span></p>
+      <h2>How much does the second derivative add?</h2>
+      <p>Prepare a pulse whose mean stress has zero second derivative. The second derivative of the averaged length, with its sign reversed, is an <a href="letter.html#curve-target">average of relative entropy Hessians</a> for the intervals in the band.</p>
+      <p>One fixed pulse adds a finite cost even as the band narrows. Now ask one bounded readout to match every smooth nonnegative pulse supported beyond radius 2, testing both null directions separately. As the relative error tends to zero, the least slope over profiles of width <i>d</i> approaches π[<i>c</i> + σ(<i>c</i>)] / (3<i>d</i>).</p>
+      <p>The extra term comes from pairs of stresses. Most of it comes from conformal weight four. At large central charge <i>c</i>, the correction σ(<i>c</i>) approaches one. Its leading shortfall is (241 − 24π²) / <i>c</i>.</p>
+      <p>Try halving the width. The extra cost doubles when accuracy is taken to zero first. At a fixed positive error, a broader average can still pass every exterior test. The <a href="letter.html#all-limits">order of limits</a> changes the leading cost.</p>
+      <p class="links"><a href="letter.html#curve-main">Theorem 11 →</a><a href="letter.html#all-main">Theorem 12 →</a><a href="letter.html#app-pulses">Appendix G →</a><a href="lean.html#PulseOptimum">Lean proof steps →</a><a href="checks/pulses.py">Independent checks ↗</a></p>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="sea">Second-order correction σ(c)</span><span class="orange">Weight four alone</span></div>
+      <svg class="plot" viewBox="0 0 480 222" role="img" id="stress-plot" aria-label="Correction to the central charge as a function of central charge from one to one thousand"></svg>
+      <div class="control"><label for="charge">Central charge <i>c</i> <output id="charge-value" for="charge">10</output></label><div><button data-for="charge" data-value="0">1</button><button data-for="charge" data-value="100">10</button><button data-for="charge" data-value="200">100</button><button data-for="charge" data-value="300">1,000</button></div></div>
+      <input id="charge" type="range" min="0" max="300" step="1" value="100" aria-label="Central charge on a logarithmic scale">
+      <div class="control"><label for="pulse-width">Radial width <i>d</i> <output id="pulse-width-value" for="pulse-width">0.20</output></label><div><button data-for="pulse-width" data-value="20">0.20</button><button data-for="pulse-width" data-value="10">0.10</button></div></div>
+      <input id="pulse-width" type="range" min="1" max="60" step="1" value="20">
+      <div class="readings"><div>Extra slope<output id="pulse-extra" for="charge pulse-width"></output></div><div>Both orders<output id="pulse-total" for="charge pulse-width"></output></div></div>
+      <p class="caption">σ(<i>c</i>) = <output id="stress-value" for="charge"></output>. The <a href="letter.html#all-bounds">analytic bounds</a> place it between <output id="stress-bounds" for="charge"></output>. The chart uses a logarithmic horizontal axis and the <a href="letter.html#all-weights">finite-charge series</a> with its tail bounded from weight 82. The vertical scale shows the correction before multiplication by π/(3<i>d</i>).</p>
+      <p class="caption">For comparison, a <a href="letter.html#all-one">single distant point pulse</a> in one null direction adds <output id="point-infinity" for="charge"></output> in the narrow limit at vanishing error. At distance 2.5 it adds <output id="point-near" for="charge"></output>. The <a href="letter.html#all-example">smooth bump</a> between 2.1 and 3.1 adds about <output id="smooth-cost" for="charge"></output>.</p>
+    </div>
+  </section>
+  <section class="lesson rule" id="nonlinear">
+    <div>
+      <p class="kicker">05 <span>Finite changes on classical geometries</span></p>
+      <h2>Can a bracket reveal a finite length change?</h2>
+      <p>A classical calculation recovers the length change for a finite deformation from two families of averaged Poisson brackets.</p>
+      <p>Now take a classical geometry. Deform one null coordinate by <i>U</i>(<i>x</i>) = <i>x</i> + λ<i>x</i>³ and leave the other unchanged. To recover the length at radius 1, use two nested diamonds with radii 1 + 3<i>h</i> and 1 + <i>h</i>. Shift the centers by <i>h</i> in one null coordinate at a time.</p>
+      <p>The leading bracket is the same in every geometry. Its first correction determines the length. At λ = 0.50, each halving of the shift cuts the error by about a factor of four.</p>
+      <p class="links"><a href="letter.html#br-main">Proposition 13 →</a><a href="lean.html#BracketRecovery">Lean proof steps →</a><a href="checks/nonlinear.py">Independent checks ↗</a></p>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="sea">Absolute error in Δℒ / <i>c</i></span><span class="orange">Selected shift</span></div>
+      <svg class="plot" viewBox="0 0 480 221" role="img" id="bracket-plot" aria-label="Length reconstruction error at five null displacements"></svg>
+      <div class="control"><label for="deformation">Deformation λ <output id="deformation-value" for="deformation">0.50</output></label><div><button data-for="deformation" data-value="0">Vacuum</button><button data-for="deformation" data-value="50">Example</button></div></div>
+      <input id="deformation" type="range" min="0" max="100" step="1" value="50">
+      <div class="control"><label for="displacement">Null shift <i>h</i> <output id="displacement-value" for="displacement">1/16</output></label><div><button data-for="displacement" data-value="3">1/8</button><button data-for="displacement" data-value="7">1/128</button></div></div>
+      <input id="displacement" type="range" min="3" max="7" step="1" value="4" aria-label="Successive halvings of the null shift">
+      <div class="readings"><div>Exact Δℒ / <i>c</i><output id="length-known" for="deformation"></output></div><div>From brackets<output id="length-inferred" for="deformation displacement"></output></div></div>
+      <p class="caption">Absolute error <output id="length-error" for="deformation displacement"></output>. The vertical scale is logarithmic. Each estimate uses the <a href="letter.html#br-kernel">classical crossing formula</a> with a smooth, even density on (−1.75, 1.75). No measurement noise is added.</p>
+    </div>
+  </section>
+  <section class="lesson rule" id="orbit">
+    <div>
+      <p class="kicker">06 <span>Length on the quantum vacuum orbit</span></p>
+      <h2>What does it cost to get every finite change right?</h2>
+      <p>Compare the least commutator slope when one local measurement must reproduce the first derivative, the prescribed second derivatives as well, or the full mean length on smooth deformations of the vacuum.</p>
+      <p>For <i>c</i> &gt; 1, matching all derivatives at the vacuum already forces the full price π<i>c</i>² / [3<i>d</i>(<i>c</i> − 1)]. To reach it, the construction moves one endpoint to infinity and measures a current. Integrating back from coincident endpoints gives the finite length change.</p>
+      <p>Each approximating measurement is bounded. Even the derivative tests force the norms of the readouts to diverge. The limiting observable is self-adjoint and its <a href="letter.html#orb-action">action on the orbit</a> is fixed. The result concerns the Virasoro vacuum orbit, with the geometric mean specified in <a href="letter.html#orb-law">equation (76)</a>.</p>
+      <p class="links"><a href="letter.html#orb-main">Theorem 14 →</a><a href="letter.html#noise-main">Corollary 15 →</a><a href="#current">Inspect the current norm ↓</a><a href="#profiles">Compare profiles ↓</a><a href="#thermal">Try a thermal state ↓</a><a href="letter.html#app-orbit">Appendix H →</a><a href="lean.html#OrbitEnergy">Lean proof steps →</a><a href="checks/orbit.py">Independent checks ↗</a></p>
+    </div>
+    <div class="interactive">
+      <h3>Minimum slope at vanishing error</h3>
+      <div id="orbit-bars">
+        <div><span>First derivative</span><output id="orbit-linear" for="orbit-c orbit-d"></output><div class="track"><span></span></div></div>
+        <div><span>Through second order</span><output id="orbit-second" for="orbit-c orbit-d"></output><div class="track"><span></span></div></div>
+        <div><span>Full orbit</span><output id="orbit-full" for="orbit-c orbit-d"></output><div class="track"><span></span></div></div>
+      </div>
+      <div class="control"><label for="orbit-c">Central charge <i>c</i> <output id="orbit-c-value" for="orbit-c">2</output></label><div><button data-for="orbit-c" data-value="100">1</button><button data-for="orbit-c" data-value="101">1.01</button><button data-for="orbit-c" data-value="200">2</button><button data-for="orbit-c" data-value="1000">10</button></div></div>
+      <input id="orbit-c" type="range" min="100" max="1000" step="1" value="200" aria-label="Central charge per chirality">
+      <div class="control"><label for="orbit-d">Radial width <i>d</i> <output id="orbit-d-value" for="orbit-d">0.10</output></label><div><button data-for="orbit-d" data-value="20">0.20</button><button data-for="orbit-d" data-value="10">0.10</button><button data-for="orbit-d" data-value="1">0.01</button></div></div>
+      <input id="orbit-d" type="range" min="1" max="60" step="1" value="10" aria-label="Width of the radial band">
+      <div class="readings"><div>Full / first slope<output id="orbit-ratio" for="orbit-c"></output></div><div>Beyond second order<output id="orbit-gap" for="orbit-c orbit-d"></output></div></div>
+      <p class="caption" id="orbit-caption"></p>
+      <p class="caption">Bars compare the infima over profiles at this width. <a href="letter.html#noise-law">Vacuum variance</a> has a different dependence on resolution. For <i>L</i> = log(1/<i>d</i>), its leading term at fixed charge is <strong id="noise-growth"></strong> on the full orbit and <strong id="noise-second"></strong> through second order.</p>
+    </div>
+  </section>
+  <section class="lesson rule" id="current">
+    <div>
+      <p class="kicker">07 <span>The current behind the price</span></p>
+      <h2>How much can a finite sum establish?</h2>
+      <p>A current acting on the vacuum creates a one-particle state. Does restricting to states generated by the stress tensor lose any of its squared norm? For <i>c</i> &gt; 1, <a href="letter.html#orb-compression">Lemma 48</a> proves that the entire norm survives.</p>
+      <p>Each bar counts only contributions through the selected conformal weight. The calculation uses exact fractions. At <i>c</i> = 1.01, even weight 20 accounts for about 1.51%. The proof controls the missing terms without extrapolating the bars.</p>
+      <p>The proof uses a single stress vector. A loss of norm would amplify its single-particle component while leaving its pair component unchanged. Since the components are orthogonal, any nonzero single-particle component rules out that loss. Lean checks the argument under the <a href="lean/ASSUMPTIONS.md">stated physical assumptions</a>.</p>
+      <p><a href="letter.html#orb-dual">Corollary 49</a> shows that stress operators generate the entire current Fock space from the vacuum. The half-line algebras coincide. For a bounded interval, the operators commuting with both exterior half-lines form the current algebra.</p>
+      <p>Möbius covariance was known for dual nets. Identifying this vacuum dual with the current net also gives covariance under smooth orientation-preserving diffeomorphisms of the circle.</p>
+      <p class="links"><a href="letter.html#orb-saturation">Norm comparison →</a><a href="letter.html#orb-share">Finite sums →</a><a href="lean.html#CurrentExample-L170">Free current in Lean →</a><a href="lean.html#CurrentPhysical-L85">Lemma 48 in Lean →</a><a href="lean.html#CurrentPhysical-L95">Cyclicity →</a><a href="lean.html#CurrentDual-L108">Corollary 49 in Lean →</a></p>
+    </div>
+    <div class="interactive">
+      <h3 id="share-title">Lower bounds on the retained squared norm</h3>
+      <table class="share-table" aria-labelledby="share-title">
+        <thead><tr><th scope="col">Charge <i>c</i></th><th scope="col">Fraction accounted for</th><th scope="col">At least</th></tr></thead>
+        <tbody>
+          <tr data-shares="9900 11609 12519 13146 13627 14018 14349 14634 14887 15112"><th scope="row">1.01</th><td><span class="share-track" aria-hidden="true"><span style="width:1.5112%"></span></span></td><td><output for="current-h">1.5112%</output></td></tr>
+          <tr data-shares="90909 106336 114370 119818 123949 127280 130071 132473 134582 136461"><th scope="row">1.1</th><td><span class="share-track" aria-hidden="true"><span style="width:13.6461%"></span></span></td><td><output for="current-h">13.6461%</output></td></tr>
+          <tr data-shares="333333 386064 411727 428303 440432 449946 457746 464338 470037 475049"><th scope="row">1.5</th><td><span class="share-track" aria-hidden="true"><span style="width:47.5049%"></span></span></td><td><output for="current-h">47.5049%</output></td></tr>
+          <tr data-shares="500000 572916 606453 627267 642049 653378 662491 670074 676540 682160"><th scope="row">2</th><td><span class="share-track" aria-hidden="true"><span style="width:68.2160%"></span></span></td><td><output for="current-h">68.2160%</output></td></tr>
+          <tr data-shares="900000 958333 975114 982617 986769 989374 991147 992428 993392 994144"><th scope="row">10</th><td><span class="share-track" aria-hidden="true"><span style="width:99.4144%"></span></span></td><td><output for="current-h">99.4144%</output></td></tr>
+          <tr data-shares="960000 990476 996177 998035 998834 999240 999472 999615 999708 999772"><th scope="row">25</th><td><span class="share-track" aria-hidden="true"><span style="width:99.9772%"></span></span></td><td><output for="current-h">99.9772%</output></td></tr>
+          <tr data-shares="990000 998850 999713 999896 999953 999975 999986 999991 999994 999996"><th scope="row">100</th><td><span class="share-track" aria-hidden="true"><span style="width:99.9996%"></span></span></td><td><output for="current-h">99.9996%</output></td></tr>
+          <tr data-shares="999000 999928 999984 999994 999997 999998 999999 999999 999999 999999"><th scope="row">1000</th><td><span class="share-track" aria-hidden="true"><span style="width:99.9999%"></span></span></td><td><output for="current-h">99.9999%</output></td></tr>
+        </tbody>
+      </table>
+      <div class="control"><label for="current-h">Maximum weight <i>H</i> <output id="current-h-value" for="current-h">20</output></label><div><button data-for="current-h" data-value="2">2</button><button data-for="current-h" data-value="18">18</button><button data-for="current-h" data-value="20">20</button></div></div>
+      <input id="current-h" type="range" min="2" max="20" step="2" value="20" aria-label="Maximum conformal weight">
+      <p class="caption">At <i>c</i> = 2, the terms through weight <strong id="share-h">20</strong> account for at least <strong id="share-two">68.2160%</strong>. Each percentage uses the partial price multiplied by (<i>c</i> − 1) / <i>c</i>² and is rounded down. The formula requires <i>c</i> &gt; 1.</p>
+    </div>
+  </section>
+  <section class="lesson rule" id="profiles">
+    <div>
+      <p class="kicker">08 <span>Choosing radial weights</span></p>
+      <h2>Where should the measurement put its weight?</h2>
+      <p>Divide the band of radii into 40 equal strips. When the limiting slope is finite, its optimal profile gives every strip the same weight. To minimize the vacuum variance as the band narrows, give more weight to both edges.</p>
+      <p>The limiting distribution for variance is the <a href="letter.html#noise-arc">arcsine law</a>. It assigns two thirds of the weight to the outer quarters together. Smooth profiles that taper off just inside each endpoint can approach this distribution.</p>
+      <p>At any fixed profile the same sequence of readouts approaches both limits. At first order the arcsine profile saves about 0.114 × <i>c</i> / 3 in variance relative to flat weight as the band narrows. The leading logarithm stays the same.</p>
+      <p class="links"><a href="letter.html#sec-shape">Derivation →</a><a href="letter.html#noise-constant">Unit charge →</a><a href="letter.html#noise-gram">Gram series →</a><a href="lean.html#NoiseProfile">Lean proof steps →</a></p>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="sea">Flat · slope</span><span class="orange">Arcsine · variance</span></div>
+      <svg class="plot" viewBox="0 0 480 242" role="img" id="profile-plot" aria-label="Probability per strip under flat and arcsine weighting"></svg>
+      <div class="control"><label for="edge-width">Width at each edge <output id="edge-label" for="edge-width"></output></label><div><button data-for="edge-width" data-value="5">5%</button><button data-for="edge-width" data-value="10">10%</button><button data-for="edge-width" data-value="25">25%</button></div></div>
+      <input id="edge-width" type="range" min="5" max="45" step="5" value="25" aria-label="Fraction of the band at each edge">
+      <div class="readings"><div>Edge weight · flat<output id="edge-flat" for="edge-width"></output></div><div>Edge weight · arcsine<output id="edge-arc" for="edge-width"></output></div></div>
+      <p class="caption" id="edge-note"></p>
+    </div>
+  </section>
+  <section class="lesson rule" id="thermal">
+    <div>
+      <p class="kicker">09 <span>Geometric thermal states</span></p>
+      <h2>How does heat change the measured length?</h2>
+      <p>Give the two directions of propagation different temperatures. Inside the measured diamond, this thermal state agrees with a smooth deformation of the vacuum. The same length observable therefore works here too.</p>
+      <p>At radius <i>v</i>, each direction contributes one sixth of log(sinh <i>y</i> / <i>y</i>) per unit central charge, with <i>y</i> = 2π<i>vT</i>. The teal curve averages the sum over the radii. It also gives the change in classical geodesic length on the planar cover of a rotating BTZ black hole, in entropy units.</p>
+      <p>At high temperatures the leading term is the horizon entropy density times the mean interval length. Try equal temperatures, then change their ratio. The result uses the geometric thermal state. Other thermal states can differ.</p>
+      <p class="links"><a href="letter.html#orb-kms">Corollary 50 →</a><a href="letter.html#orb-thermal">Equation (245) →</a><a href="lean.html#Thermal-L30">Thermal formula in Lean →</a><a href="checks/orbit.py">Geodesic check ↗</a></p>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="sea">Mean shift / <i>c</i></span><span class="orange">High-temperature term / <i>c</i></span></div>
+      <svg class="plot" viewBox="0 0 480 234" role="img" id="thermal-plot" aria-label="Thermal length change and its leading term as both temperatures rise"></svg>
+      <div class="control"><label for="temperature">Temperature <i>T</i>₊ <output id="temperature-value" for="temperature">1.50</output></label><div><button data-for="temperature" data-value="25">Cool</button><button data-for="temperature" data-value="400">Hot</button></div></div>
+      <input id="temperature" type="range" min="5" max="400" step="5" value="150" aria-label="Temperature in the plus direction">
+      <div class="control"><label for="heat-ratio">Ratio <i>T</i>₋ / <i>T</i>₊ <output id="heat-ratio-value" for="heat-ratio">0.50</output></label><div><button data-for="heat-ratio" data-value="50">Half</button><button data-for="heat-ratio" data-value="100">Equal</button><button data-for="heat-ratio" data-value="200">Double</button></div></div>
+      <input id="heat-ratio" type="range" min="25" max="200" step="5" value="50" aria-label="Ratio of the minus temperature to the plus temperature">
+      <div class="readings"><div>Mean shift / <i>c</i><output id="thermal-mean" for="temperature heat-ratio"></output></div><div>Leading term / <i>c</i><output id="thermal-leading" for="temperature heat-ratio"></output></div></div>
+      <p class="caption">The smooth profile in the <a href="checks/orbit.py">numerical check</a> has radii from 0.66 to 0.90 and mean radius 0.78. The horizontal axis varies <i>T</i>₊ at fixed ratio. Zero is the vacuum limit.</p>
+    </div>
+  </section>
+  <section class="lesson rule" id="cuts">
+    <div>
+      <p class="kicker">10 <span>Two nested cuts</span></p>
+      <h2>Does the outer algebra contain the inner area?</h2>
+      <p>Two binary observables give the same vacuum histogram. A central bit misses the packet profile by more than 0.0109. A localized oscillator projection reaches an error of 0.00001 on the same incident states.</p>
+      <p>Both choices allow exact recovery at each cut separately. For the oscillator, the inner projection can be as far as possible from the outer algebra. The largest possible distance is ½, since the outer algebra can always use half the identity.</p>
+      <p>Move the overlap closer to one. The modes become more alike, yet the strongest test moves to ever higher oscillator occupation. At fixed energy the projection distance goes to zero. With enough energy the probability error approaches 14.64 percentage points, the maximum for any pair of binary questions.</p>
+      <p class="links"><a href="letter.html#micro-nested">Theorem 9 →</a><a href="letter.html#micro-binary">Proposition 16 →</a><a href="letter.html#code-main">Theorem 17 →</a><a href="letter.html#joint-main">Corollary 18 →</a><a href="letter.html#joint-universal">Universal bound →</a><a href="#sectors">Resolve all levels ↓</a></p>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="sea">Distance at occupation <i>j</i></span><span class="orange">Maximum over <i>j</i></span></div>
+      <svg class="plot" viewBox="0 0 480 234" role="img" id="cut-plot" aria-label="Projection distance contributed by each oscillator occupation"></svg>
+      <div class="control"><label for="overlap">Smearing overlap <i>c</i> <output id="overlap-value" for="overlap">0.850</output></label><button data-for="overlap" data-value="999">Nearly coincident</button></div>
+      <input id="overlap" type="range" min="100" max="999" step="1" value="850" aria-label="Smearing overlap in thousandths">
+      <div class="readings"><div>Maximizing occupation<output id="peak-mode" for="overlap">2</output></div><div>Projection distance<output id="peak-gap" for="overlap">0.499515</output></div></div>
+      <p class="readout-note">Even with an optimized encoding, commuting readouts miss one of the two yes probabilities by at least <output id="joint-error" for="overlap">14.63%</output> in the worst case over all states.</p>
+      <p class="caption">The plot evaluates <a href="letter.html#code-distance">equation (85)</a> at integer occupations for distinct modes. The horizontal scale adapts to the maximum. Occupation refers to the two local oscillator modes. It does not count incident gravitons.</p>
+    </div>
+  </section>
+  <section class="lesson rule" id="sectors">
+    <div>
+      <p class="kicker">11 <span>Complete sector measurements</span></p>
+      <h2>What if both cuts must report every level?</h2>
+      <p>A binary test asks one yes or no question per cut. Now give each cut <i>m</i> labels. The first <i>m</i> − 1 oscillator levels have separate labels. All higher levels share the last one. A single apparatus must produce a pair of labels with the right probabilities at both cuts.</p>
+      <p>At overlap 0.9999, twelve labels already force the worst error in a single probability above 14.726 percentage points. That exceeds the binary maximum. Try 13 or 14 labels at the same overlap, then 344 at 0.99999, where the bound rises to 35.264 points.</p>
+      <p>As distinct cuts approach and the number of labels grows, the optimal error tends to 50 points, also in total variation. Measuring one cut at random and guessing the other is then asymptotically optimal. The test allows arbitrarily energetic states. At identical cuts the error is zero.</p>
+      <p class="links"><a href="letter.html#joint-many">Theorem 51 →</a><a href="letter.html#many-finite">Finite bounds →</a><a href="lean.html#SectorBounds-L255">Twelve labels in Lean →</a><a href="checks/joint.py">Exact checks ↗</a></p>
+    </div>
+    <div class="interactive">
+      <div class="control"><div class="key"><span class="sea">Proved lower bound</span><span class="orange" id="sector-reference">Binary maximum</span></div>
+        <button id="sector-scale" type="button" aria-controls="sector-plot">Show both bounds</button></div>
+      <svg class="plot" viewBox="0 0 480 234" role="img" id="sector-plot" aria-label="Bounds on the error of one joint readout at distinct mode overlaps"></svg>
+      <div class="control"><label for="sector-count">Labels <i>m</i> <output id="sector-count-value" for="sector-count">12</output></label><div><button data-for="sector-count" data-value="12">12</button><button data-for="sector-count" data-value="13">13</button><button data-for="sector-count" data-value="14">14</button><button data-for="sector-count" data-value="26">26</button><button data-for="sector-count" data-value="101">101</button><button data-for="sector-count" data-value="344">344</button></div></div>
+      <input id="sector-count" type="range" min="12" max="344" step="1" value="12">
+      <div class="control"><label for="sector-overlap">Overlap <i>c</i> <output id="sector-overlap-value" for="sector-overlap">0.99990</output></label><div><button data-for="sector-overlap" data-value="99990">0.9999</button><button data-for="sector-overlap" data-value="99999">0.99999</button></div></div>
+      <input id="sector-overlap" type="range" min="99900" max="99999" step="1" value="99990" aria-label="Overlap of the two oscillator modes">
+      <div class="readings"><div>Error above<output id="sector-lower" for="sector-count sector-overlap"></output></div><div>Error at most<output id="sector-upper" for="sector-count"></output></div></div>
+      <p class="caption" id="sector-caption"></p>
+    </div>
+  </section>
+  <section class="lesson rule" id="band">
+    <div>
+      <p class="kicker">12 <span>Limited frequencies</span></p>
+      <h2>How much energy does local imitation take?</h2>
+      <p>Frequencies between 1 and 2 can combine to imitate a wave of frequency 3 near the origin. Increase the number of matched derivatives and watch the local error fall as the required squared norm climbs.</p>
+      <p>For the gravitational packet the logarithm of the required global energy ratio is 2<i>Rk</i> log <i>k</i> + <i>O</i>(<i>k</i>) at carrier <i>k</i> in a parent of radius <i>R</i>. This holds even for a fixed fractional improvement over vacuum. The correction matters at moderate frequencies.</p>
+      <p>With a global energy budget per unit local entropy and the stated geometric comparison, a bounded radiation detector suffices. For small tolerance η, put <i>L</i> = log(1/η) / log log(1/η). The <a href="letter.html#budget-variance">weighted variance sum</a> gives a sufficient range of order <i>L</i>⁴. Even a single shell of frequencies forces that fourth power in the trace estimate. For the detector range, the lower bound on classes with interior grows linearly in <i>L</i>. The optimal rate is open.</p>
+      <p class="links"><a href="letter.html#band-main">Theorem 19 →</a><a href="letter.html#budget-main">Theorem 20 →</a><a href="letter.html#budget-upper">Range bound →</a><a href="lean.html#BandCost">Band cost in Lean →</a><a href="lean.html#TraceSharp-L132">Trace lower bounds in Lean →</a></p>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="sea">Target cos(3<i>u</i>)</span><span class="orange">Band approximation</span></div>
+      <svg class="plot" viewBox="0 0 480 234" role="img" id="band-plot" aria-label="Real parts of the target oscillation and its band approximation"></svg>
+      <div class="control"><label for="order">Matched order <i>n</i> <output id="order-value" for="order">4</output></label><button data-for="order" data-value="8">Match eight</button></div>
+      <input id="order" type="range" min="0" max="8" value="4" step="1">
+      <div class="readings"><div>Error at <i>u</i> = 1<output id="band-error" for="order">0.05398</output></div><div>Least squared norm<output id="band-norm" for="order">956,025</output></div></div>
+      <p class="caption">The plot shows real parts. The error uses the full complex wave at the dashed line. This <a href="letter.html#band-toy">one-dimensional example</a> illustrates cancellation. The gravitational theorem uses a different norm and accuracy condition.</p>
+    </div>
+  </section>
+  <section class="lesson dark" id="parents">
+    <div>
+      <p class="kicker">13 <span>Time separation</span></p>
+      <h2>One parent can rule out extra information</h2>
+      <p>The inner diamond has radius <i>r</i>. Its enclosing diamond is centered a time <i>T</i> later. If the excess is quadratic and lies within the magnetic budget, a test on the parent’s time-even waves constrains every wave in the child.</p>
+      <p>The factor multiplies the test tolerance and the least extension energy. At zero tolerance the excess vanishes for every positive separation, assuming compatibility on those waves.</p>
+      <p class="links"><a href="letter.html#par-one">Corollary 32 →</a><a href="lean.html#Rigidity">Lean argument →</a></p>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="sea">Parent · radius 4r</span><span class="orange">Child · radius r</span></div>
+      <svg class="plot" viewBox="0 0 480 266" role="img" aria-label="Spacetime section with a parent diamond and a time-shifted inner diamond. Time increases upward.">
+        <path class="axis" d="M30 133H450M215 263V3"/>
+        <path d="M215 5 343 133 215 261 87 133Z" fill="#1e555e" fill-opacity=".72" stroke="#7edacc" stroke-width="2"/>
+        <path d="M87 133H343" stroke="#7edacc" stroke-dasharray="4 4"/>
+        <text x="20" y="24">Time ↑</text><text x="366" y="126">Space →</text>
+        <circle cx="215" cy="133" r="3" fill="#7edacc"/>
+        <g id="child" transform="translate(0 32)">
+          <path d="M215 101 247 133 215 165 183 133Z" fill="#ffad79" fill-opacity=".18" stroke="#ffad79" stroke-width="2.4"/>
+          <path d="M183 133H247" stroke="#ffad79" stroke-dasharray="4 3"/>
+          <circle cx="215" cy="133" r="3" fill="#ffad79"/>
+          <path d="M247 133H366" stroke="#ffad79" stroke-opacity=".7"/>
+        </g>
+        <path id="delay" d="M358 133H366V165H358" fill="none" stroke="#ffad79"/>
+        <text id="delay-label" x="378" y="161">T = 1.00r</text>
+      </svg>
+      <div class="control"><label for="shift">Separation <output id="shift-value" for="shift">1.00r</output></label><button data-for="shift" data-value="100">Set T = r</button></div>
+      <input id="shift" type="range" min="10" max="250" step="5" value="100" aria-label="Time separation in hundredths of the child radius">
+      <div class="readings"><div>Propagation lags <i>m</i><output id="lags" for="shift">1</output></div><div>Stability factor<output id="factor" for="shift">2.000</output></div></div>
+      <p class="caption">The steps occur because <i>m</i> is the smallest integer with <i>mT</i> ≥ <i>r</i>. At <i>T</i> ≥ <i>r</i> locality alone suffices for the stated factor.</p>
+    </div>
+  </section>
+  <section class="lesson" id="radii">
+    <div>
+      <p class="kicker">14 <span>One allocation for all waves</span></p>
+      <h2>Which layer needs the most variance?</h2>
+      <p>Split the distance to the outer sphere into equal intervals. Before the wave arrives, allocate the available charge variance among the layers. A thin wave can probe any one of them.</p>
+      <p>For orthogonal increments the optimal allocation makes every annular test equally costly. The outermost layer needs the largest share. Increase the number of radii to see how its share changes.</p>
+      <p class="links"><a href="letter.html#th-equalizer">Theorem 41 →</a><a href="letter.html#tab-uniform">Table II →</a><a href="checks/radial.py">Exact solver ↗</a></p>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="sea">Variance share by layer</span><span class="orange">Outermost layer</span></div>
+      <svg class="plot" viewBox="0 0 480 234" role="img" id="allocation" aria-label="Optimal charge variance shares from the center to the outermost layer"></svg>
+      <div class="control"><label for="layers">Number of radii <output id="layer-value" for="layers">8</output></label><div><button data-for="layers" data-value="2">2</button><button data-for="layers" data-value="8">8</button><button data-for="layers" data-value="64">64</button></div></div>
+      <input id="layers" type="range" min="2" max="64" step="1" value="8">
+      <div class="readings triple"><div>Optimal cost <i>K</i><output id="cost" for="layers"></output></div><div>First layer<output id="first" for="layers"></output></div><div>Last layer<output id="last" for="layers"></output></div></div>
+      <p class="caption">The bars use <a href="letter.html#eq-solve">the triangular systems in equation (182)</a>. The exact rational calculation independently reproduces all six rows of Table II.</p>
+    </div>
+  </section>
+  <section class="lesson rule" id="pair">
+    <div>
+      <p class="kicker">15 <span>Two radii</span></p>
+      <h2>How much do correlations buy?</h2>
+      <p>At half the outer radius, independent layers cost 4/3. Allowing correlated charges lowers the infimum to 16/15. The plot compares the dimensionless products of variance and twice the normalized preparation cost.</p>
+      <p>Correlations slow the growth on finer grids. Both costs still diverge with unrestricted radial resolution, even in a single angular sector.</p>
+      <p class="links"><a href="letter.html#ex-two">Example 44 →</a><a href="lean.html#TwoRadii">Proofs of both bounds →</a></p>
+    </div>
+    <div class="interactive">
+      <div class="key"><span class="orange">Orthogonal increments</span><span class="sea">Correlated charges</span></div>
+      <svg class="plot" viewBox="0 0 480 234" role="img" id="comparison" aria-label="Both two-radius costs rise with radius ratio. The correlated cost lies below the orthogonal cost."></svg>
+      <div class="control"><label for="ratio">Inner / outer radius <output id="ratio-value" for="ratio">0.50</output></label><button data-for="ratio" data-value="50">Set half radius</button></div>
+      <input id="ratio" type="range" min="5" max="95" step="1" value="50" aria-label="Inner radius as a percentage of the outer radius">
+      <div class="readings"><div>Orthogonal <i>K</i><output id="independent" for="ratio"></output></div><div>Correlated <i>γ</i>₂²<output id="correlated" for="ratio"></output></div></div>
+      <p class="caption">The curves show 1 / (1 − <i>a</i>/2) and 1 / (1 − <i>a</i>²/4), where <i>a</i> is the radius ratio. The plotted endpoints are limits.</p>
+    </div>
+  </section>
+  <section class="results rule" id="proof">
+    <div class="pair">
+      <div>
+        <p class="kicker">16 <span>Proofs</span></p>
+        <h2>Which steps does Lean check?</h2>
+        <p>The paper has 51 numbered results. Lean checks seven reduced statements and parts of 34 more. Five results reuse earlier proofs. The remaining five have written proofs only.</p>
+        <p>For Lemma 48 and Corollary 49, Lean constructs the <a href="lean.html#CurrentExample-L170">free current</a> and proves the implications under stated assumptions. The paper supplies the remaining analytic and physical inputs. The full bulk dynamics and uniqueness of the self-adjoint extension remain open.</p>
+        <p class="links"><a href="lean/COVERAGE.md">Result by result →</a><a href="lean/ASSUMPTIONS.md">Assumptions →</a><a href="letter.html#sec-discussion">Discussion →</a></p>
+      </div>
+      <div>
+        <h3>From the article to the proof</h3>
+        <ul class="proof-routes">
+          <li><a href="letter.html#scan-main"><span>Theorem 1</span> Wave scan</a><a href="lean.html#Stencil-L148" aria-label="Lean bound for the wave scan">Lean →</a></li>
+          <li><a href="letter.html#micro-nested"><span>Theorem 9</span> Nested cuts</a><a href="lean.html#NestedCuts-L546" aria-label="Lean energy estimate for nested cuts">Lean →</a></li>
+          <li><a href="letter.html#ads-main"><span>Theorem 10</span> Geodesic length</a><a href="lean.html#Geodesic-L132" aria-label="Lean bound for geodesic length">Lean →</a></li>
+          <li><a href="letter.html#orb-main"><span>Theorem 14</span> Full orbit</a><a href="lean.html#OrbitEnergy-L78" aria-label="Lean energy sum for the full orbit">Lean →</a></li>
+          <li><a href="letter.html#budget-main"><span>Theorem 20</span> Detector range</a><a href="lean.html#EnergyTrace-L106" aria-label="Lean range bound for Theorem 20">Lean →</a></li>
+          <li><a href="letter.html#orb-compression"><span>Lemma 48</span> Current norm</a><a href="lean.html#CurrentPhysical-L85" aria-label="Lean compression result for Lemma 48">Lean →</a></li>
+          <li><a href="letter.html#orb-dual"><span>Corollary 49</span> Dual algebra</a><a href="lean.html#CurrentDual-L108" aria-label="Lean duality result for Corollary 49">Lean →</a></li>
+          <li><a href="letter.html#orb-kms"><span>Corollary 50</span> Thermal length</a><a href="lean.html#Thermal-L89" aria-label="Lean thermal average in Corollary 50">Lean →</a></li>
+          <li><a href="letter.html#joint-many"><span>Theorem 51</span> All sector labels</a><a href="lean.html#MultiReadout-L199" aria-label="Lean limit for Theorem 51">Lean →</a></li>
+        </ul>
+        <p class="links"><a href="lean.html#replay">Check the proofs →</a><a href="lean/REPLAY.json">Replay record ↗</a><a href="README.md">Reproduce the checks →</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="tg-wrap"><a href="#content">Back to the beginning ↑</a><a href="paper/article.tex">LaTeX source</a><a href="CITATION.bib">BibTeX</a><a href="CITATION.cff">Citation</a><a href="LICENSE-CC-BY-4.0.md">CC BY 4.0</a><a href="LICENSE">MIT software</a></footer>
+</body></html>

@@ -1,0 +1,318 @@
+\begin{abstract}
+Can area be central in every causal diamond and still track a
+passing wave? With translation covariance, positive energy,
+a faithful parent vacuum and radial continuity, commutation
+at nested cuts forces translation invariance. In three-dimensional
+anti-de Sitter gravity we ask how much noncommutation is needed
+to measure geodesic length. In the product Virasoro vacuum we
+construct a local self-adjoint observable with the prescribed
+mean on every smooth boundary-graviton deformation. Its mean
+in geometric thermal states agrees with the classical
+rotating black hole formula on the line. For central charge $c>1$ per chirality and radial resolution $d$, the least
+limiting commutator slope of bounded local approximants is
+$\pi c^2/[3d(c-1)]$. Testing every derivative at the vacuum
+already forces this price. The current norm identity behind
+the result also identifies the line dual of the vacuum
+Virasoro net at $c>1$ with the $U(1)$ current net.
+The least vacuum variance grows as
+$c^2\log(1/d)/[3(c-1)]$. At $c=1$ the slope diverges even
+at fixed resolution and the variance grows as $\log^2(1/d)/27$.
+As the radial band shrinks, variance and slope minimization
+select arcsine and uniform weights, respectively. Matching only
+the first response gives slope $\pi c/(3d)$. Adding all exterior
+second responses replaces $c$ by $c+\sigma(c)$ with
+$\sigma(c)\to1$ at large $c$.
+
+In four dimensions we construct two binary areas with identical
+vacuum statistics and exact complementary recovery at each cut.
+Only one assignment respects inclusion, and it misses the wave.
+For the other, nearby cuts approach the largest possible error
+of commuting binary readouts. When one apparatus must resolve
+both full area distributions, the optimal worst-case probability
+error over all states tends to $1/2$ as distinct cuts approach
+and the number of sectors grows. We bound the information lost
+in tracking the wave. At fixed frequency band and bounded
+global energy per unit local entropy, a comparison of area
+with entropy gives local detectors of range
+$O((\log(1/\eta)/\log\log(1/\eta))^4)$ at tolerance $\eta$.
+\end{abstract}
+\maketitle
+\bookmarksetup{startatroot}
+
+\section{A ball crossing a wave}\label{sec:intro}
+
+A compact wave packet passes just inside the surface of a ball.
+Move the center away from the packet. Its contribution to the area
+loss drops to zero at the rim. How accurately could a fixed quantum
+observable track this change if it were moved with the ball?
+
+For a single cut, quantum error correction can assign the
+area to the center of a logical algebra~\cite[Sec.~5.2]{Harlow}.
+Tensor networks with multipartite edge modes can have
+noncommuting area operators~\cite{ASW}. We ask a more
+specific question about strictly nested cuts. If the
+algebras respect inclusion, areas central in their own
+diamonds must commute for nested diamonds. A small shift
+in time leaves a strictly smaller concentric diamond inside
+the larger one. We will use precisely these pairs to test
+whether the area can change under translations.
+
+The decisive quantity is the rate at which a vacuum
+commutator changes under an infinitesimal relative time
+shift of two nested cuts. Theorem~\ref{micro:nested} bounds
+the energy created by an area in terms of this rate.
+Theorem~\ref{ads:main} applies the bound to a specific
+gravitational response. For boundary intervals in
+three-dimensional anti-de Sitter space, halving the range
+of radii over which one averages the geodesic length doubles
+the optimal rate at fixed accuracy and profile shape.
+Theorem~\ref{curve:main} asks the same measurement to reproduce
+a second derivative as well. We construct a pulse for which
+the linearized length charge has zero second response
+while the geometric length has nonzero curvature. This
+difference forces a strictly positive additional cost.
+
+Theorem~\ref{all:main} asks how the answer changes when
+one measurement must pass every such test. At vanishing
+error the cost of the second response alone grows
+inversely with the width. We find its coefficient at
+every $c\ge1$. At fixed positive error, however, the same
+exterior tests cannot resolve sufficiently narrow changes
+of the radial profile. The two limits give different
+answers even with the same class of bounded observables.
+On the classical boundary-graviton phase space,
+Proposition~\ref{br:main}
+recovers the change of length at finite deformation using
+two null shifts.
+
+Theorem~\ref{orb:main} addresses the corresponding quantum
+problem on the smooth vacuum orbit. A current with one
+endpoint sent to infinity measures a derivative of the
+finite length. Its norm after restriction to the stress
+theory determines the exact coefficient $c^2/(c-1)$. At
+large $c$ this is $c+1+1/c+O(c^{-2})$. The coefficient
+of $1/c$ reverses sign compared with stopping at the
+second tests. Corollary~\ref{noise:main} gives the least
+vacuum variance in all three problems. Locally the same
+operator also measures the mean length change in geometric
+thermal states with two chiral temperatures
+(Corollary~\ref{orb:kms}).
+
+The current argument has a consequence independent of the
+length law. For $c>1$ the line stress unitaries generate
+the full current Fock space from the vacuum. The half-line
+algebras coincide, and the vacuum dual of the Virasoro
+net is the $U(1)$ current net (Corollary~\ref{orb:dual}).
+It inherits the current action of circle diffeomorphisms.
+The wave experiment below tests a different geometric
+quantity.
+
+In four-dimensional Minkowski space set $c_{\rm light}=1$ and
+$\epsilon=G_N\hbar$. The ball is the middle slice of a background
+causal diamond. In the perturbed metric we measure its boundary
+area at fixed proper volume, stationary through first order under
+variations of the filling and the rim, with center and frame fixed.
+This prescription differs from fixing both tips. Write
+\begin{equation}\label{scan:area}
+ d_D(f)=[\lambda^2]\frac{A_{0,D}-\overline A_D(\lambda f)}
+                              {4\epsilon},
+ \qquad N_b(r)=\frac{(b^2-r^2)_+}{2b}.
+\end{equation}
+The bar averages the two signs of the incident wave. A quantity in
+units of $4\epsilon$ is dimensionless. Relative entropies use nats.
+
+Choose the translated radius as the unit of length. Use a parent
+$P$ of radius $R=20$ at the origin and time zero. In the simplest
+experiment the unit ball has center $(1+s)n$ at time $t$, with
+$n$ a unit vector and $|t|,|s|\le1/4$. Send a standing packet
+centered at the origin, with its two rays moving along $\pm v$,
+$v\perp n$. Both rays have the same distance from the center.
+The limiting response, in units of the parent radiative cost, is
+\begin{equation}\label{scan:rim}
+ \frac{K(t,s)}{N_R(0)},\qquad
+ K(t,s)=\left(-s-\frac{s^2+t^2}{2}\right)_+ .
+\end{equation}
+\input{scan}
+At $t=0$ the two spatial slopes at $s=0$ are $-1$ and $0$ before
+normalization, as shown in Fig.~\ref{fig:scan}. A fixed detector at one time cannot test the
+relativistic spectrum. A small interval of central times suffices.
+
+\subsection{Resources for the wave experiment}
+
+Let $\mathcal M$ denote the parent microscopic von Neumann algebra
+with faithful normal reference $\varphi$, represented by the vacuum
+vector $\Omega$. A normal unital completely positive map
+$T:\mathcal R_P\to\mathcal M$ reads out the free radiation in the
+Heisenberg convention. Its reference $\omega=\varphi\circ T$ is
+the faithful local Fock vacuum. For each tested wave $f$ there are
+normal states $\rho_\pm=\rho_{\pm\lambda,f}$ on the same parent,
+with $\rho_\pm\circ T=\nu_{\pm\lambda f}$ the local coherent states.
+All relative entropies below are finite for the small amplitudes
+used. Set
+\begin{equation}\label{scan:resources}
+\begin{aligned}
+ D(\nu_{\pm\lambda f}\Vert\omega)&=\lambda^2 s_P(f),\\
+ \Delta_\pm&=D(\rho_\pm\Vert\varphi)-\lambda^2 s_P(f),\\
+ J&=\sup_f\frac{2}{s_P(f)^2}
+        \liminf_{\lambda\downarrow0}
+        \frac{\Delta_++\Delta_-}{2\lambda^4}.
+\end{aligned}
+\end{equation}
+Only packets with $s_P(f)>0$ enter. Data processing makes each
+$\Delta_\pm$ nonnegative. Finiteness of $J$ is a substantive
+resource condition. Even a small positive information loss
+proportional to $\lambda^2$ gives $J=\infty$. The supremum comes
+after the amplitude limit. No common amplitude interval is assumed.
+
+Assign a bounded self-adjoint observable $A_y\in\mathcal M$ to
+each translated ball $y=(t,s)$. Its normalization is that
+of \eqref{scan:area}. Define
+\begin{equation}\label{scan:calibration}
+\begin{aligned}
+ \ell_y(f)&=\lim_{\lambda\downarrow0}
+ \frac{\varphi(A_y)-\tfrac12(\rho_++\rho_-)(A_y)}{\lambda^2},\\
+ |\ell_y(f)-d_y(f)|&\le\eta\,s_P(f),\\
+ V&=\sup_y\operatorname{Var}_{\varphi} A_y .
+\end{aligned}
+\end{equation}
+The error is absolute in units of the outer response, including
+where the local target is zero. Every position uses the same
+two states for a given wave. The observables need not commute.
+
+Let $J_f$ denote the quantity inside the supremum defining
+$J$. For one packet define
+\begin{equation}\label{energy:budget}
+\begin{aligned}
+ B&=\sup_y\|A_y-\varphi(A_y)I\|,\qquad
+ C_A=B+\sqrt{2V},\\
+ q_P(f)&=\inf_{g\sim_P f}\frac{\|g\|^2}{s_P(f)},\\
+ \delta_f&=\sup_y |d_y(f)/s_P(f)-K(y)/10|,\\
+ \eta_f&=\eta+\delta_f+C_A q_P(f).
+\end{aligned}
+\end{equation}
+Here $g\sim_P f$ means equality of the coherent states on
+the parent for all amplitudes. One can always take $g=f$.
+The range parameter $B$ measures the largest excursion from
+the vacuum mean. Adding a constant leaves it unchanged.
+
+\begin{theorem}[Range and cost of a continuous scan]\label{scan:main}
+Let $A_{t,s}=U(t,s)A_{0,0}U(t,s)^*$ on the scan, for a strongly
+continuous unitary representation leaving $\Omega$ invariant
+with joint spectrum in $\{(p_0,p):p_0\ge |p|\}$.
+For any tested packet with $J_f<\infty$ and every integer $m\ge10$,
+\begin{equation}\label{energy:single}
+ \frac1{1050m}<\eta_f+\frac{\sqrt{VJ_f}}{\cosh(13m/10)} .
+\end{equation}
+The test uses $2m+3$ spatial positions and one time average.
+In particular $VJ_f>\exp(1/(500\eta_f))$ if
+$0<\eta_f\le10^{-5}$.
+
+If the tested family contains the standing packet sequence
+of Section~\ref{sec:packets} and $J<\infty$, then
+\begin{equation}\label{scan:exponential}
+       VJ\ >\ \exp\left(\frac1{500\eta}\right)
+       \quad(0<\eta\le10^{-5}).
+\end{equation}
+Exact calibration is impossible with finite $V,J$ in this
+second experiment. There it suffices to impose the packet
+limit away from the rim.
+\end{theorem}
+
+Equation~\eqref{energy:single} retains the amplitude limit at
+one fixed packet. Proposition~\ref{scan:sample} removes that
+last limit. The scan generators may act on a larger vacuum
+space than the parent cyclic space. Translations need not
+preserve the parent algebra. Section~\ref{sec:response} gives
+a sufficient condition for the sequence result to extend to
+positive unbounded areas.
+
+\lead{What distinguishes two area operators?}
+Theorem~\ref{micro:nested} replaces $V$ in the cost bound
+by a rate of change of vacuum commutators for strictly
+nested regions. When nested areas commute, even unlimited
+loss cannot remove the calibration error. The argument
+requires a common parent with faithful vacuum, the spectrum
+condition above and a weak radial limit of the centered
+vacuum vectors. It needs no assumption about commutation
+of overlapping balls of the same radius.
+
+Proposition~\ref{micro:binary} compares two areas in one
+model. They have identical vacuum probabilities at each
+position. One is central in the original local algebra.
+For the other the exponential
+order in \eqref{scan:exponential} is attained by varying
+only the prepared states. At a single carrier, bounds
+\eqref{cert:bounds} and \eqref{finite:loss} also give tests
+without a sequence of waves. Theorem~\ref{code:main}
+realizes both areas as conditional entropy terms for
+individual cuts. It quantifies how much inclusion must fail
+for the second assignment and at what energy this is visible.
+Corollary~\ref{joint:main} tests the two area probabilities
+against commuting physical readouts in any encoding. The
+probability test ranges over all states with bounded mean
+energy. The calibration test uses only the incident waves.
+For a growing number of sectors, Theorem~\ref{joint:many}
+asks for one readout of both complete labels. With no
+energy cap, choosing at random which cut to measure and
+guessing the other label is asymptotically optimal.
+
+\lead{Which cost is forced?}
+At fixed range an accurate calibration of a broad packet may
+still have a large $\delta_f$. For a sharp packet the readout
+itself may account for the response if $C_A q_P(f)$ is large.
+Only when all three errors are small does the exponential test
+give a large lower bound. We will show that fixing the allowed
+frequencies and fixing the energy available to synthesize a
+wave have different consequences. With both restrictions
+in place, the construction in Theorem~\ref{budget:main}
+uses a detector range growing at most as the fourth power
+of $\log(1/\eta)/\log\log(1/\eta)$ at tolerance $\eta$.
+
+\subsection{Relation to entropy and area fluctuations}
+
+Entanglement equilibrium motivates comparing information with
+area at fixed volume~\cite{Jacobson}. Observer algebras and
+gravitational boundary variables give different microscopic
+descriptions of subregions~\cite{JSS,CF}. Calculations of area
+fluctuations from gravitational phase space and from averaged
+stretched-horizon variables~\cite{CHZ,KV}, and of modular
+fluctuations from shockwaves~\cite{VZ}, concern particular
+observables and states. Here the variance enters a lower bound
+together with the information cost of a family of preparations.
+We make no identification of these different area operators.
+
+The argument combines recovery of states after a channel
+\cite{Hollands}, the modular flow of free radiation in a ball
+\cite{LMPR,Longo}, and the
+relativistic spectrum condition. The use of a spacelike frequency
+test is related to the analytic restrictions on vacuum matrix
+elements in local field theory~\cite{SW}. The converse construction
+uses a large cancellation of allowed frequencies, related to
+superoscillations in remote state preparation~\cite{BKR}.
+Here the quantity controlled is the relative entropy discarded
+by one channel at fourth order in the incident amplitude.
+
+For the gravitational input we use the stationary prescription
+of~\cite{Dynamics,Reconstruction}. We derive the packet response
+from the Einstein constraint. The full comparison with the
+radial scalar description~\cite{Benedetti,LM} enters only in
+further applications.
+
+A time-sampled gravitational clock and a projection onto
+bounded readings are studied in linearized gravity by
+Silva~\cite{Silva}. Basso~\cite{Basso} obtains a bound on
+fluctuations of area changes using a stochastic correspondence
+with horizon energy transfer. Our test uses the vacuum
+variance of the same operator across preparations. We assume
+neither correspondence nor clock identification.
+
+Sections~\ref{sec:response}--\ref{sec:spectrum} prove
+Theorem~\ref{scan:main}. Section~\ref{sec:attainment} gives
+a matching order with an auxiliary field. Section~\ref{sec:microscopic}
+tests centrality and compares the two area operators.
+Sections~\ref{sec:band}
+and \ref{sec:bounded} compare two energy budgets within one
+frequency band. Sections~\ref{sec:arrays} and \ref{sec:nesting}
+treat finite arrays and locality. Appendices~\ref{app:pulses}
+and \ref{app:orbit} prove the stress and current results.
+Appendix~\ref{app:many} treats complete sector readouts.

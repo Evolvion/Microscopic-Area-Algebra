@@ -1,0 +1,156 @@
+\subsection{How accurate must the compensating means be?}\label{sec:precision}
+
+The divergence for exact matching could be sensitive to the
+precision demanded of a microscopic theory. Allow the leading
+coefficient in \eqref{eq:shifts} to be $-\ell_i(x)$, with
+\begin{equation}\label{eq:tolerance}
+ |\ell_i(x)-s_i(x)|\le \eta s_n(x),\qquad 0\le\eta\le1 .
+\end{equation}
+This is an absolute error in units of the outer response, the same
+at every radius, including the outermost. Set $\ell_0=0$.
+We continue to divide the cost by $s_n^2$.
+The optimization in this appendix concerns the reservoir alone. A nonzero mean error
+does not satisfy the exact constraint of Appendix~\ref{sec:model}.
+
+Write $K_\eta$ for the infimum with orthogonal increments and
+$G_\eta^2$ for the infimum with arbitrary charges and $V_{\max}$.
+The next result shows that neither divergence requires arbitrarily
+accurate measurements.
+
+\begin{theorem}[Uniform errors]\label{th:precision}
+For $\eta\ge1/2$ both products equal $(1-\eta)^2$.
+For $0\le\eta<1/2$, let $\tau\ge0$ be the unique solution of
+\[
+ (1+\tau)e^{-\tau}=1-2\eta,\qquad
+ m=e^{-\tau},\qquad E_\eta=m^2(\tau+\tfrac12).
+\]
+On a uniform radial grid,
+\begin{equation}\label{eq:precisionK}
+ K_\eta=E_\eta\log n+O(\sqrt{\log n}).
+\end{equation}
+For arbitrary grids with $M$ occupied bins,
+\begin{equation}\label{eq:precisionG}
+ G_\eta=\min_{\max_{ij}|H_{ij}-C_{ij}|\le\eta}\gamma_2(H)
+       =(1-2\eta)\frac{\log M}{\pi}+O(1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{The threshold.}
+The last charge alone forces a product at least $(1-\eta)^2$
+by \eqref{eq:var}. For $\eta\ge1/2$ the constant target
+$(1-\eta)s_n$ at every radius suffices, since $0\le s_i\le s_n$.
+One binary register common to every region attains the bound.
+All subsequent increments are zero.
+
+\lead{Correlated charges.}
+Given a feasible reservoir, take a subsequential limit of the
+normalized target vector $\ell/s_n$ along each of the $n$ annular
+preparations. These vectors form the columns of an admissible $H$.
+Equation~\eqref{eq:lin} with $\ell$ in the numerator gives the lower
+bound $\gamma_2(H)$ on the square root of the product. Conversely,
+if $s/s_n=C\alpha$ with $\alpha$ a probability vector, take
+$\ell/s_n=H\alpha$. The construction in Theorem~\ref{th:correlated}
+applies to any invertible $H$ in this box. A singular $H$ can be
+approached inside the box by $(1-\delta)H+\delta C$ since the
+determinant is a nonzero polynomial in $\delta$.
+The norm is continuous. Its triangle inequality follows by taking
+direct sums of factorizations with balanced row and column norms,
+and a matrix unit has norm one. The minimum thus exists and the
+same infimum holds for genuine marginal logarithms.
+In the lower bound of Theorem~\ref{th:scales}, opposing entries
+at separation $d$ now differ by at least $1-2^{1-d}-2\eta$.
+This gives the lower asymptotic in \eqref{eq:precisionG}. For the
+upper bound use $(1-2\eta)C+\eta\mathbf 1\mathbf 1^\top$, which
+lies in the box since all entries of $C$ belong to $[0,1]$.
+
+\lead{The shell profile.}
+For the orthogonal problem take $n\ge2$ and measure depth by
+$z_i=-\log(1-i/n)$ for $0\le i<n$, $z_n=\infty$, $L=z_{n-1}=\log n$.
+If a thin shell lies at radius $1-e^{-t}$ in units of $R$, write
+\[
+ F_t(z)=\frac{N_{1-e^{-z}}(1-e^{-t})}{N_1(1-e^{-t})},\qquad
+ G(u)=(1-e^{-u})_+ .
+\]
+Both $F_t(z)$ and $G(z-t)$ vanish before $z=t$. For $z>t$,
+\begin{equation}\label{eq:profileerror}
+ |F_t'(z)-G'(z-t)|\le e^{-z}.
+\end{equation}
+Indeed, writing $a=e^{-z}$ and $b=1-e^{-t}$,
+$F_t'(z)=e^{t-z}(1+b^2/(1-a)^2)/(1+b)$.
+Since $0\le b\le1-a\le1$, we have
+$b^2\le b^2/(1-a)^2\le1$. Its distance from $b$ is at
+most $1-b=e^{-t}$.
+
+Use the functions
+\begin{align*}
+ q(u)&=\begin{cases}
+ 0&u<0,\\
+ \min\{m,e^{-u}\}&u\ge0,
+ \end{cases}\\
+ U(u)&=\eta+\int_{-\infty}^u q(v)\,dv .
+\end{align*}
+Starting at height $\eta$, the line of slope $m$ on $[0,\tau]$
+is tangent to $G-\eta$ at $\tau$. The two functions agree
+thereafter. Consequently $|U-G|\le\eta$ everywhere, and
+$\int q^2=E_\eta$.
+\lead{Upper bound.}
+For each shell choose the normalized targets
+$F_t(z_i)-G(z_i-t)+U(z_i-t)$ for $1\le i\le n$, taking the
+index-zero target to be zero. Their increments have a main part
+$\int_{z_{i-1}}^{z_i}q(z-t)\,dz$ for $i<n$, with main part zero
+for $i=n$. By \eqref{eq:profileerror} the remaining part has
+absolute value at most
+\[
+ b_i=\eta\mathbf 1_{\{i=1\}}+
+       \int_{z_{i-1}}^{z_i} e^{-z}\,dz+\mathbf 1_{\{i=n\}} .
+\]
+Here the final term covers $\int_L^\infty q(z-t)\,dz\le1$.
+Set $a_i=z_i-z_{i-1}$ for $i<n$ and $a_n=0$. Allocate variance
+in proportion to $a_i+\sqrt L\,b_i$. By Cauchy--Schwarz, the sum
+of the squared main parts divided by $a_i$, omitting the last
+cell, is at most $E_\eta$. Splitting each denominator between the
+two parts by the same inequality gives total cost before
+normalization at most $E_\eta+\sum_i b_i/\sqrt L$. The weights
+sum to $L+\sqrt L\sum_i b_i$, with $\sum_i b_i\le3$. Finally,
+average the targets over the shell distribution of a general wave
+as in \eqref{eq:row}. The error stays within \eqref{eq:tolerance},
+and the cost estimate follows by convexity. The independent
+registers attain this allocation.
+\lead{Lower bound.}
+For a feasible allocation $p_i=v_i/V$ denote its worst product
+by $K'$. Use the test values $b_i(t)=q(z_{i-1}-t)$ at $0\le t\le L$.
+For any packet let $d_i$ be the increments of $\ell_i/s_n$.
+Testing the variational bound \eqref{eq:var} with the scaled
+coefficients $L b_i(t)s_n/V$ gives
+\[
+ K'\ge 2L\sum_i d_i b_i(t)-L^2\sum_i p_i b_i(t)^2 .
+\]
+This test also works for zero variance cells. By summation by
+parts, replacing $\ell/s_n$ by $s/s_n$ in the pairing loses at
+most $2m\eta$. In fact $b_i(t)$ is unimodal and bounded by $m$,
+so its total variation including a final drop to zero is at most
+$2m$. Pass to the thin shell at $t$ in the exact targets. This
+gives a pointwise inequality without needing a measurable choice
+of approximate shell targets.
+
+Write $\Delta_i F_t=F_t(z_i)-F_t(z_{i-1})$. Replacing $F_t$
+by $G(\cdot-t)$ in $\sum_i b_i(t)\Delta_i F_t$ costs at most
+$me^{-t}$ by \eqref{eq:profileerror}. For $G_t(z)=G(z-t)$ direct integration gives
+\begin{multline*}
+ \int_0^L\sum_i b_i(t)\Delta_i G_t\,dt\\
+ =\sum_i(1-e^{-(z_i-z_{i-1})})
+      \int_0^{z_{i-1}}q(u)e^{-u}\,du\\
+ \ge L(m-m^2/2)-m .
+\end{multline*}
+Indeed the prefactors are $1/(n-i+1)$ and sum to at least $L$.
+Extending the integrals to infinity gives $m-m^2/2$ each,
+with omitted tails at most $m e^{-z_{i-1}}$ each. The weighted
+tails sum to at most $m$. Now average the bound on $K'$ over
+$0\le t\le L$, using $\int_0^L b_i(t)^2dt\le E_\eta$. We obtain
+\[
+ K'\ge 2L\big(m-m^2/2-2m\eta\big)-4m-LE_\eta
+      =LE_\eta-4m,
+\]
+as $m(1+\tau)=1-2\eta$. This proves \eqref{eq:precisionK}.
+\end{proof}

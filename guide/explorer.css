@@ -1,0 +1,87 @@
+/* Offline proof index and independent source pane. */
+.proofs {--mono:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace}
+.proofs [hidden] {display:none!important}
+.proofs .intro,.proofs .verification {display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(24px,6.6vw,104px);align-items:center;padding:clamp(26px,3vw,45px) 0}
+.proofs .intro h1 {font-size:clamp(2.44rem,4vw,3.8rem);line-height:1.07;margin:8px 0 10px}
+.proofs .intro p:not(.kicker,.links),.proofs .verification p:not(.kicker,.links) {color:var(--muted);font-size:1.02rem}
+.proofs .intro .kicker {margin-bottom:0}
+.proofs .jumpbox {max-width:530px;justify-self:end;width:100%}
+.proofs label {font-size:.94rem;font-weight:610;display:block;margin-bottom:6px}
+.proofs :is(input[type=search],select) {border:1px solid #afbfbd;background:#fff;color:var(--ink);border-radius:5px;width:100%;min-width:0;font:400 .96rem/1.35 var(--sans);min-height:40px;padding:7px 10px;text-overflow:ellipsis}
+.proofs #proof-jump>div,.proofs .filters {display:flex;align-items:center;gap:8px}
+.proofs #proof-jump button {padding:10px 15px;background:var(--ink);color:white}
+.proofs #proof-jump button:hover {background:var(--teal)}
+.proofs .links {gap:5px 17px;font-size:.925rem;font-weight:560;margin-top:12px}
+.proof-layout {display:grid;grid-template-columns:minmax(298px,26%) minmax(0,1fr);align-items:start;gap:clamp(22px,2.4vw,40px);padding-bottom:32px}
+.proofs .index,.proofs .source {min-width:0;background:white;border-radius:9px;border:1px solid var(--rule);overflow:hidden}
+.proofs .index {display:flex;flex-direction:column;position:sticky;top:15px;max-height:calc(100dvh - 30px)}
+.proofs .filter {padding:17px 17px 12px;border-bottom:1px solid var(--rule);background:#eff4f1}
+.proofs .filters {justify-content:space-between;margin:9px 0}
+.proofs .filters label {font:500 .84rem/1.35 var(--sans);display:flex;gap:6px;align-items:center;margin:0}
+.proofs .filters input {accent-color:var(--teal);margin:0}
+.proofs #reset {font-size:.85rem;color:var(--teal);text-decoration:underline;text-underline-offset:.2em;padding:4px}
+.proofs #reset:hover {color:var(--rust)}
+.proofs #total {font-size:.85rem;font-weight:400;color:var(--muted)}
+.proofs #matches {overflow:auto;min-height:0;scrollbar-width:thin}
+.proofs .group {display:flex;flex-direction:column;padding:6px 0}
+.proofs .group+.group {border-top:1px solid #deebe7}
+.proofs .index a {border-left:3px solid transparent;padding:6px 11px;font: .835rem/1.36 var(--mono);text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+.proofs .index .groupname {font:600 .93rem/1.35 var(--sans);color:var(--muted)}
+.proofs .index a:hover {color:var(--teal);background:#f0f8f6}
+.proofs .index a[aria-current] {color:var(--teal);background:#def0ec;border-color:var(--teal)}
+.proofs .source {margin-bottom:1rem}
+.proofs .summary {padding:clamp(17px,1.9vw,25px)}
+.proofs .summary .kicker {margin:0 0 9px;overflow-wrap:anywhere}
+.proofs .summary h2 {font-size:clamp(1.7rem,2.25vw,2.13rem);letter-spacing:-.03em;line-height:1.12;margin-bottom:.6rem;text-wrap:pretty}
+.proofs .summary p:not(.links,.kicker) {font-size:1rem;color:#35515a;line-height:1.48}
+.proofs .filebar,.proofs #proof-tools {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.proofs .filebar {color:#b9d5d5;background:#143941;padding:10px 20px;font-size:.84rem;border-bottom:1px solid #31545a}
+.proofs .filebar a {color:#e2f5ee;font-weight:600;overflow-wrap:anywhere}
+.proofs .filebar a:hover {color:#ffd19b}
+.proofs #proof-tools {margin-left:auto}
+.proofs #proof-tools button {border:1px solid #66878b;color:#effbf5;padding:6px 10px;font-size:.82rem}
+.proofs #proof-tools button:is(:hover,[aria-pressed=true]) {color:#12373c;background:#deefe9}
+.proofs pre {font:.9rem/1.66 var(--mono);overflow:auto;background:#0d2b32;color:#e5f4ee;padding:1rem 0;margin:0;tab-size:2}
+.proofs pre:focus-visible {outline-offset:-3px}
+.proofs .source pre {position:relative;scrollbar-color:#658284 #133840}
+.proofs.browsing .source pre {max-height:clamp(350px,71dvh,860px)}
+.proofs pre code {font:inherit}
+.proofs .line {display:inline-block;min-width:100%;scroll-margin-top:22vh;padding:0 1rem 0 0}
+.proofs .line a {width:3.3rem;display:inline-block;text-align:right;padding-right:1rem;text-decoration:none;color:#93b4b5;user-select:none;font-size:.81rem}
+.proofs .line a:hover {color:white}
+.proofs .line a::before {content:attr(data-n)}
+.proofs .line b {color:#83e1cd}
+.proofs .declaration b,.proofs .declaration {color:#ffd197}
+.proofs .comment {color:#adcdcc;font-style:italic}
+.proofs .line:is(:target,.selected) {background:#244e55;box-shadow:inset 4px 0 #ffc487}
+.proofs .line:is(:target,.selected) a {color:#fff}
+.proofs.wrap-code .line {white-space:pre-wrap;overflow-wrap:anywhere;width:100%;padding-left:3.3rem;text-indent:-3.3rem;vertical-align:top}
+.proofs.wrap-code .line a {text-indent:0}
+.proofs .return {display:block;padding:10px 20px;font-size:.88rem}
+.proofs .verification {border-top:1px solid var(--rule);align-items:start}
+.proofs .verification h2 {font-size:clamp(2rem,4vw,2.85rem);margin-bottom:1rem}
+.proofs .verification p+p,.proofs details {margin-top:1rem}
+.proofs .verification pre {border-radius:6px;margin:1rem 0;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.proofs summary {cursor:pointer;color:var(--teal);font-weight:600;font-size:.94rem}
+.proofs details p {margin-top:.6rem}
+@media (max-width:860px) {
+  .proofs .intro,.proofs .verification,.proof-layout {grid-template-columns:minmax(0,1fr)}
+  .proofs .jumpbox {max-width:none}
+  .proofs .index {position:static;max-height:350px}
+  .proofs .filter {padding:13px 15px 9px}
+  .proofs .filters {margin:6px 0}
+  .proofs .filebar {padding:10px 14px}
+  .proofs .source pre {font-size:.82rem}
+  .proofs .line a {width:2.6rem;padding-right:.7rem}
+  .proofs.wrap-code .line {padding-left:2.6rem;text-indent:-2.6rem}
+  .proofs .summary .kicker {flex-wrap:wrap;gap:6px}
+}
+@media (max-width:480px) {
+  .proofs .intro .kicker {flex-wrap:wrap}
+  .proofs .intro h1 {font-size:clamp(2rem,9.3vw,2.6rem)}
+  .proofs #proof-tools {margin-left:0;width:100%}
+  .proofs .summary .kicker span::before {display:none}
+}
+@media (scripting:none) {
+  .proofs .filter,.proofs #proof-jump {display:none}
+}

@@ -1,0 +1,129 @@
+\subsection{Can the area pay the fourth-order cost?}\label{sec:fourth}
+
+So far the area test has concerned only the coefficient of $\lambda^2$.
+The stronger branch requirement $b_\lambda\ge0$ at every sufficiently
+small amplitude has a different answer. In this section we impose
+that stronger requirement as a test of the microscopic model. We
+make no assumption about the fourth-order area of an Einstein wave.
+
+\subsubsection{One bit fails and two bits suffice}
+
+Consider an electric wave with $s>0$ and $p_D=0$. In
+\eqref{eq:area} the area loss divided by $4\epsilon$ is exactly
+$\lambda^2s$. The entropy loss in \eqref{eq:max} is
+$\lambda^2s$ \emph{plus} the register relative entropy, strictly
+positive for any nonzero shift. Thus $b_\lambda<0$ even though
+$b_2=0$. More generally, a register-only readout on a single bit
+has expectation affine in the excited population. Once its quadratic
+response is fixed, it has no freedom to pay a quartic cost under
+the prescribed population shift.
+
+Use two independent equal-gap bits instead. On a radial chain use
+one pair per layer $i$. Let $p_i=1/(1+e^{g_i})$ be the thermal
+population in this section, $v_i=g_i^2p_i(1-p_i)$ the variance of
+one charge, and $Z_{ia}=g_i(r_{ia}-p_i)$ for occupations
+$r_{ia}\in\{0,1\}$, $a=1,2$. Set $e_{ia}=Z_{ia}/\sqrt{v_i}$.
+Use the product preparation with both populations in layer $i$
+equal to $p_i-\lambda^2d_i/(2g_i)$. This restores exactly the
+same constrained means. At fixed radiation marginal the product
+still maximizes entropy. The mean sum of each pair is prescribed,
+and its two identical tilted bits have log density affine in that
+sum. The proof of Theorem~\ref{th:prep} therefore applies.
+The reservoir cost is
+\begin{equation}\label{eq:pairQ}
+ \begin{aligned}
+ D(\theta_{\lambda,x}\Vert\theta)&=\lambda^4 Q(x)+O_x(\lambda^6),\\
+ Q&=\sum_i\frac{d_i^2}{4v_i},\quad V=2\sum_i v_i .
+ \end{aligned}
+\end{equation}
+
+Write $w=A_{0}/(4\epsilon)$ for the outer reference mean and
+$F$ for a positive function of the registers, in units of
+$4\epsilon$. For waves with zero magnetic data the strengthened
+requirement reads
+\begin{align}
+ w-\mathbb E_{\lambda,x}F&=\lambda^2s_n+O_x(\lambda^4),\notag\\
+ w-\mathbb E_{\lambda,x}F&\ge\lambda^2s_n+
+                  D(\theta_{\lambda,x}\Vert\theta).\label{eq:branch4}
+\end{align}
+The second line is imposed for every fixed such wave at sufficiently
+small amplitude. It agrees with the entropy test in the finite
+constrained system. For the continuum targets we treat it as an
+explicit inequality on the reservoir. Multiplication by the
+independent magnetic factor of \eqref{eq:random} preserves this
+inequality, since its expectation is at most one and equals one
+on the electric tests.
+\begin{proposition}[A positive correction]\label{th:repair}
+For $w>1$ and any finite grid, sufficiently small gaps give a
+solution of \eqref{eq:branch4} with any prescribed positive
+variance proportions. One choice, for $1<k<w$, is
+\begin{equation}\label{eq:factor4}
+ F=w\prod_i\left(1+\frac{Z_{i1}+Z_{i2}-k e_{i1}e_{i2}}w\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Each numerator added to $w$ is bounded below by
+$-2g_i p_i-k(1-p_i)/p_i$, tending to $-k$ at small gap.
+The factors have mean one. Their numerator fluctuations have
+variance $2v_i+k^2$ by independence. Under the shifted product
+the mean of each factor is exactly
+\[
+ 1-\frac{\lambda^2 d_i}{w}
+    -\frac{k\lambda^4 d_i^2}{4v_i w}.
+\]
+Thus the quartic coefficient of $w-\mathbb E_{\lambda,x}F$ is
+$k Q-\sum_{i<j}d_i d_j/w$. By Cauchy--Schwarz,
+$(\sum_i d_i)^2\le2VQ$. Choose $V<(k-1)w$.
+Then the quartic coefficient strictly exceeds $Q$ whenever
+$s_n>0$. This gives the inequality for small nonzero amplitude.
+If $s_n=0$ every shift vanishes. The small-gap branch realizes
+any fixed proportions after common rescaling by continuity.
+\end{proof}
+
+For a finite chain with every $w_D>1$, choose a common
+$1<k<\min_D w_D$ and sufficiently small gaps. Using the product
+up to each radius with its own mean gives the correction
+simultaneously. The coefficient $k$ is an extra choice of readout.
+It is invisible at quadratic order.
+
+\subsubsection{The cost of a positive correction at the outer radius}
+
+Equation~\eqref{eq:factor4} pays a variance penalty on every layer.
+The scale that matters for the best outer readout turns out to be
+the number $M$ of occupied depth bins. Fix the two-copy product
+preparation above. Take $v_i=c a_i$, $c>0$, where $a_i$ now
+denotes the \emph{unnormalized} weight $w_i$ of
+Theorem~\ref{th:equalizer}. This choice attains the optimal
+orthogonal resource product $K$. Write $\mu$ for the vacuum
+law of the bits.
+\begin{theorem}[Fluctuations of the corrected area]\label{th:grouped}
+Let $F\ge0$ have vacuum mean $w$ and satisfy \eqref{eq:branch4}
+for the specified paired product preparations. Assume its
+expectation on the electric tests depends only on these registers.
+Then
+\begin{equation}\label{eq:linear4}
+ \operatorname{Var}_{\mu}F\ge V+M/14.
+\end{equation}
+For $w\ge1$ and gaps $g_i\le\log 2$ one also has
+\begin{equation}\label{eq:exponential4}
+ \log\!\left(1+\frac{\operatorname{Var}_{\mu}F}{w^2}\right)
+ \ge \frac{M}{896w^2}.
+\end{equation}
+Conversely, for $w\ge600$ one can choose sufficiently small
+gaps in these proportions and a positive outer readout with
+\begin{equation}\label{eq:upper4}
+ \log\!\left(1+\frac{\operatorname{Var}_{\mu}F}{w^2}\right)
+ \le \frac{19601M}{w^2}.
+\end{equation}
+The numerical constants are sufficient bounds.
+\end{theorem}
+
+The proof is in Appendix~\ref{app:fourth}. The conclusion concerns
+the variance of the register factor. At fixed $w\ge600$ the
+logarithm of its normalized second moment has order $M$ in the
+small-gap class. This obstruction already occurs with a single
+angular sector. In contrast with Theorem~\ref{th:contrast}, it
+requires a particular product preparation and a branch inequality
+beyond quadratic order. Additional fourth-order population shifts,
+correlated excitations or a direct radiative area response on the
+electric waves can change the conclusion.

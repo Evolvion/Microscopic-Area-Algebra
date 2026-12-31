@@ -1,0 +1,49 @@
+\subsection{A packet at a specified frequency}\label{sec:finitepacket}
+
+Return to unit radius. We give enough information to check all
+three terms of the single-packet test. The wave fixes two of
+them up to the factor $C_A$. A proposed microscopic model must
+supply its own calibration and range.
+
+Let $\zeta$ be any nonnegative smooth radial function of
+integral one supported in $|y|<10^{-3}$. Put
+\[
+ \chi_0(y)=(1-|y|^2)_+^6,\qquad
+ \chi(y)=(\chi_0*\zeta)(1.001y).
+\]
+Use \eqref{scan:seed} at the origin with this bump,
+$v\perp n$, width $\rho=2/\sqrt k$ in place of $\delta$,
+and zero initial velocity. Any nonzero overall factor gives
+the same ratios.
+
+\begin{proposition}[A finite carrier]\label{cert:packet}
+For $k\ge10^6$ the resulting packet satisfies
+\begin{equation}\label{cert:bounds}
+ \begin{aligned}
+ \delta_f&<0.032/\sqrt k,\qquad k\le k_{\rm eff}<1.04 k,\\
+ 0.015&< k\,q_P(f)<0.016 .
+ \end{aligned}
+\end{equation}
+Under the scan hypotheses of Theorem~\ref{scan:main}, take
+$k=10^6$, $\eta\le10^{-5}$ and $B\le1400$. Then
+\[
+ \eta_f<10^{-4},\quad VJ_f>7.84\times10^{10},\quad
+ J_f>4\times10^4 .
+\]
+\end{proposition}
+
+The proof of \eqref{cert:bounds} in Appendix~\ref{app:packet}
+uses moments of the free wave energy to control the profile
+even at a grazing rim. Both stationary displacements are
+included. In the example the profile costs at most
+$32\times10^{-6}$ and the range term costs less than
+$54.1\times10^{-6}$ since $C_A\le(1+\sqrt2)B$ and
+$\sqrt2<1.415$. Thus $\eta_f<96.1\times10^{-6}$.
+The last row of Table~\ref{tab:scan} has
+$S_{25}>104.3\times10^{-6}$. Using
+$\cosh(25)>3.6\times10^{10}$ in \eqref{cone:cost} gives
+$\sqrt{VJ_f}>2.8\times10^5$. Here $V\le B^2$ and $V>0$
+since zero variance in a faithful state would make each
+area constant, contradicting calibration at $(0,-1/4)$.
+The loss bound concerns a fourth-order coefficient in
+the small-amplitude limit.

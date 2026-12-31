@@ -1,0 +1,197 @@
+\subsection{One readout on the whole vacuum orbit}\label{sec:orbit}
+
+The same operator can be tested on a finite deformation
+and on every derivative at the vacuum. We do both.
+Let $U=(U_+,U_-)$ be a pair of smooth orientation-preserving
+circle diffeomorphisms, in the inverse convention of
+\eqref{ads:response}. Write $\Psi_U$ for the resulting
+product vacuum state vector, up to phase. The chiral target is
+\begin{equation}\label{orb:law}
+\begin{aligned}
+ B_U(b,x)&=\log\frac{(x-b)^2 U'(x)U'(b)}
+                              {[U(x)-U(b)]^2},\\
+ \ell_w(U)&=-\frac c{12}\sum_{j=\pm}\int w(v)
+                          B_{U_j}(-v,v)\,dv .
+\end{aligned}
+\end{equation}
+Use a real chart containing the image of the measured
+interval, possible by postcomposing with a vacuum symmetry.
+The formula is independent of that choice. It agrees with
+\eqref{br:chord}, including the factor $1/12$ for a
+logarithm of a squared ratio.
+
+Take sequences of bounded self-adjoint local families as
+in Theorem~\ref{ads:main}. Center their unit readouts $A_i$
+in the vacuum. We call a sequence calibrated on the orbit if
+\begin{equation}\label{orb:tests}
+ \langle\Psi_U,A_i\Psi_U\rangle\longrightarrow\ell_w(U)
+\end{equation}
+in $C^\infty$ on compact parameter sets of each smooth
+finite-dimensional family of maps. Thus the values and all
+mixed derivatives converge. We can also ask only for the
+derivatives at the identity, of every positive order, along
+products of flows of real trigonometric vector fields on the
+circle. Call these the derivative tests. We make no inference
+from a formal Taylor series to a value at finite amplitude.
+
+\begin{theorem}[Length on the vacuum orbit]\label{orb:main}
+In the product Virasoro vacuum, for $c>1$ per chirality,
+the two classes of sequences have the same least limiting
+slope. In either class,
+\begin{equation}\label{orb:price}
+ \inf_{(A_i)}\,\liminf_i\,\chi_i
+   =\frac{\pi}{3}\frac{c^2}{c-1}\int w^2 .
+\end{equation}
+There is a sequence calibrated on the orbit for which the
+limit exists and equals this value. It also satisfies
+\eqref{all:tests} with errors tending to zero. The infimum of
+\eqref{orb:price} over profiles of width $d$ is
+$\pi c^2/[3d(c-1)]$. At $c=1$ the slope tends to infinity
+even for the derivative tests alone.
+
+For every $c\ge1$ there is a self-adjoint operator $X$
+affiliated with the unit diamond algebra, defined on every
+$\Psi_U$, with mean \eqref{orb:law}. The construction gives
+$A_i\Psi_U\to X\Psi_U$ in norm, also at $c=1$.
+Any sequence passing the derivative tests that converges
+in norm on these vectors has the same action there.
+We assert no uniqueness of self-adjoint extension.
+Even without such convergence, the derivative tests force
+$\|A_i\|\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Appendix~\ref{app:orbit} gives the details. For $c>1$ put
+$\lambda^2=(c-1)/12$. Realize the stress on the line as
+the stress of a current plus a derivative of that current.
+The current acquires a mean proportional to $U''/U'$.
+Send $b$ to infinity by a vacuum symmetry. In this chart
+the mean measures $\partial_x B_U(b,x)$. Integrate back
+from $x=b$, where $B_U$ vanishes. The anchor must be included
+in the localization interval. Smooth the endpoints and use
+bounded functions of the current before removing regulators.
+
+The current has its full two-point norm after compression
+to the stress vacuum sector (Lemma~\ref{orb:compression}).
+In fact, a smaller norm would
+force the one-current and two-current parts of the stress
+to exceed its total norm. Sending the anchor to infinity
+therefore gives an exact sum rule for the components of
+the length vector under the M\"obius group. At each weight
+the same Hankel isometry as in Appendix~\ref{app:pulses}
+converts that component to energy. This gives
+\eqref{orb:price}. Conversely the derivative tests fix
+every finite rotation matrix element of the vacuum
+vector. Theorem~\ref{micro:nested} then gives the lower
+bound. At $c=1$ a current square gives the required
+expectations, but its sum of energy coefficients diverges.
+\end{proof}
+
+To see why $X$ is unbounded, take $U'$ arbitrarily small
+throughout both endpoint bands while keeping it one on a
+central subinterval. The endpoint separation stays bounded
+below and the length change grows without bound.
+Compensate the integral of $U'-1$ outside the measured
+interval so that the map is the identity near infinity.
+Locality transfers this obstruction to the derivative tests
+by \eqref{orb:action}. The prescribed mean concerns the
+vacuum orbit. Its bulk interpretation on arbitrary states
+is open.
+
+\lead{Thermal intervals.}
+Locality also fixes the mean in the geometric thermal
+state with a separate temperature for each chirality.
+On the measured diamond this state agrees with a smooth
+deformation of the vacuum. Corollary~\ref{orb:kms} gives
+the mean and compares it with a classical geodesic in
+the planar cover of the rotating
+Ba\~nados--Teitelboim--Zanelli (BTZ) black hole.
+
+\lead{What higher derivatives cost.}
+In units of $(\pi/3)\int w^2$, the three prices at $c>1$ are
+\begin{equation}\label{orb:gap}
+\begin{aligned}
+ c,\qquad c+\sigma(c),\qquad \frac{c^2}{c-1}&=c+1+\frac1{c-1},\\
+ \frac{c^2}{c-1}-c-\sigma(c)
+ &=\frac{242-24\pi^2}{c}+O(c^{-2}).
+\end{aligned}
+\end{equation}
+The difference is strictly positive. At $c=2$ the last
+price is $4$, twice the linear answer. No renormalization
+of the gravitational input in \eqref{orb:law} has been made.
+
+Bilocals and Virasoro blocks appear in the Wilson-line
+construction of Fitzpatrick et al.~\cite{Wilson}, the
+expansion of Chen et al.~\cite{Chen}, and the boundary
+graviton theory of Cotler and Jensen~\cite{CJ}. Derivatives
+in a mass parameter also give tree-level length correlators
+\cite{Siva}. A useful comparison is the light-pole exponent
+$-2\alpha_1\alpha_2$ of Collier et al.~\cite[Eq.~(2.27)]{CGMP}.
+With $h_i=\alpha_i(Q-\alpha_i)$ and $Q^2=(c-1)/6$, its
+negative mixed weight derivative at zero is $12/(c-1)$,
+the sum in \eqref{orb:sum}. This comparison alone would
+require control of the differentiated remainder. The
+current argument bypasses that interchange and needs no
+family of primary fields through weight zero.
+
+\subsection{The least vacuum noise}\label{sec:noise}
+
+The slope weights each excitation by its energy. The vacuum
+variance counts the same excitations without that weight.
+At fixed profile the two optimizations have a common
+realizing sequence.
+
+\begin{corollary}[Vacuum variance]\label{noise:main}
+At fixed $w$ define the least limiting variance by
+\[
+ V_j(w)=\inf_{(A_i)}\,\liminf_i\,\|A_i\Omega\|^2 .
+\]
+Require vanishing first-order error for $j=1$, \eqref{all:tests} at vanishing error for
+$j=2$, and either calibration in Theorem~\ref{orb:main}
+for $j=\infty$. At each fixed $w$ the least variance and
+slope are approached together. With $L=\log(1/d)$,
+\begin{equation}\label{noise:law}
+\begin{aligned}
+ \inf_w V_1(w)&=\tfrac c3 L+O(1),\\
+ \inf_w V_2(w)&=\tfrac{c+\sigma(c)}3 L+O(1),\\
+ \inf_w V_\infty(w)&=
+ \begin{cases}
+ \dfrac{c^2}{3(c-1)} L+o(L),&c>1,\\
+ L^2/27+O(L),&c=1.
+ \end{cases}
+\end{aligned}
+\end{equation}
+The asymptotics also hold for rescalings of any one
+smooth probability profile compactly supported in the
+open band.
+
+If $V_j(w)$ is within $o(1)$ of its infimum as $d\downarrow0$,
+the law of $(1-v)/d$ converges weakly to the arcsine law
+\eqref{noise:arc}. Profiles attaining the optimal finite
+slope coefficient approach the uniform law.
+\end{corollary}
+
+\begin{proof}
+The tests fix orthogonal components of the centered vacuum
+vector. In weight $h$ the variance kernel is a Legendre
+function $Q_{h-1}$ with a logarithmic singularity on
+the diagonal. Appendix~\ref{app:orbit} gives the exact
+kernel and justifies summation, including the exceptional
+case $c=1$. The constructions there control both norms.
+For the profile, the logarithmic energy of a segment governs
+the first difference between radial densities. Section
+\ref{sec:shape} gives the infima to additive $o(1)$,
+including the extra constant at $c=1$.
+\end{proof}
+
+Thus the coefficient $c/3$ familiar from interval entropy
+occurs already at first order. The second derivative changes
+the leading logarithm. The two optima at fixed profile use the same vacuum
+vector, yet the best profiles differ. The arcsine law puts
+two thirds of its mass in the outer quarters of the band,
+the flat law only half. At first order the saving in
+variance relative to flat weight tends to
+$(c/3)(3/2-\log 4)\simeq 0.114\,c/3$. The leading
+logarithm stays the same. The width is the resolution of the
+instrument. No identification of this width with a field
+theory cutoff is required.

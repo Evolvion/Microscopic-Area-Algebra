@@ -1,0 +1,368 @@
+\section{Can each area be central in its own diamond?}
+\label{sec:microscopic}
+
+In a subalgebra code with complementary recovery, entropy
+on the auxiliary factors gives a central area operator for
+one cut~\cite[Sec.~5.2]{Harlow}. What if this prescription
+extends to a continuum of diamonds? Suppose their algebras
+respect inclusion and each area is central in its own algebra.
+Then areas commute for nested diamonds, even if neither
+belongs to the center of the common parent. The choice of algebra
+matters here. For instance, the null surface Poisson brackets
+in~\cite[Sec.~6]{CF} include a noncentral area charge.
+
+There is a long history of using positive energy to constrain
+local observables. Landau's extended locality theorem
+\cite{Landau}, in the form given by Kuckert
+\cite[Theorem~3.1.1]{Kuckert}, makes the intersection of two
+dual algebras trivial for double cones with disjoint closures
+in at least three spacetime dimensions. Our regions overlap
+completely in the smaller diamond. We compare \emph{different}
+observables, use only a vacuum commutator on strictly nested
+pairs and bound an energy moment even when this commutator
+is nonzero. We need neither spacelike locality nor duality
+for this step.
+
+Work in the radius units of Section~\ref{sec:intro}. Write
+$L_r$ for the bounded area of radius $r$ at center $n$ and
+time zero, $L_1=A_{0,0}$, $a_r=(L_r-\varphi(L_r)I)\Omega$.
+Set $L_r(t)=e^{itG}L_re^{-itG}$ with $e^{itG}=U(t,0)$
+as in Theorem~\ref{scan:main}. Each $L_r(t)$ belongs to
+the algebra of its translated cut in the common parent.
+For $r,s\in(1-\rho,1]$ set
+\begin{equation}\label{micro:slope}
+ \chi_\rho=\sup_{r,s,\ 0<t<|r-s|}
+ \frac{|\varphi([L_r,L_s(t)-L_s(-t)])|}{4t}.
+\end{equation}
+Both signs compare strictly nested diamonds.
+Write $\chi=\lim_{\rho\downarrow0}\chi_\rho$.
+
+\begin{theorem}[Area at nested cuts]\label{micro:nested}
+Suppose $a_r$ is strongly measurable and square integrable
+in a left neighborhood of $1$, with weak limit $a_1$ there.
+Then $\|G^{1/2}a_1\|^2\le\chi$, allowing infinity.
+For a packet with $0<J_f<\infty$ and $\eta_f\le10^{-4}$,
+\begin{equation}\label{micro:cost}
+                 J_f\chi>2\times10^{10}.
+\end{equation}
+The exponential bounds of Theorem~\ref{scan:main} also
+hold with $\chi$ in place of $V$ for positive finite loss
+coefficients.
+If nested areas commute, every translate of $L_1$ on the
+scan equals $L_1$. Independently of the readout or its cost,
+calibration then requires
+\begin{equation}\label{micro:floor}
+ \eta\ \ge\ \tfrac12\operatorname{osc}_y[d_y(f)/s_P(f)]
+                  \ \ge\ 7/640-\delta_f .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\lead{Radial averaging.}
+Take a bounded probability density $g$ on $(1-\rho,1]$ and
+$a=\int g(r)a_r\,dr$. The vacuum expectation of the
+commutator in \eqref{micro:slope} divided by $4i$ equals
+$\operatorname{Re}\langle a_r,\sin(tG)a_s\rangle$.
+In $\langle a,\sin(tG)a\rangle$ the part with $|r-s|>t$
+is bounded in modulus by $t\chi_\rho$. The remaining strip
+contributes at most
+\[
+ 2t\|g a_\cdot\|_{L^2}\,
+       \|g\sin(tG)a_\cdot\|_{L^2}=o(t)
+\]
+by Cauchy--Schwarz at each fixed $r-s$, strong continuity
+and dominated convergence. Average from $0$ to $T$ and put
+$k(x)=(1-\cos x)/x$, $k(0)=0$. Then
+\[
+ 0\le\langle a,k(TG)a\rangle\le T\chi_\rho/2+o(T).
+\]
+As $k(Tx)/T\to x/2$ on the positive spectrum, Fatou's
+lemma gives $\|G^{1/2}a\|^2\le\chi_\rho$. Shrinking the
+interval gives the claim by weak lower semicontinuity,
+first cutting off the energy from above.
+
+If nested commutators vanish, every radial average is
+in $\ker G$. Hence $a_r\in\ker G$ almost everywhere even
+without weak continuity, by differentiation of the radial
+integral. The weak limit gives the claim at radius one.
+There the spectrum condition makes
+$a_1\in\ker G$ invariant under spatial translations as well.
+The translated operators agree on $\Omega$, hence in the
+parent by faithfulness. A constant response incurs at least
+half the oscillation. The range of $K/10$ is $[0,7/320]$.
+If the invariant vacuum is unique, $a_1\perp\Omega$ then
+forces $a_1=0$. In that case $L_1$ is scalar, its response
+vanishes and the floor increases to $7/320-\delta_f$.
+
+\lead{Removing the zero frequency.}
+For a signed measure $\tau$ on the scan put
+$F(p)=\int e^{ip\cdot y}\,d\tau(y)$ and suppose $|F|\le q$
+on the double cone. Fix $|v|\le1$. Then $F_v(x)=F(x,vx)$
+integrates $e^{ixu}$ with $u=t+vs$ in $[-1/2,1/2]$.
+On this interval the sine series
+\[
+ u=\frac4{\pi^2}\sum_{j\ge0}
+       \frac{(-1)^j\sin((2j+1)\pi u)}{(2j+1)^2}
+\]
+has absolute coefficient sum $1/2$. Integrating against the
+measure times $ie^{ixu}$ expresses $F'_v$ by translates of
+$F_v$, so $|F'_v|\le q/2$. On the forward cone,
+\[
+ |F(p)-F(0)|\le q\min(2,p_0/2)\le q\sqrt{p_0}.
+\]
+Subtract mass $F(0)$ at $(t,s)=(0,0)$, where $K=0$.
+The joint spectral theorem bounds the resulting test vector
+by $q\|G^{1/2}a_1\|$. At $b=25$ in Table~\ref{tab:scan},
+take $q=21/(20\cosh 25)$. Then \eqref{energy:representation}
+gives
+\[
+ 104.3\times10^{-6}< S_{25}\le
+ (1+q)\eta_f+q\sqrt{J_f}\,\|G^{1/2}a_1\| .
+\]
+Since $q<3\times10^{-11}$ this proves \eqref{micro:cost}.
+The table already excludes $J_f=0$ at this error.
+
+For the interpolation test \eqref{stencil:nodes}, $F(0)=0$
+already and $q=1/\cosh(13m/10)$. The same estimate proves
+\eqref{energy:single} with $\chi$ replacing $V$, so
+\eqref{scan:explicit} applies as well. Use \eqref{scan:factor}
+for the sequence, extending to the rim by continuity.
+
+In fact, writing $l=2m+2$, the spatial cancellations give
+$F_v^{(j)}(0)=0$ for $j<l$. Iterating the same sine-series
+estimate gives $\|F_v^{(l)}\|_\infty\le q/2^l$. Taylor's
+formula thus yields
+\[
+ |F(p)|\le q\min\left(1,\frac{(p_0/2)^l}{l!}\right)
+     \le q\sqrt{\frac{p_0}{2(l!)^{1/l}}}.
+\]
+One may therefore replace $V$ in \eqref{energy:single}
+by $\chi/[2(l!)^{1/l}]$ at each $m$.
+\end{proof}
+
+The scalar construction of Proposition~\ref{scan:upper}
+also gives $\chi J\le\exp(C/\eta)$. Keep the smearing fixed
+for nearby radii so that $a_r=a_1$. Then
+$\chi=\|G^{1/2}a_1\|^2$ by dominated convergence. The sine
+in \eqref{scan:scalararea} takes the vacuum to a combination
+of two coherent vectors, each of energy proportional to
+$\|g_b\|_2^2=O(1/b)$ by the massless field measure.
+This energy is fixed as the accuracy varies.
+
+The central case of \eqref{micro:floor} extends to positive
+affiliated areas varying continuously in the strong resolvent
+sense in radius. Apply the invariance argument to
+$L_r(I+L_r)^{-1}$ and invert by spectral calculus.
+For states with the required finite means this needs
+no tail condition \eqref{scan:caps}.
+
+\lead{A discrete approach to one radius.}
+The conclusion also holds along radii $1-h$ tending to one
+if $\|a_{1-h}-a_1\|\le C\sqrt h$, taking the supremum
+only over those pairs with radius one. Indeed, average the
+commutator for this pair over $0<t<h<\rho$. Writing
+$m=\langle a_1,k(hG)a_1\rangle$ gives
+\[
+ m\le h\chi_\rho/2+C\sqrt h\,\|k(hG)a_1\|
+   \le h\chi_\rho/2+C\sqrt{hm},
+\]
+since $0\le k(x)\le\min(1,x/2)$ for $x\ge0$. For finite
+$\chi_\rho$ this gives $m=O(h)$, hence finite first energy
+moment by Fatou. Now $k(hx)^2/h\to0$ dominated by $x/2$,
+so the first error term is $o(h)$. This proves the same
+energy bound.
+
+\input{geodesic}
+\input{second-response}
+\input{all-pulses}
+\input{classical-brackets}
+\input{orbit}
+
+\subsection{Two areas with the same vacuum distribution}\label{sec:binary}
+
+Return to the four-dimensional standing wave and its
+second-order area deficit.
+
+A one-diamond measurement of the vacuum distribution cannot
+tell whether the obstruction \eqref{micro:floor} applies.
+The distinction persists at fixed radiation readout and
+fixed preparations, even with just two area eigenvalues.
+
+\begin{proposition}[A binary comparison]\label{micro:binary}
+Fix a uniformly bounded and uniformly Lipschitz family of
+normalized targets as in Proposition~\ref{scan:upper}. There
+is a fixed model with two translated local areas with
+the same vacuum law. Each takes the values
+$w\pm B$ with equal probability, for $B=\tfrac12\log 2$
+and any $w\ge B$. For each sufficiently small $\eta>0$
+one set of prepared states has the following properties.
+One area is central and attains the half-oscillation error
+in \eqref{micro:floor} on every packet. The other achieves
+error at most $\eta$ with $0<\chi<\infty$. The common cost
+satisfies $J\le\exp(C/\eta)$.
+
+For a family containing the area response of the packet
+in Proposition~\ref{cert:packet} at $k=10^6$,
+the central error exceeds $0.0109$. At error $\eta\le10^{-5}$
+for the second area the same preparations satisfy
+\begin{equation}\label{micro:binaryloss}
+                 3.5\times10^{13}<J_f<\infty .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Use the product of the radiation, a common classical fair
+bit $Z$ and one independent free massless scalar. The bit
+algebra occurs in every region with trivial translations.
+Use the product vacuum and read out radiation by inclusion.
+The first area is $wI+(\log 2)(Z-I/2)$. The level spacing
+equals the entropy difference between a product pair and
+a maximally entangled pair of two-state systems. Write $c_f$
+for the midpoint of the extreme normalized responses.
+On either incident sign take the prescribed coherent
+radiation and give the bit probability
+\[
+               \Pr(Z=1)=\tfrac12-\lambda^2 s_P(f)c_f/\log 2 .
+\]
+This gives constant normalized response $c_f$, proving
+sharpness. The bit contributes $4c_f^2/(\log 2)^2$ to $J_f$
+by expanding its relative entropy about the fair law.
+
+\lead{A local projection.}
+Use the scalar field and its momentum in units with canonical
+commutator $i$. At the center and time of the ball take one
+canonical pair with smearings
+\[
+ Q=\Phi(\alpha b^{-2}g(\cdot/b)),\qquad
+ P=\Pi_{\rm sc}(\alpha^{-1}b^{-1}g(\cdot/b)).
+\]
+Here $g$ is real, smooth, supported inside the unit ball,
+$\|g\|_2=1$ and $\int g\ne0$. Thus $[Q,P]=iI$. The pair
+has zero symmetric cross covariance in the vacuum. Choose
+$\alpha>0$ to equalize the variances at
+\[
+ \nu=\tfrac12\left(\int |p||\widehat g(p)|^2\,d^3p
+           \int |p|^{-1}|\widehat g(p)|^2\,d^3p\right)^{1/2}.
+\]
+This uses the unitary Fourier transform and is independent
+of $b$. We may arrange $\nu<3/2$. For a Gaussian with
+density $|\widehat g|^2=\pi^{-3/2}e^{-|p|^2}$ one gets
+$1/\sqrt\pi$. Smooth truncations in position converge in
+both integrals, and dilation preserves their product.
+Use the autocorrelation of a smoothly truncated Gaussian
+for $h$ in \eqref{scan:fixed}, dilate to fit the ball and
+normalize $g$ in $L^2$. The autocorrelations converge to
+a Gaussian before dilation. For sufficiently small fixed
+$\kappa>0$ this gives both $\nu<1$ and \eqref{scan:fixed}.
+
+For $d>0$ use the local oscillator projection
+\begin{equation}\label{micro:projector}
+  E_d=\int_{\mathbb R^2} e^{-(u^2+v^2)/4-iud}
+                    e^{i(uQ+vP)}\,\frac{du\,dv}{2\pi}.
+\end{equation}
+Indeed in the Schr\"odinger representation of the pair,
+up to multiplicity, integration gives the projection onto
+$\pi^{-1/4}e^{-(x-d)^2/2}$. The Weyl integral belongs to
+the local von Neumann algebra. On a coherent state of means
+$(q,p)$ its expectation, by Gaussian integration, is
+\[
+       a^{-1}e^{-((q-d)^2+p^2)/(2a)},\qquad a=\nu+1/2 .
+\]
+Choose $d=\sqrt{2a\log(2/a)}$. The vacuum probability is
+$1/2$ and the derivative in the means there is $(d/(2a),0)$.
+Take the second area to be $wI-(\log 2)(E_d-I/2)$.
+
+\lead{The same incident states.}
+Complete the preparation on each sign by a scalar coherent
+displacement of order $\lambda^2 s_P(f)$. Use the construction
+of Proposition~\ref{scan:upper}, choosing the mean of $Q$
+divided by $\lambda^2 s_P(f)$ to be
+$2aP_f(y)/(d\log 2)$, where $P_f$ approximates the target.
+The other mean enters only at quadratic order in the scalar
+displacement. The second area therefore has normalized
+response $P_f(y)$. Only a fixed
+multiplier in the smearing construction has changed, so the
+same exponential estimate holds by additivity of relative
+entropy. The vacuum area laws agree and $V=B^2$ for both.
+
+Keep the scalar projection fixed for nearby radii.
+The vacuum vector of \eqref{micro:projector} has finite
+first energy moment. Indeed a Weyl vector in the integral
+has energy $O((u^2+v^2)/b)$ by the free scalar energy of
+the two smooth smearings. The Gaussian weight is integrable
+also in the form norm. Thus $\chi$ is finite by the argument
+following Theorem~\ref{micro:nested}. It is positive since
+the centered projection gives a nonzero vector orthogonal
+to the unique vacuum in the scalar factor.
+
+Finally $\delta_f<32\times10^{-6}$ implies the stated
+central error by \eqref{micro:floor}. For the projection
+$B<0.347$ gives $\eta_f<42.014\times10^{-6}$. In
+\eqref{cone:cost} use $S_{25}>104.3\times10^{-6}$ and
+$21/(20\cosh 25)<3\times10^{-11}$. Dividing the squared
+bound by $V$ gives \eqref{micro:binaryloss}.
+\end{proof}
+
+\lead{Optimizing only the preparation.}
+Consider the full standing packet sequence. Hold the
+algebra, vacuum, readout and either area fixed. Let
+$J_{\min}(\eta)$ be the infimum over preparations with
+the required coherent outputs and calibration. For the
+central area the admissible set is empty below $7/640$.
+For the projection area, $V=(\log 2)^2/4$ is fixed, so
+\eqref{scan:exponential} and Proposition~\ref{micro:binary}
+give
+\begin{equation}\label{micro:rate}
+          \log J_{\min}(\eta)=\Theta(1/\eta)
+                      \qquad(\eta\downarrow0).
+\end{equation}
+This comparison allows arbitrary preparations consistent
+with the readout in the lower bound. The upper bound
+uses only products of the three factors.
+
+\lead{Realizing the finite test.}
+The local projection also admits the calibration of
+Corollary~\ref{finite:nat} for one pair at $\tau=1$.
+Write $F(q,p)$ for $\log 2$ times the difference between
+the Gaussian probability above and $1/2$. For $q<d$,
+$F(q,0)$ is strictly increasing with range containing
+$[-0.001,0.023]$, since $a<3/2$. This includes the entire
+normalized packet profile by \eqref{cert:bounds}. Invert
+$F(\cdot,0)$ on that compact interval to obtain the desired
+position mean as a Lipschitz function on the scan.
+
+Approximate this function uniformly by the finite sum of
+plane waves of Proposition~\ref{scan:upper} before choosing
+the smearing width $b$. Realize that sum as the mean $q$
+of $Q$ by dividing each mode by the smearing multiplier.
+The multiplier is nonzero for all sufficiently small $b$.
+The other mean is $p=b\alpha^{-2}\partial_t q$ because
+the momentum is the time derivative of the field. The
+finite sum has bounded derivative independent of $b$, so
+we may take $p$ uniformly small. The position approximation
+and then $b$ can therefore be chosen to give error below
+$10^{-5}$ even before time averaging. Cut off the Cauchy
+data as before. Fix this $b$ once, including for all the
+small-amplitude preparations.
+
+The two calibrations can use one family of states. Denote the
+scalar label just constructed by $G_{\rm fin}$ and the label
+per unit $\tau$ in the derivative calculation by $G_{\rm lin}$.
+For this packet, on both signs use
+\[
+        \tau(1-\tau)G_{\rm lin}+\tau^2G_{\rm fin}.
+\]
+This preserves the derivative in $\tau$ at zero and the
+fourth-order entropy coefficient. Keep the bit probability
+$1/2-\tau c_f/\log 2$, valid up to $\tau=1$ since
+$|c_f|<0.023$, and use the prescribed coherent radiation.
+The total relative entropy at one nat of output is finite,
+although the scalar energy need not be small.
+
+The classical label permits a degenerate invariant sector.
+The scalar preparation is tailored to the incident wave and
+the required accuracy. These assumptions make the comparison
+possible. Applying the exclusion to a gravity code requires
+inclusion, translations and the vacuum hypotheses on a single
+logical space. Compressing operators separately for different
+cuts need not preserve their products or the translation law.

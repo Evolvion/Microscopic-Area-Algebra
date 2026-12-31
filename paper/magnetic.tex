@@ -1,0 +1,254 @@
+\subsection{An area form at unlimited angular resolution}\label{sec:magnetic}
+
+Does the magnetic factor in \eqref{eq:area} exist for all modes?
+A product of narrower Gaussians suggests a negative answer. A
+mixture with a random finite cutoff gives a different answer. In
+this section the cutoff is part of a single, fixed function of the
+observables. It is averaged out before any state is chosen.
+
+\subsubsection{The commuting coordinates}
+
+Work in a ball of radius $R$ at its central time. Write
+$L=\ell(\ell+1)$, $\Lambda=L(L-2)$ and let $b,c$ be the
+$(\ell,m)$ coefficients of $y^i y^j B_{ij}$ and $y^i y^j E_{ij}$.
+The two independent canonical radial fields, in commutator units
+$[u(t),\dot u(t')]=\mathrm i\delta(t-t')$ at equal time, are
+$u_B=tb/\sqrt{4\pi\epsilon\Lambda}$ and
+$u_E=tc/\sqrt{4\pi\epsilon\Lambda}$. Here $t$ is radius and a dot
+is a time derivative. For $s=t/R$ use
+\begin{align*}
+ X_{\ell m}(s)&=\sqrt{2\pi}\big(u_B(t),-T_\ell\dot u_E(t)\big),\\
+ (T_\ell f)(t)&=t^{-\ell-1}\int_0^t v^{\ell+1}f(v)\,dv .
+\end{align*}
+They commute after real smearing. The integral reaches only inward.
+On radial tests in $C_c^\infty(0,R)$ its adjoint has the regular
+power $t^{\ell+1}$ near zero. We use vacuum mean-square limits of these
+smearings. The positive remainder formula of~\cite{Dynamics} gives
+\begin{equation}\label{eq:X}
+ \langle X\rangle_{\lambda x}=\lambda m(x),\qquad
+ \mathcal P_D(x)=\frac{\epsilon}{2}\|m(x)\|^2
+\end{equation}
+in the direct sum of two copies of $L^2((0,1),ds)$ for each
+$(\ell,m)$, $\ell\ge2$. The random vacuum profile itself need not
+belong to this Hilbert space.
+
+The two covariance blocks are $\Sigma_\ell,\Sigma_{\ell+1}$, where
+\begin{equation}\label{eq:kernel}
+ \Sigma_j(s,t)=Q_j\left(\frac{s^2+t^2}{2st}\right),\qquad
+ Q_j(z)=\frac12\int_{-1}^{1}\frac{P_j(v)}{z-v}\,dv .
+\end{equation}
+The first follows by angular projection of the equal-time kernel
+$1/(4\pi^2|\mathbf x-\mathbf y|^2)$ followed by multiplication by
+the two radii and $2\pi$. For the second, the regular spectral
+functions $w_\ell(k,t)=\sqrt{2/\pi}\,kt\,j_\ell(kt)$ satisfy
+$T_\ell w_\ell=w_{\ell+1}/k$ by the spherical Bessel recurrence.
+This changes the momentum spectral weight $k/2$ to $1/(2k)$ at
+degree $\ell+1$. The multiplicity of each block is $2\ell+1$.
+These operators are positive and injective by the radial spectral
+representation. Appendix~\ref{app:kernel} proves compactness of
+the full covariance $\Sigma$ and
+\begin{equation}\label{eq:trace}
+ \|\Sigma\|\le \frac89\sqrt{\frac56}<1,\qquad
+ \operatorname{tr}\Sigma_{\le J}^2\sim\pi^2 J .
+\end{equation}
+Here $\le J$ cuts off the original angular label at $J$.
+
+\subsubsection{A normal weight despite an infinite entropy cost}
+
+Diagonalize $\Sigma$ with eigenvalues $c_i>0$ decreasing to zero.
+Write $X_i=\sqrt{c_i}Z_i$ with $Z_i$ independent standard normal
+under the vacuum law $\mu$. In a coherent state $Z$ is shifted by
+$\lambda h$, where $h_i=m_i/\sqrt{c_i}$. In particular
+$\sum_i h_i^2/2\le s_D$ by measuring successive finite lists and
+using data processing. Use $\mathbb E_{\lambda h}$ for expectation
+after the shift. A magnetic factor $F$ must satisfy
+\begin{equation}\label{eq:calibrate}
+ F\ge0,\quad\mathbb E_0 F=1,\qquad
+ \mathbb E_{\lambda h} F=
+ 1-\frac{\lambda^2}{2w}\sum_i c_i h_i^2+o_h(\lambda^2).
+\end{equation}
+Here $w=A_{0,D}/(4\epsilon)>0$. We require two-sided finite
+expectations near zero on a dense real linear subspace of
+$\ell^2$. The coherent shifts of unrestricted smooth finite-energy
+packets are dense. Indeed the standardized commuting fields correspond
+to real orthonormal one-particle vectors by their vacuum covariance
+and zero symplectic pairings. Their coherent shifts are inner
+products with the real one-particle displacement times a common
+nonzero constant. The full displacement space thus maps onto
+$\ell^2$, and the smooth dense subspace has dense image. A model
+restricting the incident waves to a smaller space must check this
+hypothesis separately.
+The square-summability condition is familiar from equivalence
+of Gaussian measures~\cite{Hajek}. Here the unknown weight need
+not be Gaussian. The question also concerns weights of infinite
+relative entropy.
+
+\begin{theorem}[Existence and integrability]\label{th:weight}
+Suppose $\Sigma$ is nonzero, positive, compact and injective.
+A normalized positive weight satisfying \eqref{eq:calibrate} exists
+if and only if $w>\|\Sigma\|$. In that case it can be chosen to
+work for every $h\in\ell^2$. Among such weights the infimum of
+$D(F\mu\Vert\mu)$ is
+\begin{equation}\label{eq:price}
+ \frac12\sum_i\big[-a_i-\log(1-a_i)\big],\qquad a_i=c_i/w.
+\end{equation}
+It is finite exactly when $\sum_i c_i^2<\infty$.
+In the divergent case every solution has infinite $p$th moment
+for every $p>1$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Necessary moments.}
+The likelihood for the shift is
+$\exp(\lambda Z(h)-\lambda^2\|h\|^2/2)$,
+$Z(h)=\sum h_i Z_i$. This follows by the $L^2(\mu)$ limit of
+finite likelihoods, whose inner products are the exponentials of
+the corresponding shift inner products. Since both signs are
+integrable in a neighborhood of zero under $\nu=F\mu$,
+differentiation gives
+\[
+ \mathbb E_\nu Z(h)=0,\qquad
+ \mathbb E_\nu Z(h)^2=\|h\|^2-\sum_i a_i h_i^2 .
+\]
+This determines the moments even if the dense test space omits
+individual coordinate vectors. The map into $L^2(\nu)$ is a
+contraction on that space. Its extension agrees with $Z(h)$ by
+taking a $\mu$-almost surely convergent subsequence and using
+$\nu\ll\mu$. Polarization now fixes the covariance in every finite
+marginal as $\operatorname{diag}(1-a_i)$. A zero variance is
+impossible by absolute continuity, and the norm of the compact
+positive operator is attained.
+
+\lead{Existence.}
+Choose $\sup_i a_i<\beta_0<1$. Set
+$\Pr(N\ge i)=a_i/\beta_0$ for $i\ge1$. This defines a
+finite almost surely, nonnegative integer $N$, allowing $N=0$.
+Let $F_n$ be the likelihood of reducing the first $n$ variances
+to $1-\beta_0$,
+\begin{equation}\label{eq:random}
+ \begin{aligned}
+ F_n&=(1-\beta_0)^{-n/2}
+ \exp\left(-\frac{\beta_0}{2(1-\beta_0)}
+                \sum_{i\le n}Z_i^2\right),\\
+ F&=\sum_{n\ge0}\Pr(N=n) F_n .
+ \end{aligned}
+\end{equation}
+All terms are nonnegative and $\mathbb E_0 F=1$, so $F$ is finite
+almost surely. Direct integration yields
+\[
+ \mathbb E_{\lambda h} F
+ =\mathbb E_N\exp\left(-\tfrac12\lambda^2\beta_0
+                                      \sum_{i\le N} h_i^2\right).
+\]
+Since $\beta_0\Pr(N\ge i)=a_i$, expansion gives
+\eqref{eq:calibrate}, with the absolute remainder at most
+$\lambda^4\beta_0^2\|h\|^4/8$. The construction differs from
+truncating the target moment conditions. Each coordinate has
+exactly its required quadratic response.
+
+\lead{The price.}
+For each finite marginal compare $\nu$ with the centered Gaussian
+of the required covariance. The log likelihood of that Gaussian
+against $\mu$ is a quadratic polynomial and has the same expectation
+under both laws. Nonnegativity of the remaining divergence yields the
+corresponding partial sum in \eqref{eq:price}. Each summand is at
+least $a_i^2/4$. When the squares are summable, the product likelihoods
+for individual variance reductions $a_i$ form a martingale bounded
+in $L^2$, since their second moments are
+$\prod_{i\le n}(1-a_i^2)^{-1/2}$. The limit defines the narrower
+product law, gives the required response by the same integration,
+and attains \eqref{eq:price} by uniform integrability of the
+likelihoods times their logarithms. Otherwise the price is infinite,
+which excludes every $L^p$ weight with $p>1$.
+\end{proof}
+
+For the magnetic covariance \eqref{eq:trace}, the minimum cost through
+degree $J$ is asymptotic to $\pi^2 J/(4w^2)$ at fixed admissible
+$w$. This follows by expanding the summands in \eqref{eq:price}
+on a tail of uniformly small $a_i$ and then taking that tail farther
+out. At all degrees \eqref{eq:random} is a positive measurable
+function of commuting local fields. Its multiplication operator
+is affiliated with their abelian von Neumann algebra. The vacuum is
+in the form domain but outside the operator domain. Thus the
+construction gives finite means on the indicated coherent states
+and infinite vacuum variance. The divergent entropy in
+\eqref{eq:price} is that of an \emph{area-weighted probability law}.
+It is distinct from the entropy $G$ in \eqref{mix:balance}.
+The lower bound concerns positive functions of these coordinates.
+It need not apply to a general noncommuting area operator.
+\input{contrast}
+
+\subsubsection{One construction for a fixed finite diagram}\label{sec:limit}
+
+\begin{corollary}[Compatible response at all wave frequencies]\label{th:fixed}
+Fix finitely many ordered diamonds of the free graviton net, with
+$w_D>\|\Sigma_D\|$ for each. Assume the free covariance and tidal
+reduction of \cite{Dynamics}, nondegeneracy of each local real
+symplectic space and a separating local vacuum. There is an extension by finitely many
+classical registers, with one common coherent preparation per incident
+wave, and positive local area forms satisfying simultaneously
+\[
+ \mathcal T_D=\mathcal S_D,\qquad
+ \frac{A_{0,D}-\langle\widehat A_D\rangle_{\lambda x}}4
+ =\lambda^2(\mathcal S_D+\mathcal P_D)+O_x(\lambda^4).
+\]
+Here $\mathcal S_D,\mathcal P_D$ are the continuum coefficients.
+These are also limits of mean-constrained finite-mode models at
+fixed diagram. No finite variance of these area forms is asserted.
+\end{corollary}
+\begin{proof}
+Use the true radiative costs $s_D$ in \eqref{eq:mob} and the same
+population changes as in Theorem~\ref{th:prep}. On the common product
+with the free field, restriction to any member gives the desired
+radiation and the subset of registers below it. The classical labels
+can also be read as states diagonal in the charge bases.
+Relative entropy against the product reference adds the binary
+divergences to the radiative cost. This follows directly by splitting
+over the classical labels, or by finite-mode exhaustion as below.
+Multiply $4\epsilon(w_D I+B_D)$ by the local weight
+\eqref{eq:random} for that diamond. Independence and
+\eqref{eq:calibrate} give the stated result. This construction needs
+no common eigenbasis of the area forms of different diamonds.
+
+For the approximation, at stage $k$ retain $N\wedge k$ instead
+of $N$ in each weight. This gives a bounded positive function of
+the first $k$ coordinates. Its vacuum $L^1$ error is at most
+$2\Pr(N>k)$, and under any coherent shift the absolute expectation
+error is at most $\Pr(N>k)$ by the explicit exponential formula.
+At stage $k$ this mixture and the single Gaussian weight of
+Appendix~\ref{sec:positive} give the same quadratic response on the
+first $k$ modes. Their higher moments differ. In particular
+\eqref{eq:variance} concerns only the single Gaussian choice.
+Include these coordinates in increasing finite-mode Weyl subalgebras.
+Here are the details of that choice. In each region select a
+countable dense family of real field smearings in the local
+one-particle subspace. At each stage process the regions in order
+of inclusion, adjoining the previous modes, the next smearings,
+the required magnetic coordinates and the modes of strict
+predecessors. Each finite real span extends inside the region to a
+finite nondegenerate symplectic subspace. Pair a basis of its radical
+with dual vectors in the ambient space, first separating any already
+nondegenerate summand. This uses nondegeneracy of the local
+symplectic form, which holds for the two scalar towers on an open
+ball under the explicit local hypothesis above. Vacuum separation gives
+faithful Gaussian marginals.
+
+The Weyl operators are strongly continuous and the increasing
+algebras generate the local algebra. Relative entropy converges on
+restriction to increasing generating subalgebras
+\cite[Theorem~2.1]{Xu}. At any fixed nonzero amplitude, division by
+$\lambda^2$ in \eqref{eq:cost} therefore gives $s_{D,k}\uparrow s_D$.
+There are finitely many labels, so the increments, register
+populations and all branch costs converge. A common small-amplitude
+interval for each fixed $x$ follows from the uniform bounds on
+those increments. Each stage has the literal entropy identity
+\eqref{eq:max}. The continuum statement concerns relative entropies
+and area means. It makes no assignment of an absolute von Neumann
+entropy to the continuum radiation.
+\end{proof}
+
+Keeping the family of regions fixed is essential. Theorem~\ref{th:scales}
+puts a cost on changing that family. It concerns a fixed angular
+sector and the charges which supply the $s_D$ term. Theorem~\ref{th:weight}
+concerns one region and the commuting observables which supply
+$\mathcal P_D$. The two obstructions address different limits.

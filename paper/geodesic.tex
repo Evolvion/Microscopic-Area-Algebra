@@ -1,0 +1,331 @@
+\subsection{Radial resolution in three-dimensional gravity}\label{sec:geodesic}
+
+Does the constraint on nested areas occur in a gravitational
+example? Consider pure Einstein gravity about the planar
+vacuum of three-dimensional anti-de Sitter space, with AdS
+radius and $\hbar$ set to one. The area is now the renormalized
+length of the extremal geodesic anchored on a boundary
+interval, divided by $4G_3$. The excitations are boundary
+gravitons. We use the first variation of this length and
+the vacuum stress tensor of the two chiral Virasoro nets.
+There is no propagating bulk graviton in this example.
+Only the energy part of Theorem~\ref{micro:nested} enters.
+
+Kaplan and Marolf compute the semiclassical action of
+extremal areas~\cite{KM}. Held et al.~\cite{HKMW} compute
+brackets of link areas in geodesic networks. Here we fix
+a length response and minimize the slope over \emph{all}
+bounded local observables reproducing it to given accuracy.
+This also explains why a vanishing bracket between separated
+nested geodesics need not give a family of central areas.
+
+\lead{The gravitational signal.}
+Write $u_\pm=t\pm x$ and $c=3/(2G_3)$ for the central
+charge of each chirality, taking $c\ge1$.
+For the interval $(-v,v)$ the
+contribution of one null coordinate, uniformized by $U$,
+is, up to a constant~\cite[Sec.~4.4]{KM},
+\[
+ \frac c6\log\frac{U(v)-U(-v)}{\sqrt{U'(v)U'(-v)}} .
+\]
+For $U(u)=u+\alpha\zeta(u)$ its derivative at zero is
+\[
+ \frac c6\left(\frac{\zeta(v)-\zeta(-v)}{2v}
+             -\frac{\zeta'(v)+\zeta'(-v)}2\right)
+       =-\frac c{12}\int N_v\,\zeta''' .
+\]
+Indeed $N_v''=\delta_v+\delta_{-v}-\mathbf1_{(-v,v)}/v$.
+
+The bulk metric gives a second way to fix the normalization.
+In the Ba\~nados solution linearized about the vacuum
+\cite[Eqs.~(2.1)--(2.4)]{Roberts}, the metric perturbation
+has components $\delta g_{\pm\pm}=8\pi G_3\,\delta T_\pm$
+with $\delta T_\pm=-c\zeta_\pm'''/(24\pi)$. On the unperturbed
+semicircle $z^2+x^2=v^2$ at $t=0$ the arclength element is
+$d\ell=dx/(2N_v(x))$. The path variation drops out by
+extremality at fixed anchors. Thus
+\[
+ \frac{\delta\ell_v}{4G_3}
+ =\frac{1}{8G_3}\sum_\pm\int\delta g_{\pm\pm}
+             \left(\frac{du_\pm}{d\ell}\right)^2d\ell
+ =2\pi\sum_\pm\int N_v\,\delta T_\pm .
+\]
+This recovers the endpoint variation and identifies the
+linearized length with a specific stress smearing.
+
+For one interval this smearing is the stress term in the
+one-sided vacuum modular Hamiltonian, up to the conventional
+additive constant~\cite[Sec.~5.1]{Czech}. The full modular
+generator also acts on the complement. The gravitational
+identification here is at first order in the boundary
+graviton. The general holographic relation also contains a
+bulk modular Hamiltonian~\cite[Eq.~(1.2)]{JLMS}.
+
+Average the lengths with a real smooth probability density
+$w$ compactly supported in $1-d<v<1$, $0<d<1$. Set
+$F_w(u)=\int w(v)N_v(u)\,dv$. The measured region is the
+unit boundary diamond. The averaging lies strictly inside it.
+
+Use the product vacuum representation of the two stress
+tensors~\cite{Carpi,FH,FFR}. Its local algebras respect inclusion.
+The two null translation generators are nonnegative, giving
+the forward spectrum. The vacuum is separating on any finite
+parent diamond by locality and cyclicity on a disjoint interval
+in each chiral net. For pairs of real smooth compactly supported
+functions $h=(h_+,h_-)$ take
+\[
+ Q(h)=2\pi\sum_\pm\int h_\pm(u)T_\pm(u)\,du,\qquad
+ \Psi_\alpha=e^{i\alpha Q(h)}\Omega .
+\]
+With this state convention $\zeta_\pm=-2\pi h_\pm$ by the
+stress transformation law~\cite[Sec.~3]{FH}. Thus the target
+and the response of the proposed bounded area $L_1$ are
+\begin{equation}\label{ads:response}
+\begin{aligned}
+ R_w(h)&=\frac{\pi c}{6}\sum_\pm\int F_w'' h_\pm',\\
+ R_L(h)&=\left.\frac{d}{d\alpha}
+       \langle\Psi_\alpha,L_1\Psi_\alpha\rangle\right|_0 .
+\end{aligned}
+\end{equation}
+We measure the error uniformly in the pulses, using
+\[
+ D(h)^2=\frac{\pi c}{12}\sum_\pm\|h_\pm'\|_2^2,\qquad
+ \|R\|_*=\sup_{h\ne0}\frac{|R(h)|}{2D(h)} .
+\]
+This choice is dual to the energy in the nested-cut test,
+as the proof shows. It fixes a norm on linear responses,
+independent of the radiation error $\eta$.
+
+\begin{theorem}[Resolution of geodesic length]\label{ads:main}
+Let $0<e<1$. Among bounded self-adjoint local families
+satisfying the translation and radial hypotheses of
+Theorem~\ref{micro:nested} on the boundary and
+$\|R_L-R_w\|_*\le e\|R_w\|_*$, one has
+\begin{equation}\label{ads:price}
+ \inf_L\chi=\frac{\pi c}{3}(1-e)^2\int w(v)^2\,dv
+       \ \ge\ \frac{\pi c}{3d}(1-e)^2 .
+\end{equation}
+The right side is the infimum over these densities.
+The lower bound for fixed $w$ already follows by testing
+the single pulse $h_+=h_-=F_w'$. The infimum over readouts
+allows their norm to vary. For a sharp interval no bounded
+observable has the exact length response on all pulses.
+For each such average, bounded spectral truncations of the
+linearized length fail to commute at some strictly nested
+cuts for sufficiently large truncation level. An example
+uses radii $1,9/10$ and time shift $1/20$.
+\end{theorem}
+
+\begin{proof}
+\lead{The energy of a radial average.}
+In each chirality the vacuum two-point function is
+$c/[8\pi^2(u-u'-i0)^4]$~\cite[Eq.~(4)]{FFR}.
+With $\widehat h(p)=\int e^{ipu}h(u)\,du$ this gives
+\[
+ \|Q(h)\Omega\|^2
+       =\frac c{12}\sum_\pm\int_0^\infty p^3
+                                    |\widehat h_\pm(p)|^2\,dp.
+\]
+Time translation acts by $e^{itp}$. Write
+$q_w=Q(F_w,F_w)\Omega$ and $b_h=iQ(h)\Omega$. By
+Plancherel, with the inverse on positive frequencies,
+\begin{equation}\label{ads:pairing}
+\begin{aligned}
+ \|G^{-1/2}b_h\|&=D(h),\\
+ R_w(h)&=2\operatorname{Re}\langle b_h,q_w\rangle,\\
+ E_w:=\|G^{1/2}q_w\|^2&=\frac{\pi c}{6}\int_{\mathbb R}|F_w''|^2 .
+\end{aligned}
+\end{equation}
+In particular $b_{(F_w',F_w')}=Gq_w$.
+
+On $x>0$ put $W(x)=\int_x^\infty w(v)/v\,dv$.
+Then $F_w'=-xW$, $F_w''=w-W$, and
+\[
+     (w-W)^2-w^2=(xW^2)' .
+\]
+The boundary term vanishes at both ends. Evenness gives
+$E_w=(\pi c/3)\|w\|_2^2$. Factoring the pairing through
+$G^{\pm1/2}$ and using the displayed pulse gives
+$\|R_w\|_*=\sqrt{E_w}$. At any radius $v$, that same pulse
+gives the sharp length derivative $(2\pi c/3)w(v)$ by
+the formula for $N_v''$. Thus the signal is localized
+precisely in the band of radii being resolved.
+
+\lead{Testing one pulse.}
+For the centered vacuum vector $a_1$ of $L_1$ we have
+$R_L(h)=2\operatorname{Re}\langle b_h,a_1\rangle$.
+Take $h=(F_w',F_w')$. Calibration gives
+$R_L(h)\ge 2(1-e)E_w$ since $D(h)=\sqrt{E_w}$.
+For finite $\chi$, Cauchy--Schwarz in the energy form and
+Theorem~\ref{micro:nested} give
+\[
+ (1-e)\sqrt{E_w}\le\|G^{1/2}a_1\|\le\sqrt\chi ,
+\]
+as claimed. Infinite slope needs no estimate.
+
+\lead{Sharpness with bounded readouts.}
+The smooth stress charge $Q(F_w,F_w)$ is
+self-adjoint on closure and affiliated to a strictly smaller
+diamond. Clip its spectrum at $\pm M$ and center. Its vacuum
+vector converges to $q_w$ in norm. Average time translates of
+the clipped observable against a smooth probability kernel
+supported in $(-\delta,\delta)$, within the localization margin.
+For fixed $\delta$ this multiplies the vacuum vector by a
+rapidly decreasing function of $G$, so convergence now holds
+in the form norm of $G$. Then let the kernels approach a point
+mass. This recovers $q_w$ in form norm by dominated convergence.
+All approximants are bounded and local.
+
+Use vacuum dilations to assign each approximant to nearby
+radii $r$. Then $a_r=U_r a_1$ and
+$G^{1/2}a_r=r^{-1/2}U_rG^{1/2}a_1$. Thus the radial energy
+vectors are continuous. In \eqref{micro:slope} the quotient
+before taking absolute values, up to a factor $i$, is
+\[
+ \operatorname{Re}\langle G^{1/2}a_r,
+        \operatorname{sinc}(tG)G^{1/2}a_s\rangle ,
+ \qquad \operatorname{sinc} x=\sin(x)/x
+\]
+with value one for the multiplier at zero.
+It follows that $\chi=\|G^{1/2}a_1\|^2$.
+Multiply the approximants by $\beta$ with $1-e<\beta<1$.
+The response norm of any difference is bounded by the
+energy norm of its vacuum vector, by \eqref{ads:pairing}.
+Thus the response errors tend to
+$(1-\beta)\sqrt{E_w}$, and their slopes tend to $\beta^2E_w$.
+Let $\beta$ decrease to $1-e$. Finally Cauchy--Schwarz
+gives $\|w\|_2^2\ge1/d$, approached by smoothing normalized
+densities constant on slightly shorter intervals.
+
+\lead{The sharp endpoint.}
+Replace $F_w$ by $N_1$ in the response pairing in the
+distributional sense. A bounded $L_1$ would make it continuous
+in $\|Q(h)\Omega\|$. However,
+\[
+\begin{aligned}
+ \widehat N_1(p)&=2(\sin p-p\cos p)/p^3,\\
+ \frac c6\int_0^\Lambda p^3|\widehat N_1|^2\,dp
+     &=\frac c3\log\Lambda+O(1) .
+\end{aligned}
+\]
+To see the contradiction directly, take $i\widehat h_\pm$
+equal to $\widehat N_1$ times a smooth cutoff on positive
+frequencies, one on $[1,\Lambda]$ and zero outside
+$[1/2,2\Lambda]$, between zero and one. Extend
+$\widehat h_\pm$ by conjugate symmetry. The response grows
+as $\log\Lambda$, the vector norm only as its square root.
+These real Schwartz pulses can be cut off in position at
+each fixed $\Lambda$, with convergence of both quantities.
+The logarithm agrees with the leading interval capacity of
+entanglement~\cite{CapacityCFT}. Here it excludes any bounded
+representative of the same first variation.
+
+\lead{Which pairs contribute?}
+For $0<r\le1$ let $w_r(v)=w(v/r)/r$, $F_r=F_{w_r}$ and
+$A_r=Q(F_r,F_r)$. Write $q_r=A_r\Omega$, $\kappa=\pi c/3$
+and take the vacuum commutator as a quadratic form,
+\[
+ C_{rs}(t)=\frac{\varphi([A_r,A_s(t)])}{2i}
+          =\operatorname{Im}\langle q_r,e^{itG}q_s\rangle .
+\]
+For $t>0$ define $X_t=\{(v,u):|v-u|<t<v+u\}$.
+Then the exact answer for these linear charges is
+\begin{equation}\label{ads:cross}
+ \frac{C_{rs}(t)}{\kappa}=\frac12
+ \iint_{X_t} w_r(v) w_s(u)\,
+       \frac{v^2+u^2-t^2}{2vu}\,dv\,du .
+\end{equation}
+This is the radial average of the vacuum crossing bracket
+of Kaplan and Marolf~\cite[Eqs.~(4.35)--(4.36)]{KM}.
+Interlacing refers to the null coordinates of the anchors.
+For one coordinate the bracket of the two sharp lengths
+in units of $4G_3$, divided by two, is zero off $X_t$
+away from coincident endpoints. On $X_t$ it is
+\[
+ \frac{\kappa}{4}\left(1-2\frac{t^2-(v-u)^2}{4vu}\right).
+\]
+For a time shift the two chiral terms add. Averaging this
+sum gives \eqref{ads:cross}. Compare the cross ratio in
+the modular commutator of Zou et al.~\cite{Zou}. Their
+equal-time convention uses the difference of chiral central
+charges.
+
+Here is an independent derivation which avoids assigning
+vacuum vectors to sharp lengths. Plancherel gives
+$2C_{rs}(t)/\kappa=\int F_r''(x)F_s'(x+t)\,dx$.
+Inserting the two averages and using the formula for $N_v''$
+gives the integrand
+\[
+ N_u'(t-v)+N_u'(t+v)
+       -\frac{N_u(t+v)-N_u(t-v)}v .
+\]
+If both endpoints are inside $(-u,u)$ the terms cancel.
+If both are outside all terms vanish. Otherwise only
+$t-v$ is inside and the expression is the fraction in
+\eqref{ads:cross}. The endpoints of these cases have zero
+weight. The endpoint evaluations and the integral of the
+bounded derivative are absolutely integrable on the compact
+range of radii. Thus the signal comes entirely from
+interlacing pairs within the averages. A strictly nested pair
+of sharp intervals makes zero contribution.
+
+\lead{The slope and a finite pair.}
+Putting $u=v+tz$ in \eqref{ads:cross} and using dominated
+convergence gives $C_{rs}(t)/t\to K_{rs}=\kappa\int w_r w_s$.
+For any profile, choose distinct radii sufficiently close
+that $K_{rs}>0$. Small enough $0<t<|r-s|$ gives a positive
+commutator divided by $2i$ at strictly nested cuts. Clipping
+both charges at $\pm M$ preserves strict positivity for
+sufficiently large $M$ by norm convergence on the vacuum.
+
+For example, set $r=1$, $s=9/10$, $t=1/20$ and take $w$
+proportional to $v(v-1/2)^3(7/8-v)^3$ on $[1/2,7/8]$,
+zero elsewhere. The mass of $X_t$ is $0.3315873228\ldots$.
+Direct polynomial integration gives
+\[
+\begin{aligned}
+ \frac{C_{rs}(t)}{\kappa}
+   &=\frac{552629466587165771480903}{3339875867469104669062500}\\
+   &=0.1654640736\ldots .
+\end{aligned}
+\]
+Indeed the factors $vu$ cancel the denominator. For each
+$v$ integrate between the larger of $s/2,v-t$ and the
+smaller of $7s/8,v+t$, skipping empty intervals.
+The strict margin above $\pi c/20$ persists under
+sufficiently narrow smooth mollification ($d=3/5$) and
+then sufficiently large finite clipping, by the bounded
+kernel in \eqref{ads:cross} and vacuum convergence.
+\end{proof}
+
+\lead{A finite-time check.}
+An independent estimate uses $H_r=\|G^{3/2}q_r\|$.
+The Fourier transforms of the lapses are real and even.
+Polarize the radial identity, then apply
+$|\sin x-x|\le |x|^3/6$ and Cauchy--Schwarz in the spectral
+integral to obtain
+\begin{equation}\label{ads:overlap}
+\begin{aligned}
+ |C_{rs}(t)-t K_{rs}|&\le t^3 H_r H_s/6,\\
+ K_{rs}&=\kappa\int w_r w_s .
+\end{aligned}
+\end{equation}
+For the polynomial example the overlap is
+$K_{rs}/\kappa=3.393764\ldots>10/3$. Plancherel also gives
+\[
+ H_1^2/\kappa=\int_0^1(w'+w/v)^2=237977600/467181 .
+\]
+Since $H_s^2=s^{-3}H_1^2$, $H_rH_s<600\kappa$.
+This gives $C_{rs}(t)>37\kappa/240$ independently of
+the crossing calculation.
+
+The stress calculation also applies to the interval kernel
+in other two-dimensional conformal theories with the stated
+vacuum correlations, equal chiral charges, local stress
+unitaries and dilation covariance, provided the same spectrum
+and radial hypotheses hold. Only the interpretation as a
+geodesic uses gravity. Taking the sharp limit first loses
+the vacuum vector. A different role for coarse graining
+appears in Soni's construction of area from a code
+decomposition~\cite{Soni}. Here it specifies the interval
+response whose cost we minimize.

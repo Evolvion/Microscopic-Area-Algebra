@@ -1,0 +1,160 @@
+\section{How expensive is an approximation?}\label{sec:attainment}
+
+The exponential scale can be attained in a restricted sense.
+This checks that the assumptions allow finite cost at every
+positive precision. It also distinguishes a constraint on an
+observable from a derivation of its gravitational dynamics.
+
+\begin{proposition}[A local scalar construction]\label{scan:upper}
+On the two-parameter scan let $d_y(f)/s_P(f)$ be any uniformly
+bounded, uniformly Lipschitz family in $y=(t,s)$. In the
+product of the radiation with one independent free massless
+scalar there are a fixed readout and fixed positive bounded
+translated areas such that, for every sufficiently small
+$\eta>0$, preparations satisfy \eqref{scan:calibration} with
+$VJ\le\exp(C/\eta)$. The constant is independent of the
+accuracy and the incident packet.
+The construction concerns these positions and this rest frame.
+\end{proposition}
+
+\begin{proof}
+\lead{Frequencies inside the forward cone.}
+Fix a frequency step $\omega>0$ small enough that
+$|e^{i\omega t}-1|\le1/8$ on the scan. Extend each real target
+periodically in $(\omega t,\omega s)$ with the same uniform
+bounds up to a fixed factor, for instance by reflection and
+a fixed smooth cutoff. Convolve in each variable with the
+normalized nonnegative trigonometric polynomial
+\[
+  \left(\frac{\sin(m u/2)}{\sin(u/2)}\right)^4 .
+\]
+On $[-\pi,\pi]$ its integral is of order $m^3$ and its first
+absolute moment after normalization is $O(1/m)$. Both facts
+follow by splitting at $1/m$ and bounding the quotient by
+$\min(m,\pi/|u|)$, with the reverse order bound on the central
+interval. The result $P$ has degree at most $N=2m$ in each
+variable, uniform error $O(1/N)$ and coefficient sum in
+absolute value $O(N^2)$.
+
+Write $q=e^{i\omega t}$. Multiply $P$ by
+\begin{equation}\label{scan:carrier}
+ Q_N(q)=q^{4N}\sum_{j=0}^{8N}
+              (-1)^j\binom{4N+j-1}{j}(q-1)^j .
+\end{equation}
+The infinite series equals $q^{-4N}$ before multiplication.
+Bounding the binomial coefficient by $2^{4N+j}$ shows that
+$|Q_N-1|=O(2^{-12N})$ on the scan. Expanding each $(q-1)^j$
+bounds the coefficient sum of $Q_N$ by $e^{O(N)}$.
+All frequencies of $P Q_N$ have time index between $3N$
+and $13N$ and spatial index of magnitude at most $N$. Taking
+the real part gives a real approximation $P_f$ of error at
+most $\eta$ with $N=O(1/\eta)$.
+
+\lead{Local realization.}
+For a mode with indices $(l,j)$ choose a three-momentum of
+magnitude $l\omega$ and component $j\omega$ along $n$.
+The remaining transverse momentum is real. A massless plane
+wave with a suitable phase thus restricts to that mode on the
+scan. Smear the auxiliary field at each central time with
+$g_b(y)=b^{-2}g(y/b)$ translated to the center of the ball.
+Fix $0<b<1/2$. The vacuum variance $\sigma^2$ of the
+smeared field is independent of $b$ by the measure
+$d^3p/(2|p|)$. We choose one smooth real smearing $g$
+supported inside the unit ball with
+\begin{equation}\label{scan:fixed}
+                 \widehat g(p)\ge c\,e^{-C|p|}
+                 \qquad(p\in\mathbb R^3).
+\end{equation}
+Indeed take $h$ the autocorrelation of a real smooth bump
+supported inside radius $1/2$ with nonzero integral. Then
+$\widehat h\ge0$ and it is bounded below by a positive
+constant near zero. For any fixed $\kappa>0$ take
+\[
+  g(y)=h(y)+\kappa\sum_{j\ge1}e^{-2^j}2^{3j}h(2^j y)
+\]
+up to a positive normalization. All derivatives converge
+uniformly. In Fourier space choose the first $j\ge0$ for
+which $2^{-j}p$ lies in that neighborhood. Since
+$2^j\le C(1+|p|)$, this term proves \eqref{scan:fixed}.
+The reciprocal smearing multiplier is therefore at most
+$e^{O(N)}$ on all the modes used.
+
+Denote the smeared field by $\Phi_y$. For $w>\beta>0$ use
+\begin{equation}\label{scan:scalararea}
+        A_y=wI-\beta\sin\Phi_y .
+\end{equation}
+This is a bounded local observable of reference mean $w$,
+with variance at most $\beta^2$. Choose the real classical
+scalar solution $G_f$ whose smeared means on the scan equal
+$P_f/(\beta e^{-\sigma^2/2})$. The plane waves just constructed,
+with coefficients divided by their smearing multipliers and
+the indicated constant, do this. Cut their Cauchy data off
+smoothly at time zero outside the domain needed for the scan,
+with the cutoff supported inside the parent. Finite propagation
+preserves the prescribed means. The $H^1\oplus L^2$ norm of
+these data is bounded by $e^{O(N)}$ since one derivative
+costs at most a further factor $O(N)$.
+
+Take the product of the incident radiation with the auxiliary
+coherent state of displacement $\lambda^2 s_P(f)G_f$ on each
+sign. The readout is the inclusion of the radiation factor.
+For a Gaussian of variance $\sigma^2$ and mean $m$, the sine
+has expectation $e^{-\sigma^2/2}\sin m$. Hence
+$\ell_y(f)=s_P(f)P_f(y)$. By additivity, the entire information
+loss is the auxiliary relative entropy. The scalar ball formula
+\cite{LM} bounds it by $\lambda^4 s_P(f)^2 e^{O(N)}$.
+The product vacuum has positive energy. This proves the claim.
+\end{proof}
+
+\lead{Application to smooth incident waves.}
+Section~\ref{sec:packets} supplies the uniform bounds for the
+actual sequence in Theorem~\ref{scan:main}, including crossings
+of the rim. Thus the exponential order holds in both directions
+for this family without a general area comparison formula.
+
+The normalized ray profiles \eqref{scan:rays} are uniformly
+Lipschitz for $x$ in a fixed inner ball. The same holds for
+the actual stationary responses on smooth initial data supported
+there if we use the full comparison formula of~\cite{Dynamics}.
+The additional geometric input is
+\begin{equation}\label{eq:given}
+ \mathcal D_D=\epsilon d_D=\mathcal S_D+\mathcal P_D,
+ \qquad 0\le\mathcal P_D\le\mathcal S_D/3 .
+\end{equation}
+Here $\mathcal S_D=\epsilon s_D$ and $\mathcal P_D$ depends only
+on the magnetic data on the central slice. The upper endpoint
+is reached on a constant magnetic tide~\cite{Houg,Dynamics}.
+We use the full expression \eqref{eq:X} for the following
+continuity estimate. Neither it nor the upper endpoint was
+used in the proof of Theorem~\ref{scan:main}.
+
+Indeed $s_P\ge c_3 M$ by the support and positivity of the
+radial density. If two centers differ by
+$\delta=|\Delta t|+|\Delta z|$, one unit diamond lies in the
+other enlarged to radius $1+\delta$. Monotonicity and
+$0\le\partial_r N_r(u)\le1$ bound the difference of radiative
+costs by $\delta M$. For the magnetic part write $m_y(f)$
+for the mean vector of \eqref{eq:X} and $H=|\mathbf k|$ for
+the one-particle Hamiltonian. For the unit ball,
+\[
+ \|m_0(g)\|^2\le C\|H^{-1/2}g\|^2 .
+\]
+To see this extend the radial integrals to the whole half-line.
+In the first block a position quadrature has multiplier
+$O(k^{-1/2})$. In the second block the velocity multiplier
+$O(k^{1/2})$ is followed by the factor $1/k$ in the Bessel
+identity below \eqref{eq:kernel}. Radial Plancherel and the
+unitary angular map give the estimate, first on spectral
+cutoffs and then by completion. Translation changes the
+one-particle phase by at most $\delta|\mathbf k|$. Consequently
+$\|m_y(f)-m_{y'}(f)\|\le C\delta\|H^{1/2}f\|$.
+Also $\|m_y(f)\|^2\le C M$ by \eqref{eq:given}.
+Since $M=2\pi\|H^{1/2}f\|^2$, the difference of magnetic
+costs is $O(\delta M)$ in nats. The proposition therefore
+gives the matching order for this class of packets as well.
+
+The auxiliary field is a construction for the upper bound.
+The target and accuracy determine the preparations. The
+observable stays fixed. We leave open the choice of a
+volume operator, a covariant rule for preparing translates
+of a wave and a prescription for other scan orientations.

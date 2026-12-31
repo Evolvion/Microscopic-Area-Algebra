@@ -1,0 +1,40 @@
+\documentclass[aps,prd,reprint,10pt,amsmath,amssymb,superscriptaddress,
+  longbibliography,nofootinbib,floatfix]{revtex4-2}
+\newcommand{\fulltitle}{Microscopic Area, Positive Energy and the Cost of Resolving Causal Diamonds}
+\newcommand{\subjectline}{Nested area operators, quantum recovery and gravitational wave packets}
+\input{layout}
+
+\begin{document}
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\makeatletter\def\p@subsection{}\makeatother
+\title{\fulltitle}
+\author{Jan Vorel}
+\email{jan.vorel@evolvion.com}
+\noaffiliation
+\date{31 December 2026}
+\input{opening}
+\input{response}
+\input{packets}
+\input{spectrum}
+\input{attainment}
+\input{microscopic}
+\input{code}
+\input{joint}
+\input{band}
+\input{bounded}
+\input{arrays}
+\input{nesting}
+\input{discussion}
+
+\edef\lastmain{\arabic{equation}}
+\appendix
+\counterwithout{equation}{section}
+\setcounter{equation}{\lastmain}
+\renewcommand{\theequation}{\arabic{equation}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+\makeatletter\def\p@subsection{}\def\p@subsubsection{}\makeatother
+\input{supplement}
+\input{references}
+\end{document}

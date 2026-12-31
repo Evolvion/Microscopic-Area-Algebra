@@ -1,0 +1,675 @@
+\section{All exterior pulses at finite central charge}\label{app:pulses}
+
+Here we prove the assertions used in
+Theorem~\ref{all:main}. The input from gravity is the
+prescribed response \eqref{curve:target}. The remaining
+calculation takes place in the vacuum representation.
+Work in one chirality at a time, keeping the other in
+its vacuum. Write $\mathcal H_1$ for the complex
+one-stress space and $\mathcal H_2$ for the closed span
+of $T(f)T(k)\Omega$ after projecting off the vacuum and
+$\mathcal H_1$. Denote that projection of the product
+by $W(f,k)$. We use $W(F)$ for the linear smearing in
+two variables, so $W(f\otimes k)=W(f,k)$.
+All projections here reduce the M\"obius action. The
+commutator of two stresses is linear in the stress and
+the identity. Thus $W$ is symmetric in its two arguments.
+
+\subsection{The norm of a pair of stresses}\label{sec:wardpair}
+
+Use as comparison space the symmetric square of
+$\mathcal H_1$ with both contractions counted. Write
+$W_0$ for the corresponding map. With the Fourier sign
+of Theorem~\ref{ads:main}, its norm is
+\begin{equation}\label{all:wick}
+ \|W_0(F)\|^2=2\left(\frac{c}{48\pi^2}\right)^2
+ \int_{p,q>0} p^3q^3 |\widehat F(p,q)|^2\,dp\,dq
+\end{equation}
+for symmetric $F$. This follows by tensoring the two-point
+function. The Hamiltonian $G$ is multiplication by $p+q$.
+No factorization of the physical four-point function is
+assumed.
+
+\lead{The map between the spaces.}
+On finite rotation sums define $V W_0(f,k)=W(f,k)$.
+In circle modes this map takes the symmetric product
+of $\mathsf L_{-a}\Omega,\mathsf L_{-b}\Omega$ to the
+projection of $\mathsf L_{-a}\mathsf L_{-b}\Omega$,
+$a,b\ge2$. The modes in each input are independent since
+their squared norms are $c(a^3-a)/12$. Commuting any
+annihilating mode to the right leaves zero after projection.
+This proves well-definedness and the intertwining property
+for the three M\"obius generators on finite sums. In the
+symmetric square the dimension at level $h$ counts
+unordered pairs $a+b=h$. The raising generator is injective
+at positive weight by the commutator with its adjoint.
+The successive dimension differences therefore give one
+lowest vector at each even $h\ge4$ and none elsewhere.
+
+The norm ratio is constant on each of these modules by
+the raising and lowering relations. To compute it, normalize
+the holomorphic stress to have unit two-point coefficient,
+and strip the two paired two-point factors from its
+four-point function. In the channel with cross ratio $z$
+the Ward identity gives
+\begin{equation}\label{all:ward}
+\begin{aligned}
+ \mathcal G(z)&=1+z^4+\left(\frac z{1-z}\right)^4
+             +\frac8c\,\frac{z^2(1-z+z^2)}{(1-z)^2}.
+\end{aligned}
+\end{equation}
+See~\cite[Eqs.~(4.8)--(4.11)]{Ward} and the block
+expansion of Beem et al.~\cite[Eq.~(4.9)]{Beem}.
+We use the two-dimensional stress identity at positive
+$c$. The first three terms give the disconnected
+answer including the vacuum. A module of
+weight $h$ contributes a multiple of
+$z^h\,{}_2F_1(h,h;2h;z)$. Indeed descendants at level
+$j$ have relative squared norms $j!(2h)_j$ and the
+two external matrix elements have factors $(h)_j$ by
+M\"obius covariance. Here $(a)_j$ is the rising factorial.
+In a product of identical stresses the coefficient measures
+the squared projection of the pair onto that module.
+The symmetric square gives the same expansion for the two
+nonconstant disconnected terms. Thus for $h\ge4$ the
+ratio of coefficients gives the squared norm ratio of $V$.
+The weight-two block belongs to $\mathcal H_1$.
+
+For an explicit evaluation put $H=z^2/(1-z)$ and
+$\mathcal D=z^2[(1-z)\partial_z^2-\partial_z]$.
+Each block has eigenvalue $\lambda_h$. Direct differentiation
+gives
+\[
+\begin{aligned}
+ (\mathcal D-1)H&=z^2(1-z+z^2)/(1-z)^2,\\
+ \mathcal D(\mathcal D-2)(\mathcal D-6)H
+   &=36[z^4+(z/(1-z))^4].
+\end{aligned}
+\]
+The block expansion is triangular in powers at zero.
+Each disconnected coefficient at even $h\ge4$ is nonzero
+since the pair states span the symmetric square. Dividing
+the two coefficients gives
+\begin{equation}\label{all:gram}
+ V^* V=\mathcal R,\qquad
+ \mathcal R|_h=R_h I,\qquad R_h=1+r_h/c .
+\end{equation}
+The excess decreases with $h$ since
+$r_h=144[\lambda_h^{-1}+(\lambda_h-2)^{-1}]/(\lambda_h-6)$.
+In particular $V$ extends to a
+bounded map with bounded inverse onto $\mathcal H_2$.
+The intertwining extends to the group by the finite
+rotation core for the generators, or by exponentiating
+on the analytic finite rotation vectors. Thus
+\eqref{all:gram} holds in energy norm as well.
+Mode expansions of smooth smearings now give the line
+version of the map by the Cayley transformation.
+
+For example, at weight four the projected vector is
+$(\mathsf L_{-2}^2-\tfrac35\mathsf L_{-4})\Omega$.
+Its squared norm is $c(5c+22)/10$, compared with
+$c^2/2$ from the two pairings. This checks $R_4$
+directly.
+
+\lead{Momentum coordinates.}
+Set $s=p+q$, $a=p/s$, $b=1-a$ and $\rho(a)=a^3 b^3$.
+The measure in \eqref{all:wick} becomes $s^7ds\,\rho(a)da$.
+Use orthonormal polynomials $e_n(a)$ proportional to
+$P_n^{(3,3)}(2a-1)$, with positive leading coefficients.
+Only even $n$ occur. Their subspaces are exactly the
+modules of weight $h=4+n$.
+
+To check the identification, the one-stress translation,
+dilation and special conformal operations on Fourier
+transforms, suppressing the factors of $i$, have forms
+$p$, $2+p\partial_p$, $-p\partial_p^2-4\partial_p$.
+These follow by transforming vector fields on the line.
+Adding the two special conformal operations gives
+\[
+ -s\partial_s^2-8\partial_s-
+ \frac1s[ab\partial_a^2+4(1-2a)\partial_a].
+\]
+The bracket acts on $e_n$ by $-n(n+7)$ by the
+Jacobi equation. On $s^n e_n(a)u(s)$ the remaining
+radial operations on $u$ are $s$, $h+s\partial_s$ and
+$-s\partial_s^2-2h\partial_s$. In particular $u=e^{-s}$
+has rotation weight $h$ for half the sum of the first
+and last operations. These computations can be made
+on polynomials times $e^{-p-q}$, the finite rotation
+span by the Cayley map. Indeed the one-particle rotation
+operator on $e^{-p}$ times polynomials is triangular with
+diagonal $2,3,\ldots$. The orthogonal polynomial
+decomposition exhausts the symmetric square.
+
+\subsection{The squared Green kernel}\label{sec:greenpair}
+
+Extend $K_v(x,y)=G_{[-v,v]}(x,y)^2$ by zero and put
+$K_w=\int w(v)K_v\,dv$. Its Fourier transform is needed
+only for $p,q>0$. Write
+\[
+  \Phi(z,a)=z^4\widehat K_1(az,bz),\qquad
+  \Phi_n(z)=\int_0^1 \rho e_n\Phi(z,a)\,da .
+\]
+By scaling, $s^4\widehat K_v(as,bs)=\Phi(sv,a)$.
+We will prove
+\begin{equation}\label{all:bessel}
+ \Phi_n(z)=C_n\sqrt z\,J_{h-1/2}(z),\qquad
+ |C_n|^2=\frac{4\pi}{3}b_h,\quad h=n+4
+\end{equation}
+for even $n$ and real $z>0$.
+
+\lead{The equation.}
+The vector field $1-x^2$ preserves the two endpoints.
+The explicit kernel satisfies
+\[
+ [(1-x^2)\partial_x+(1-y^2)\partial_y+2(x+y)]K_1=0 .
+\]
+This holds distributionally since $K_1$ is continuous
+across the diagonal and zero on the boundary.
+Fourier transformation gives
+\[
+ [p\partial_p^2+4\partial_p+q\partial_q^2+
+   4\partial_q+p+q]\widehat K_1=0 .
+\]
+Project onto $e_n$ using the preceding angular equation.
+The endpoint terms vanish since the angular operator is
+$\rho^{-1}\partial_a(\rho ab\partial_a)$ and the transform
+is smooth. Removing $s^{-4}$ gives
+\[
+  \Phi_n''(s)+[1-h(h-1)/s^2]\Phi_n(s)=0 .
+\]
+The entire solution regular at zero has the form in
+\eqref{all:bessel}.
+
+\lead{The normalization.}
+Take $z=it$, $t>0$. Rescaling $x=-1+X/t$, $y=-1+Y/t$
+gives
+\[
+\begin{aligned}
+ e^{-t}\Phi(it,a)&=\int_{[0,2t]^2}e^{-aX-bY}\min(X,Y)^2\\
+ &\quad{}\times(1-\max(X,Y)/(2t))^2\,dX\,dY\\
+ &\longrightarrow 2/(ab) .
+\end{aligned}
+\]
+To integrate the limit, write the squared minimum as
+the integral of $2u$ up to the smaller argument.
+The same $2/(ab)$ dominates for every $t$ and belongs
+to $L^2(\rho\,da)$. Using the modified Bessel function
+asymptotic $I_\nu(t)\sim e^t/\sqrt{2\pi t}$ gives
+\[
+  (-1)^{n/2} C_n/\sqrt{2\pi}
+            =2\int_0^1 a^2 b^2 e_n(a)\,da .
+\]
+For these Bessel identities and the transform below
+see~\cite[Secs.~10.22, 10.27, 10.40 and 18.8]{DLMF}.
+For $P=P_n^{(3,3)}(2a-1)$,
+\[
+\begin{aligned}
+ \int_0^1 a^2 b^2 P\,da&=\frac4{h(h+1)(h+2)},\\
+ \int_0^1 \rho P^2\,da&=
+ \frac{(h-3)(h-2)(h-1)}{(2h-1)h(h+1)(h+2)} .
+\end{aligned}
+\]
+The first follows by integrating the Rodrigues formula
+$n$ times against $1/a+1/b$. Both endpoint terms vanish
+at each step. The second is the Jacobi norm, also obtained
+by applying Rodrigues to the leading monomial.
+This proves \eqref{all:bessel}.
+
+\lead{Isometry and locality.}
+Write $[\,\cdot\,]_n$ for the coefficient along $e_n$.
+The Hankel transform with kernel
+$\sqrt{sv}\,J_{h-1/2}(sv)$ is isometric for Lebesgue
+measure on the half-line. Thus
+\begin{equation}\label{all:hankel}
+ \int_0^\infty s^8|[\widehat K_w]_n(s)|^2\,ds
+                  =\frac{4\pi}3 b_h\int w^2 .
+\end{equation}
+This integral contains one power of energy in addition
+to the measure of \eqref{all:wick}. Summing proves form
+convergence. The ordinary norm near zero is finite by
+boundedness of the Fourier transform, and at high energy
+it is bounded by the form integral.
+
+We need localization after division by $R_h$.
+For any smooth real symmetric $F$ supported in a compact
+subsquare of $(-1,1)^2$, the energy vector
+$G^{1/2}W(F)$ belongs to $\mathcal L$. For a real square
+$f\otimes f$ this follows by clipping $T(f)^2$, averaging
+in time, and then subtracting the one-stress projection
+using Theorem~\ref{curve:main}. Polarization and smooth
+tensor approximation give the general assertion. For
+example one may expand on a larger periodic square and
+multiply by interior cutoffs in the two coordinates.
+
+In fact the assertion applies to each separate angular
+projection of $K_w$. By Rodrigues and integration by parts
+in $a$, the coefficient $[\widehat K_w]_n(s)$ is $(is)^n$
+times the Fourier transform of a real finite signed measure.
+Up to a real constant this measure is the pushforward of
+\[
+ K_w(x,y)(x-y)^n (ab)^{n+3}\,dx\,dy\,da
+\]
+under $(x,y,a)\mapsto ax+by$. It is supported in a
+compact subinterval of $(-1,1)$.
+Place it on the diagonal of the square and differentiate
+by the homogeneous polynomial corresponding to
+$(is)^n e_n(p/s)$. This produces a real symmetric compactly
+supported distribution whose transform is exactly the
+projected term. Convolve with a real product mollifier
+of sufficiently small support. The multipliers are
+bounded by one and approach one. Equations~\eqref{all:wick},
+\eqref{all:gram} and \eqref{all:hankel} give convergence
+in energy norm. Consequently
+\begin{equation}\label{all:vector}
+ y_w=-\frac{12\pi^2}{c}\,G^{1/2}V\mathcal R^{-1}W_0(K_w)
+       \ \in\ \mathcal L\cap\mathcal H_2 .
+\end{equation}
+This last passage uses closedness of $\mathcal L$ and
+the convergent sum of the energies. In particular no
+operator product at sharp coincident endpoints is needed.
+
+\lead{The first correction at large charge.}
+The first moment of the norm excess has a short exact
+evaluation. Write
+\[
+\begin{aligned}
+ E(h)&=\sum_{j=0}^3\left(\frac{u_j}{h-j}
+                  +\frac{v_j}{(h-j)^2}\right),\\
+ u&=(152,-216,216,-152),\\
+ v&=(48,144,-144,336).
+\end{aligned}
+\]
+Partial fractions in \eqref{all:weights} give
+\[
+\begin{aligned}
+ b_h r_h={}&E(h)-E(h+2)\\
+ &+288\left[(h-2)^{-2}-(h-3)^{-2}\right].
+\end{aligned}
+\]
+The first difference sums to $E(4)=241$. The even
+inverse squares sum to $\pi^2/24$ and the odd ones to
+$\pi^2/8$. Thus $\sum b_h r_h=241-24\pi^2$, which
+gives the coefficient in Theorem~\ref{all:main}.
+
+\subsection{Which component do the pulses determine?}\label{sec:allunique}
+
+We take complex scalar products linear in the second
+slot. The closed real span $\mathcal S$ in the proof
+of Theorem~\ref{curve:main} is the underlying real space
+of the two one-stress sectors. Indeed the restriction
+to positive momenta of a real function's transform is
+arbitrary with the corresponding weighted norm. One
+can first use smooth transforms away from zero, reflect
+by conjugation, then approximate the resulting Schwartz
+functions by real compactly supported tests.
+
+For $x\in\mathcal L$ define the second derivative with
+the sign of \eqref{curve:dual} by continuous extension.
+The one-stress part of $z$ has zero real pairing with the
+one-stress projection of $x$ after applying $G^{-1/2}$,
+by the local projection argument of that theorem.
+In the remaining sector $T(h)\Omega=iT(g)\Omega$ gives
+$W(h,h)=-W(g,g)$ by the map $V$. Thus
+\begin{equation}\label{all:dual}
+ D_x(g)=-4\operatorname{Re}
+       \langle x,G^{-1/2}W(g,g)\rangle .
+\end{equation}
+Here $h$ inside $T$ or $W$ denotes the Hilbert transform
+from \eqref{curve:states}.
+
+\lead{Reality.}
+In fact the pairing in \eqref{all:dual} is real, also
+with $W(g,k)$ for two real tests anywhere in the open
+complementary arc on the circle. To see this first use
+$x=x_A$ and the centered square of an exterior stress
+in place of $W(g,g)$. The pairing reduces to that of
+$A\Omega$ with the centered square on $\Omega$. This
+is real by strong commutation. The same holds for
+$x_{T(F)}$ with $F$ real and local. The projection of
+$x_A$ onto the one-stress space is an energy limit of
+these local stress vectors. Its pairing with the centered
+square is still real by \eqref{curve:inverse}, which
+applies to any smooth vector orthogonal to the vacuum in
+one chirality. Subtraction, polarization and closure prove
+the assertion. This argument also applies if $A$ acts on
+both chiralities.
+
+\lead{The value.}
+Inserting \eqref{all:vector} into \eqref{all:dual}
+cancels the Gram operator and gives
+\[
+ D_{y_w}(g)=\frac{48\pi^2}{c}\operatorname{Re}
+            \langle W_0(K_w),W_0(g,g)\rangle
+           =\Delta_w(g).
+\]
+Indeed each exterior contraction at $x$ equals
+$c f(x)/(48\pi)$ by the two-point function, and there
+are two pairings. One may mollify $K_w$ first, since
+its support is separated from that of $g$ and the
+mollifications converge in the norm of \eqref{all:wick}.
+With $h=4+n$ we obtain
+\begin{equation}\label{all:energy}
+\begin{aligned}
+ \|y_w\|^2
+ &=\frac18\sum_{n\ {\rm even}}\frac1{R_h}
+       \int_0^\infty s^8|[\widehat K_w]_n(s)|^2\,ds\\
+ &=\frac{\pi}{6}\,\sigma(c)\int w^2 .
+\end{aligned}
+\end{equation}
+Here the factor $1/8$ is
+$(12\pi^2/c)^2\,2[c/(48\pi^2)]^2$.
+
+\lead{Uniqueness.}
+Suppose $D_x(g)=0$ for every nonnegative exterior test
+in $(2,\infty)$. Polarize using sums of two such tests.
+Every real test is a difference of nonnegative ones,
+using a cutoff constant on its support. By reality and
+complex linearity, $x$ is orthogonal in the complex
+sense to every $G^{-1/2}W(g,k)$ with complex tests in
+that interval.
+
+These vectors have dense complex span in $\mathcal H_2$.
+By \eqref{all:gram} it suffices to prove this in the
+symmetric square. The functions $\widehat g(p)$ are dense
+in $L^2((p^3+p^2)\,dp)$ on $p>0$. Indeed a vector in
+the orthogonal complement gives a distribution supported
+in $p\ge0$, with density its conjugate times the weight,
+whose Fourier transform vanishes on $(2,\infty)$.
+Here is the positive-frequency uniqueness argument.
+The part below $p=1$ has entire transform. Above $1$
+divide the density by $(ip)^N$ for large $N$ to make it
+integrable. Its transform is continuous up to the real
+line and holomorphic in the upper half-plane. Add an
+entire $N$-fold primitive of the low-frequency part.
+The boundary value now has zero $N$th derivative on
+the interval and so is a polynomial there. Subtract
+the polynomial and use Schwarz reflection across the
+interval. The identity theorem forces the difference to
+vanish everywhere, proving the density claim.
+
+Tensor these dense sets and divide by $\sqrt{p+q}$.
+The operation into the space of \eqref{all:wick} is
+bounded since $p^3q^3/(p+q)\le(p^3+p^2)(q^3+q^2)$.
+Its range is dense by truncating to compact rectangles
+away from the axes. Symmetrization completes the proof.
+Hence the tests fix the entire $\mathcal H_2$ projection
+to $y_w$ in this chirality. This use of complex density
+depends on the preceding reality argument.
+
+\subsection{Uniform accuracy with bounded readouts}\label{sec:alluniform}
+
+For $x\in\mathcal L$ define the distribution $F_x$ in
+two angular variables by pairing $x$ with
+$G^{-1/2}W$ in circle coordinates. We claim that $F_x$
+is smooth on the square of the open complementary arc,
+including its diagonal. On compact subsets every derivative
+is bounded by a constant times $\|x\|$.
+
+Indeed in a mode expansion both creation indices are
+at least two. The other modes give zero after projection.
+Thus the Fourier coefficients are supported in one
+closed quadrant and grow at most polynomially times
+$\|x\|$, by \eqref{all:gram} and \eqref{curve:inverse}.
+The latter costs at most the square root of the total
+rotation level. Multiply by a real smooth cutoff supported
+inside this open square and equal to one on the desired
+compact set. Outside a slightly enlarged quadrant the new
+coefficients decay faster than any power, with bounds
+proportional to $\|x\|$. In the convolution sum the
+distance from the output frequency to an input frequency
+is bounded below by a positive multiple of the sum of
+their magnitudes. Use rapid decay of the cutoff there.
+The localized distribution is real by the reality argument
+above, so the same estimate holds outside the opposite
+enlarged quadrant. The two cones intersect only at zero
+for small enough enlargement. This proves the claim.
+
+The image of $[2,\infty]$ under $\phi=2\arctan x$
+is compact in the complementary arc. On the line each
+stress contributes a factor $\phi'(x)^2=4/(1+x^2)^2$,
+since the scalar term disappears on projection. It follows
+for $g\ge0$ that
+\begin{equation}\label{all:uniform}
+\begin{aligned}
+ |D_x(g)|&\le C\|x\|\,m_g^2,\qquad
+ m_g=\int_2^\infty g(y)y^{-4}\,dy,\\
+ \Delta_w(g)&\ge C_{c,w}\,m_g^2,\qquad C_{c,w}>0 .
+\end{aligned}
+\end{equation}
+For the second inequality use $y-x\le3y/2$ on the
+measured interval and $P_{I_v}(1)=8v^4/45$.
+Nonnegativity of the exterior tests is important for
+both estimates.
+
+Let $y_w^+$ and $y_w^-$ be the vectors in the two
+chiralities. By uniqueness the exact tests prescribe
+the orthogonal components $q,y_w^+,y_w^-$, and their
+sum belongs to $\mathcal L$ and passes every test.
+This gives the unique minimum in the closure.
+Approximate the sum by $x_A$ for bounded local
+self-adjoint $A$. Equations~\eqref{ads:pairing} and
+\eqref{all:uniform} imply uniform convergence of the
+normalized responses. The dilation families of
+Theorem~\ref{ads:main} have slope $\|x_A\|^2$.
+Conversely take any sequence of readouts with errors
+tending to zero and bounded slopes. Their energy vectors
+are bounded by Theorem~\ref{micro:nested}. Any weak
+subsequential limit belongs to $\mathcal L$ and satisfies
+every exact constraint by continuity of each functional.
+Weak lower semicontinuity of the norm proves the lower
+bound in \eqref{all:price}.
+
+\lead{Varying the radial density.}
+For fixed $d$ the lower bound also holds if the profiles
+vary along the sequence, with $\int w^2$ replaced by
+$1/d$. By \eqref{ads:price} the profiles are bounded in
+$L^2(1-d,1)$. Take a further weak limit. It is still a
+probability density. The targets for each test are linear
+and continuous in the profile. The maps to $q,y_w^\pm$
+extend continuously from smooth profiles by
+\eqref{ads:pairing} and \eqref{all:energy}, which as
+norm identities hold also for signed differences.
+Thus the same exact minimum applies to the limiting
+density. Cauchy--Schwarz gives the bound.
+
+\subsection{Computing the cost of one pulse}\label{sec:allpoint}
+
+The same decomposition evaluates the local projection
+norm $B_g$ in \eqref{curve:price} for a smooth pulse.
+It also explains the simple dependence on $c$ in the
+point limit. Continue to write $n=0,2,\ldots$, $h=n+4$.
+Set
+\[
+ \mathcal P_n(p,q)=(p+q)^n e_n(p/(p+q)).
+\]
+For real $k$ define $W_h(k)$ by applying $V$ to the
+vector in \eqref{all:wick} with transform
+$i^n\mathcal P_n(p,q)\widehat k(s)$. It is a differentiated
+diagonal smearing of the pair. For a test supported inside
+the interval its energy vector is local by the mollification
+argument for \eqref{all:vector}.
+
+\lead{The local subspace.}
+In the real Hilbert space identification
+\[
+\begin{aligned}
+ G^{-1/2}i W_h(k)&\longleftrightarrow\sqrt{d_h}\,k^{(h-1)},\\
+ G^{1/2} W_h(k)&\longleftrightarrow\sqrt{d_h}\,k^{(h)},\\
+ d_h&=R_h c^2/(1152\pi^3),
+\end{aligned}
+\]
+the projection of $\mathcal L$ is exactly the functions
+supported on $[-1,1]$ orthogonal to the polynomials of
+degree below $h$. The isometry onto real $L^2(\mathbb R)$
+follows from \eqref{all:wick}, $\int\rho e_n^2=1$,
+\eqref{all:gram} and Plancherel, with density as for
+$\mathcal S$. For the second line use
+$\widehat{k'}(s)=-is\widehat k(s)$.
+
+Here are details of the support and moment conditions.
+For $x\in\mathcal L$ consider the distribution
+\[
+ U(k)=\langle x,G^{-1/2}W_h(k)\rangle .
+\]
+On the exterior it is the real smooth function obtained
+by applying $\mathcal P_n(\partial_y,\partial_z)$ to the
+line version of $F_x(y,z)$ and setting $y=z$. Indeed
+diagonal mollification converges in inverse energy norm
+by \eqref{all:wick}, as the radial integral has weight
+$s^{2h-2}$. Its distributional pairing on the exterior
+converges to the indicated derivative by smoothness.
+
+At infinity $U(y)=O(|y|^{-2h})$. To see the cancellations,
+write the line distribution near infinity as
+$(yz)^{-4}A(-1/y,-1/z)$ with $A$ smooth, by the change
+of chart used in \eqref{all:uniform}. Write
+$N_n=\int\rho[P_n^{(3,3)}(2a-1)]^2\,da$. In $\sqrt{N_n}\mathcal P_n$
+the coefficient of $p^j q^{n-j}$ is
+\[
+ (-1)^{n-j}\binom{n+3}{j}\binom{n+3}{n-j}.
+\]
+In $j$ derivatives of $y^{-4}a(-1/y)$ the term with
+$k$ derivatives on $a$ has factor
+\[
+ (-1)^{j-k}\binom jk\frac{(j+3)!}{(k+3)!}\,y^{-4-j-k}.
+\]
+Multiplying the two expansions on the diagonal, the
+coefficient for $k,l$ derivatives on $A$ contains
+$\sum_{j=k}^{n-l}(-1)^j/[(j-k)!(n-l-j)!]$. This vanishes
+unless $k+l=n$, giving the asserted decay.
+
+The Fourier transform of $U$ is therefore $C^{2h-2}$
+at zero. Indeed its compactly supported part has entire
+transform and the tail has the requisite absolute moments.
+It is supported in a single frequency half-line by
+construction. Thus every moment through degree $2h-2$
+vanishes. If $j_x$ represents the projected vector, then
+\[
+ \sqrt{d_h}\int j_x k^{(h-1)}=-\operatorname{Im}U(k).
+\]
+On each exterior half-line $j_x$ is a polynomial by
+reality, hence zero by square integrability. Now use
+tests equal to $y^r$ near $[-1,1]$ for $h-1\le r\le2h-2$.
+The right side vanishes by the moments and exterior
+reality. This gives exactly the $h$ moment conditions.
+Conversely the closed span of the interior $k^{(h)}$
+is this space by distributional differentiation.
+In particular each projected component belongs to
+$\mathcal L$.
+
+\lead{A formula for smooth pulses.}
+Define
+\[
+ J_n(u)=\left.\mathcal P_n(\partial_x,\partial_y)
+                       f(x)f(y)\right|_{x=y=u}.
+\]
+An equivalent positive integral, by the binomial theorem
+and the displayed coefficients, is
+\begin{equation}\label{all:source}
+\begin{aligned}
+ J_n(u)&=\frac{[(n+3)!]^2}{\pi^2 n!\sqrt{N_n}}\\
+ &\quad{}\times\iint
+ \frac{(y-z)^n g(y)g(z)}{[(y-u)(z-u)]^h}\,dy\,dz .
+\end{aligned}
+\end{equation}
+Choose any $h$th primitive $H_n$ of $J_n$. Write
+$\Pi_h$ for the orthogonal projection off polynomials
+of degree below $h$ in $L^2(-1,1)$ and put
+$Z_n=\|\Pi_h H_n\|^2$. The choice of primitive drops out.
+We claim
+\begin{equation}\label{all:smooth}
+ B_g=\frac{c^2}{288\pi}\sum_{n\ {\rm even}}R_{n+4} Z_n .
+\end{equation}
+Indeed on a local vector $G^{1/2}W_h(k)$ the functional
+\eqref{all:dual} has value
+\[
+ -\frac{R_h c^2}{288\pi^2}\int k(u)J_n(u)\,du .
+\]
+Apply the two exterior contractions to the differentiated
+diagonal and use \eqref{all:gram}.
+Integrate by parts $h$ times and use the local subspace
+just computed. The squared norm on this sector is
+$(R_h c^2/(288\pi^2))^2 Z_n/d_h$. Each such projection
+preserves $\mathcal L$ and the functional sees only their
+orthogonal sum. Adding gives $4B_g$ by \eqref{curve:dual},
+which proves \eqref{all:smooth}. Convergence follows
+from \eqref{curve:inverse}. Replacing $Z_n$ by the inner
+product of the two residuals gives $B_{ij}$ for two
+different pulses.
+
+Consequently $B_g/c^2$ is affine in $1/c$.
+For one chirality the added narrow-width cost at
+tolerance $\theta$ is
+\begin{equation}\label{all:example}
+\begin{aligned}
+ &(1-\theta)^2\,A_g/(1+\rho_g/c),\\
+ A_g&=\frac{\pi P_{I_1}(f)^2}{8\sum Z_n},\qquad
+ \rho_g=\frac{\sum r_{n+4} Z_n}{\sum Z_n}.
+\end{aligned}
+\end{equation}
+Every nonzero smooth nonnegative test has $Z_0,Z_2>0$
+by \eqref{all:source}, so $0<\rho_g<22/5$.
+
+For example, set $t=2(y-2.6)$ and take $g$ proportional
+to $\exp[-1/(1-t^2)]$ for $|t|<1$, zero outside.
+Numerically $A_g\simeq5.07899$ and $\rho_g\simeq4.39997$.
+For stable evaluation one may
+integrate by parts in each Legendre coefficient. For
+$l\ge h$ the Rodrigues formula gives
+\[
+ \int_{-1}^1 P_l H_n =
+ \frac{(l-h)!}{2^h l!}\int_{-1}^1
+ (1-u^2)^h P_{l-h}^{(h,h)}(u) J_n(u)\,du .
+\]
+Sum the squares with weights $(2l+1)/2$. The numerical
+values use $n\le14$, $l-h\le15$ with Gauss--Legendre
+quadrature. These estimates are illustrative.
+
+\lead{One point in the exterior.}
+For \eqref{all:one}, take $f(0)=1$ and let the support
+shrink to $R>2$ or recede to $R=\infty$. The densities
+$6g(y)y^{-4}/\pi$ have mass one. Thus $f$ converges
+uniformly on $[-1,1]$ to $f_R(x)=(1-x/R)^{-4}$.
+The functionals converge in norm on $\mathcal L$ as
+well. In angular coordinates integrate $F_x$ against two
+copies of these probability measures with the smooth
+factors proportional to $y^4\phi'(y)^2$ at each insertion.
+The derivative bounds preceding \eqref{all:uniform}
+are uniform for $\|x\|\le1$.
+
+Only $n=0$ survives. For each fixed $n>0$ the integral
+in \eqref{all:source} tends uniformly to zero after
+normalization, since
+$(y-z)/[(y-u)(z-u)]$ tends to zero. Norm convergence
+justifies the limit of the whole sum. Since $e_0=\sqrt{140}$,
+$J_0$ tends to $\sqrt{140}\,f_R^2$. A fourth primitive
+of $f_R^2$ is
+\[
+ H_R^\circ=\frac{R^4}{840}(1-x/R)^{-4},\qquad
+ H_\infty^\circ=\frac{x^4}{24}.
+\]
+Accordingly $Z_0$ tends to $140 I_R^\circ$ with
+$I_R^\circ=\|\Pi_4 H_R^\circ\|^2$.
+
+For the geometric target,
+$P_{I_v}(f_R)=(8v^4/45)(1-v^2/R^2)^{-4}$.
+Indeed $m(x)=(x-v^2/R)/(1-x/R)$ preserves the interval
+with $m'^2=(1-v^2/R^2)^2 f_R$. The Green kernel obeys
+\[
+ G_{I_v}(m(x),m(y))^2=m'(x)m'(y)G_{I_v}(x,y)^2 .
+\]
+Changing variables proves the identity. Substituting
+these limits into \eqref{curve:price} and taking
+$d\downarrow0$ gives \eqref{all:one} with
+\begin{equation}\label{all:point}
+ A(R)=\frac{2\pi}
+ {70875\,(1-1/R^2)^8\,I_R^\circ}.
+\end{equation}
+For $R=5/2$ one finds $A(R)=5.07260946588\ldots$
+by subtracting the first four Legendre components.
+For $R=\infty$ the residual of $H_\infty^\circ$ is the
+fourth derivative of $(1-x^2)^4/8!$, by its leading
+term and four integrations by parts. Hence
+$I_\infty^\circ=\int_{-1}^1(1-x^2)^4\,dx/8!=2/99225$.
+This gives $7\pi/5$ in \eqref{all:one}.

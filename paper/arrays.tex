@@ -1,0 +1,197 @@
+\section{Finite arrays and changes of radius}\label{sec:arrays}
+
+Remove translation covariance of the microscopic observables.
+They may now be chosen separately in the parent algebra.
+The same input and the same parent readout must still serve
+every row of an array. Let $C_{ij}$ be the limiting target at
+position $i$ for packet sequence $j$. For any real matrix put
+\begin{equation}\label{scan:gamma}
+ \gamma_2^\eta(C)=
+   \min_{\max_{ij}|H_{ij}-C_{ij}|\le\eta}
+   \ \inf_{H_{ij}=\langle b_i,u_j\rangle}
+        \max_i\|b_i\|\max_j\|u_j\|.
+\end{equation}
+The factorizations use real Hilbert spaces. Write $\gamma_2$
+at $\eta=0$. Lemma~\ref{scan:vector} gives
+\begin{equation}\label{scan:arraycost}
+                     \sqrt{VJ}\ge\gamma_2^\eta(C).
+\end{equation}
+The limit vector may depend on the column. The row vectors
+are always the same. We use a continuous version of the
+dual operator bound for this norm~\cite{MNT}.
+
+\subsection{Space and time}
+
+Take a mesh of width $h$ in each of two parameter sets.
+This means every point lies within distance $h$ of a sampled
+point, using Euclidean distance on positions and times and
+chordal distance on directions. The row points have mutual
+distance at least $c_4 h$, for fixed $c_4>0$. Use
+\[
+\begin{aligned}
+ x&\in[-1,1]^3,\qquad v\in S^2,\quad v_1\ge3/4,\\
+ z&\in[0,7]\times[-7,7]^2,\qquad 3\le t\le4 .
+\end{aligned}
+\]
+All unit diamonds lie inside $P$. The ray $x-tv$ misses every
+unit ball and the other ray stays at least $5/4$ from the
+nearest face in the first coordinate and at least $2$ from
+the other faces. Put $F(y)=(1-|y|^2)_+/2$.
+
+\begin{theorem}[Translated arrays]\label{scan:grid}
+For the stated meshes with entries
+$C_{(z,t),(x,v)}=F(z-x-tv)/(2N_R(|x|))$,
+\begin{equation}\label{scan:power}
+ \gamma_2^\eta(C)\asymp (h+\eta)^{-1/2}.
+\end{equation}
+At one time, using $x\in[-1,1]^3$ and $z\in[-4,4]^3$ with
+entries $F(z-x)/N_R(|x|)$, the corresponding order is
+$1+\log(1/(h+\eta))$. Constants are uniform for sufficiently
+small $h+\eta$. The lower bounds apply to microscopic areas
+by \eqref{scan:arraycost}. The upper bounds here concern the
+matrices.
+\end{theorem}
+
+On a finite array, a contact with a rim in \eqref{scan:rays}
+is obtained by perturbing the starting point off all finitely
+many contact surfaces, taking the packet limit and then sending
+the perturbation to zero. This uses packets from a neighborhood
+of the chosen parameters. Equivalently one can take generic
+meshes with no contacts.
+
+\begin{proof}
+Column multipliers $2N_R(|x|)$ and their reciprocals are
+uniformly bounded. They scale column vectors and entry errors
+by at most fixed constants. We prove the estimates for
+$F(z-x-tv)$ and $F(z-x)$. Extend factors from each mesh to
+its parameter set by nearest points with a fixed tie rule.
+Their maximal norms are unchanged and the discrepancy from
+the continuous kernel is at most $\delta=C_0(h+\eta)$ by
+the Lipschitz bound for $F$. This permits integration without
+a quadrature assumption on the meshes.
+
+\lead{Three spheres.}
+Write $\sigma_r$ for uniform probability on the sphere of
+radius $r$ in three dimensions. At $0<a\le1/16$ set
+\begin{equation}\label{scan:spheres}
+ W_a=\sigma_{1-a}-2\sigma_{1+a}+\sigma_{1+3a}.
+\end{equation}
+Integrating the target in $z$ against this signed measure
+centered at $x+tv$ gives $a-a^2/2$. The supports stay in the
+box. The corresponding integral of the extension differs by
+at most $4\delta$. Average also over the column box, the
+direction cap and the time interval with uniform probabilities.
+If $a\ge16\delta$ the resulting pairing is at least $a/2$.
+
+To bound it from above, extend the Hilbert-valued row and
+column functions by zero in their spatial variables.
+Spatial Plancherel leaves, at frequency $\xi$ of length $q$,
+two factors in the operator estimate. The first is
+\begin{equation}\label{scan:multiplier}
+ |\widehat W_a(\xi)|\le C\min(a^2 q,1/q),\qquad q>0 .
+\end{equation}
+Indeed the spherical multiplier is $\sin(rq)/(rq)$.
+Its second derivative in $r$ is $O(q^2)$ at $q\le1$ and
+$O(q)$ at $q\ge1$ on this range of radii. Apply the second
+difference for the first bound and the size estimate for the
+second. At zero the multiplier vanishes.
+
+The other factor is the norm from square-integrable directions
+to square-integrable times of the kernel $e^{it\xi\cdot v}$.
+It is at most $C\min(1,q^{-1/2})$. In fact extend by zero to the
+sphere and condition on $u=\xi\cdot v/q$, which has density
+$1/2$ on $[-1,1]$ for uniform sphere measure. Conditional
+averaging is contractive. One-dimensional Plancherel on the
+whole time line gives the factor $q^{-1/2}$, and the bounded
+time interval gives the constant bound. The cap normalization
+costs a fixed factor.
+
+Splitting at $q=1/a$ bounds the product by $C a^{3/2}$.
+Cauchy--Schwarz in frequency and Plancherel in space now bound
+the pairing by
+\[
+ C a^{3/2}\max_i\|b_i\|\max_j\|u_j\|.
+\]
+These estimates apply componentwise to any finite-dimensional
+factorization. Convolution with a finite measure is bounded on
+$L^2$, so step functions are allowed. Taking $a=16\delta$
+proves the space and time lower bound.
+
+\lead{One time.}
+Use the same pairing without the direction and time variables
+and sum $W_a/a$ on dyadic scales between $16\delta$ and $1/16$.
+Each contributes at least $1/2$. The multiplier of the sum
+is bounded uniformly because
+$\sum_a\min(aq,(aq)^{-1})$ is bounded by two geometric series.
+This gives the logarithmic lower bound.
+
+\lead{Upper bounds.}
+Interpolate the row variables multilinearly on nested dyadic
+meshes of step $l$, in dimension $d=4$ or $3$. At a refinement,
+the difference of the two interpolants factors through the vector
+of fine nodal weights and the vector of fine-node errors of the
+coarser interpolant for each column. The first vector has norm
+at most one. Only $O(l^{1-d})$ nodes are within $O(l)$ of the
+moving sphere, by the volume of its spatial annulus at each
+time. Their errors are $O(l)$ by Lipschitz continuity. Elsewhere
+the pieces are quadratic or zero and the error is $O(l^2)$.
+Thus the second vector has norm $O(l^{(3-d)/2})$.
+Sum the costs by the triangle inequality for $\gamma_2$
+(balance the two maxima in each term and take direct sums).
+The coarsest grid costs a constant. For $\eta\ge h$ stop at
+a sufficiently small constant times $\eta$ for uniform
+accuracy. For $\eta<h$ stop at step comparable to $h$ and
+factor the exact sampled residual through the row identity.
+Separation gives the same counts by packing. The dyadic sum
+is of order $(h+\eta)^{-1/2}$ in four variables and of
+logarithmic order in three.
+\end{proof}
+
+\subsection{Concentric diamonds}
+
+Let $0=R_0<R_1<\cdots<R_n=R$ at time zero. Pulses starting just
+to the right of $R_{j-1}$ give the limiting columns
+\begin{equation}\label{scan:concentric}
+       C_{ij}=\frac{N_{R_i}(R_{j-1})}{N_R(R_{j-1})}.
+\end{equation}
+All $R_{j-1}<R$ on a fixed grid. Take the amplitude limit, the
+packet limit, then the radial edge limit, in this order.
+
+\begin{corollary}[Radial bounds for areas]\label{scan:radial}
+For bounded microscopic areas with the common parent readout,
+$\sqrt{VJ}\ge\gamma_2^\eta(C)$. For $0\le\eta<1/2$ this lower
+bound equals
+\[
+        (1-2\eta)\frac{\log M}{\pi}+O(1),
+\]
+where $M$ counts occupied dyadic bins of the depths
+$1-R_{i-1}/R$. If the centered area vectors have pairwise
+orthogonal increments, $VJ\ge K_\eta$ with $K_\eta$ as in
+Appendix~\ref{sec:precision}. In particular at zero error on
+the uniform grid the latter bound is $\tfrac12\log n+O(1)$.
+\end{corollary}
+
+\begin{proof}
+Equation~\eqref{scan:arraycost} gives the first assertion and
+Appendix~\ref{sec:correlated} estimates the matrix norm.
+For orthogonal increments take $a_0=0$ and
+$v_i=\|a_i-a_{i-1}\|^2$. Write $H_{ij}$ for the limiting
+inner products and $H_{0j}=0$. Bessel's inequality gives
+\[
+ \sum_{i:v_i>0}\frac{(H_{ij}-H_{i-1,j})^2}{v_i}\le J ,
+ \qquad \sum_i v_i=V .
+\]
+Zero increments give identical rows. Thus the same allocation
+lower bound applies, with arbitrary positive proportions obtained
+as limits if necessary. Convex combinations of the columns give
+all radial profiles by \eqref{eq:row}, preserving both the
+error and the bound. Appendix~\ref{sec:precision} performs this
+optimization. For the exact two-radius grid $R_1=R/2$ the two
+product bounds are $16/15$ and $4/3$, respectively.
+\end{proof}
+
+The uniform radial grid occupies order $\log n$ bins. Its
+correlated bound therefore grows very slowly. The power law
+\eqref{scan:power} uses many directions and central times.
+The exponential bound \eqref{scan:exponential} instead needs
+only one direction of incidence and a continuous scan.

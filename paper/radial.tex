@@ -1,0 +1,323 @@
+\subsection{The cost of resolving concentric diamonds}\label{sec:radial}
+
+Take radii $0=R_0<R_1<\cdots<R_n=R$ at one time and center.
+The radius zero is an indexing convention. In this section the
+targets $s_i=\mathcal S_{R_i}/\epsilon$ come from the full
+free-field theory. We ask for a reservoir whose means compensate
+these targets, independently of how the radiation is represented.
+The problem makes sense even when the radiative algebra has no
+density matrix. The finite preparation in Appendix~\ref{sec:model} realizes this part
+of the problem for any finite list of targets. Matching the actual
+gravitational field in a joint microscopic theory is a separate step.
+
+\subsubsection{Which fluctuations pay for a prescribed mean?}
+
+Let $\theta$ be the reservoir reference and $B_i$ centered,
+bounded, self-adjoint compensating charges on one system, $B_0=0$.
+Require the same perturbed state $\theta_{\lambda,x}$ to satisfy
+\begin{equation}\label{eq:shifts}
+ \begin{aligned}
+ \langle B_i\rangle_{\lambda,x}&=-\lambda^2 s_i(x)+o_x(\lambda^2),\\
+ Q(x)&=\liminf_{\lambda\to0}
+       \frac{D(\theta_{\lambda,x}\Vert\theta)}{\lambda^4}.
+ \end{aligned}
+\end{equation}
+Measure $Q$ in nats. We require $\sup_{s_n>0} Q(x)/s_n(x)^2<\infty$
+in both optimizations. This avoids a
+degenerate product of zero variance with infinite relative entropy.
+No uniform amplitude interval in $x$ is required.
+For a product reference of radiation and reservoir, arbitrary
+correlations in the excited state cannot make the excess cheaper
+than the reservoir cost. In density matrices this follows by
+subtracting the two marginal relative entropies from the joint
+one, leaving the nonnegative mutual information.
+
+Use the real covariance inner product
+$(X,Y)_0=\frac12\langle XY+YX\rangle_0$ on centered charges modulo
+zero variance. Set $Z_i=B_i-B_{i-1}$, $v_i=\|Z_i\|_0^2$ and
+$d_i=s_i-s_{i-1}$, $s_0=0$.
+
+\begin{lemma}[Susceptibility bound]\label{th:cost}
+For every real vector $c$,
+\begin{equation}\label{eq:var}
+ 2Q(x)\ \ge\ 2\sum_i c_i d_i(x)-\left\|\sum_i c_i Z_i\right\|_0^2 .
+\end{equation}
+For pairwise orthogonal increments with $v_i>0$, put
+$V=\operatorname{Var}_\theta B_n=\sum_i v_i$. Then
+\begin{equation}\label{eq:layers}
+ 2Q(x)\ge\sum_i d_i(x)^2/v_i,\quad
+ 2VQ(x)\ge\left(\sum_i|d_i(x)|\right)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Measure $X=-\sum_i c_i Z_i$. Classical relative entropy of the
+outcomes is at most the quantum relative entropy. Comparing the
+outcome distribution to the exponential tilt of the reference gives
+$D\ge \lambda^2\langle X\rangle_{\lambda,x}
+ -\log\langle\exp(\lambda^2X)\rangle_0$. The logarithm is
+$\lambda^4\|X\|_0^2/2+O(\lambda^6)$ by boundedness.
+Divide by $\lambda^4$. For orthogonal increments take $c_i=d_i/v_i$
+and then apply Cauchy--Schwarz. If $v_i=0$ and $d_i\ne0$, arbitrary
+multiples of that coordinate show $Q=\infty$.
+\end{proof}
+
+Independence is sufficient for orthogonal increments. Another
+sufficient condition is that $B_i$ be the orthogonal projection,
+in real covariance, of one root charge onto nested closed spaces
+of centered observables. No mutual commutativity is necessary.
+For the product registers the first inequality in \eqref{eq:layers}
+is an equality. Any prescribed proportions $p_i=v_i/V>0$ with
+$\sum_i p_i=1$ are attainable at sufficiently small $V>0$.
+Indeed $v(g)=g^2 e^g/(1+e^g)^2$ is continuous, positive for
+$g>0$ and tends to zero as $g\to\infty$. On the large-gap branch
+all the means can also be made small enough for positivity of
+the areas. This scaling does not keep $Q$ fixed.
+\subsubsection{Reduction to a finite matrix}\label{sec:matrix}
+
+There is a common nonnegative radial density $e_x(t)$ such that
+\begin{equation}\label{eq:profile}
+ \begin{aligned}
+ s_i(x)&=\int_0^R N_{R_i}(t)e_x(t)\,dt,\\
+ N_b(t)&=\frac{(b^2-t^2)_+}{2b}\ (b>0),\quad N_0=0 .
+ \end{aligned}
+\end{equation}
+To see this, decompose the scalar fields of \eqref{par:energy}
+into orthonormal angular harmonics. For a radial coefficient $q$
+put $u=tq$ and denote its time derivative by $\dot u$.
+Integrating the cross term in $N_b(u'-u/t)^2$ gives
+$N_b' u^2/t=-u^2/b$ after the $N_b u^2/t^2$ terms cancel.
+The endpoint terms vanish at $t=b$ by $N_b(b)=0$, and at zero by
+regularity. The remaining term cancels the scalar improvement
+$+u^2/b$. Therefore $e_x$ is the sum of
+\[
+ \epsilon^{-1}\left(\dot u^2+u'^2+\ell(\ell+1)u^2/t^2\right)
+\]
+over both towers. This identity matters because cell allocations
+cannot be optimized separately for different incoming waves.
+
+For $s_n>0$, the vector of fractions $d_i/s_n$ is a probability
+mixture of the rows at $0\le t<R$,
+\begin{equation}\label{eq:row}
+ a_i(t)=\frac{N_{R_i}(t)-N_{R_{i-1}}(t)}{N_R(t)}
+ ,\qquad A_{ji}=a_i(R_{j-1}).
+\end{equation}
+The mixing measure is $N_R e_x\,dt/s_n$. Each row is a probability
+vector by monotonicity in the radius. Within each radial interval
+the row is affine in $1/(R^2-t^2)$, since each nonzero numerator
+is affine in $t^2$. The last interval has constant row. Thus all
+rows are convex combinations of the $n$ indicated edge rows.
+Conversely a smooth velocity bump supported in a shrinking open
+annulus about any edge approaches its row. One may stay strictly
+away from the center even when the limiting edge is zero.
+The magnetic-tower velocity alone at $\ell=2$ suffices. These
+are time-even gravitational data. In particular this test requires
+no growth of angular degree and no magnetic surplus.
+
+\begin{theorem}[Radial resource law]\label{th:radial}
+Among reservoirs obeying \eqref{eq:shifts} with orthogonal increments,
+the infimum of $\sup_{s_n>0}2VQ(x)/s_n(x)^2$ is
+\begin{align}
+ K&=\min_{\substack{p_i>0\\ \sum_i p_i=1}}
+       \max_j\sum_i \frac{A_{ji}^2}{p_i}
+   =\max_{\mu\in\Delta_n}
+      \left(\sum_i\sqrt{\sum_j\mu_j A_{ji}^2}\right)^2 .
+ \label{eq:duality}
+\end{align}
+Here $\Delta_n$ is the probability simplex. Put
+$y_i=(R-R_{i-1})/R$ and $y_{n+1}=0$. Then
+\begin{equation}\label{eq:Z}
+ Z\le K\le Z+\tfrac13,\qquad
+ Z=\sum_{i=1}^n\frac{y_i-y_{i+1}}{y_i+y_{i+1}} .
+\end{equation}
+In particular the resource product is unbounded on refinements
+approaching the outer rim with arbitrarily many geometric steps.
+On the uniform grid $R_i=iR/n$,
+\begin{equation}\label{eq:log}
+ Z=\sum_{j=1}^n\frac1{2j-1},\qquad K=\tfrac12\log n+O(1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equation~\eqref{eq:layers}, convexity in the row, the annular
+preparations and the product construction give the first minimum.
+A zero proportion is excluded by the positive diagonal of $A$.
+The construction for the compensating registers uses
+\eqref{eq:mob} with the target costs \eqref{eq:profile}.
+No continuum density matrix is used. For the second formula set
+$c_i=\sum_j\mu_j A_{ji}^2$. Averaging the rows and using
+Cauchy--Schwarz gives the lower bound $(\sum_i\sqrt{c_i})^2$.
+At a maximum of $\sum_i\sqrt{c_i}$ every $c_i$ is positive.
+Otherwise mixing in a small positive fraction of the uniform law
+gains at least order square root of that fraction, while the
+loss on positive entries is at most linear. Differentiating towards
+each vertex gives $\sum_i A_{ji}^2/\sqrt{c_i}\le\sum_i\sqrt{c_i}$.
+Use $p_i=\sqrt{c_i}/\sum_k\sqrt{c_k}$ to attain the bound.
+\lead{Lower certificate.}
+Scale to $R=1$. Put $h_i=y_i-y_{i+1}$, $z_i=y_i+y_{i+1}$.
+For $i\ge j$ the row is the mass of $[y_{i+1},y_i]$ under the
+probability density
+\begin{equation}\label{eq:density}
+ f_y(x)=\frac{1+(1-y)^2/(1-x)^2}{y(2-y)}
+ \quad (0<x<y),\qquad y=y_j.
+\end{equation}
+This follows by differentiating $N_{1-x}(1-y)$ with the sign
+reversed. For $y=1$ the second numerator term is zero almost
+everywhere. The density is nondecreasing. Compared with a uniform
+point in $[0,y_j]$, this assigns at least as large a mean to the
+nondecreasing step function taking value $z_i$ on interval $i$.
+Indeed the covariance of two increasing functions is half the mean
+of the product of their differences on two independent copies.
+Consequently
+\begin{equation}\label{eq:stoch}
+ \sum_{i\ge j} A_{ji}z_i\ \ge\
+ \sum_{i\ge j}\frac{h_i z_i}{y_j}=y_j .
+\end{equation}
+
+Set $b_{ji}=Zz_i/y_j$ for $i\ge j$ and zero otherwise. With $u_0=0$,
+$u_i=z_i^{-2}$, define $\mu_j=y_j^2(u_j-u_{j-1})/Z$.
+This is a probability law by summation by parts since
+$\sum_i(y_i^2-y_{i+1}^2)u_i=Z$. Also
+$\sum_j\mu_j b_{ji}^2=Z$ for each $i$, and
+$\sum_i A_{ji} b_{ji}\ge Z$ for each $j$ by \eqref{eq:stoch}.
+Use the elementary inequality
+$A_{ji}^2/p_i\ge2 A_{ji} b_{ji}-p_i b_{ji}^2$ and average over
+$j$. The result is at least $2Z-Z=Z$.
+For the uniform-density comparison matrix this certificate is
+exact, with $p_i=h_i/(z_i Z)$.
+
+\lead{Upper certificate.}
+Set $w_i=h_i/z_i+3h_i$ and $p_i=w_i/(Z+3)$. Since
+$2/(2-y)\le1+y$ on $[0,1]$, \eqref{eq:density} gives
+$A_{ji}\le(1+y)h_i/y$ for $i\ge j$. Concavity of $z/(1+3z)$,
+with weights $h_i/y$ on $i\ge j$ and mean $z$ equal to $y$, gives
+\[
+ \sum_i\frac{A_{ji}^2}{w_i}
+ \le \frac{(1+y)^2}{y^2}\sum_{i\ge j}h_i\frac{z_i}{1+3z_i}
+ \le \frac{(1+y)^2}{1+3y}\le1 .
+\]
+This elementary certificate already gives $K\le Z+3$.
+
+\lead{Improved upper certificate.}
+For \eqref{eq:Z} use $w_i=h_i/z_i+h_i/3$ and normalize by
+$Z+1/3$. For one row write
+\[
+ J=\sum_i A_{ji}^2/h_i,\qquad
+ T=\sum_i z_i A_{ji}^2/h_i .
+\]
+By concavity of $z/(1+z/3)$ with weights $A_{ji}^2/(h_i J)$,
+\[
+ \sum_i A_{ji}^2/w_i \le T/(1+T/(3J)).
+\]
+Cellwise Cauchy--Schwarz gives $J\le\int_0^y f_y^2$.
+Since $z_i$ is the cell mean of $2x$, positive covariance of
+$2x$ and $f_y^2$ on each cell similarly gives
+$T\le\int_0^y 2x f_y^2$. With $P(y)=4y-2y^2-4y^3/3+y^4/3$, integration gives
+\begin{align*}
+ \int_0^y f_y^2\,dx
+ &=\frac1y+\frac{y(1-y)}{3(2-y)^2}\le\frac{1+y/12}{y},\\
+ \int_0^y 2x f_y^2\,dx
+ &=\frac{P(y)+4(1-y)^2\log(1-y)}{y^2(2-y)^2}\\
+ &\le\frac{4-8y/3}{(2-y)^2}.
+\end{align*}
+At $y=1$ use continuity. The last bound follows by truncating
+$(1-y)^2\log(1-y)$ after $-y+3y^2/2-y^3/3-y^4/12$,
+since the remaining coefficients are negative.
+If $T>1$, these estimates give
+\[
+ J(1-1/T)\le
+ \frac{(1+y/12)(4/3-y)}{4-8y/3}\le\frac13 .
+\]
+The bound also holds when $T\le1$. This proves that the displayed
+row cost with weights $w_i$ is at most one, as required.
+
+For $y_i=q^{i-1}$, $0<q<1$, up to $i=n$,
+$Z=1+(n-1)(1-q)/(1+q)$. For the uniform grid, summing the odd
+reciprocals gives \eqref{eq:log}.
+\end{proof}
+
+The order of quantifiers is essential. For a \emph{single} profile
+with nonnegative increments, allocating variance in proportion to
+$d_i$ attains the infimum $2VQ/s_n^2=1$ in the limit, even with
+arbitrarily many cells. The divergence comes from demanding one
+vacuum allocation before the profile is known. Concentration near
+the rim can require high frequencies and large global wave energy
+at fixed $s_n$. A physical cutoff or a bound on the incident energy
+can change the conclusion.
+\subsubsection{An exact solution for every grid}
+
+The optimization in \eqref{eq:duality} has a special feature.
+\emph{Every} annular test is active at the optimum. Thus no numerical
+optimization is needed, even for irregularly spaced radii.
+
+\begin{theorem}[Two triangular systems]\label{th:equalizer}
+Let $W$ denote the entrywise square of $A$.
+The systems
+\begin{equation}\label{eq:solve}
+ Wt=\mathbf 1,\qquad W^{\top}\nu=(w_i^2)_i,\qquad w_i=1/t_i
+\end{equation}
+have strictly positive solutions $t,\nu$. The optimal value is
+$K=\sum_i w_i=\sum_j\nu_j$, with unique minimizing proportions
+$p_i=w_i/K$ and a maximizing distribution $\mu_j=\nu_j/K$.
+Rational radius ratios give a rational optimum.
+\end{theorem}
+\begin{proof}
+\textbf{The backward system.}
+Put $x_i=R_{i-1}/R$ for $1\le i\le n+1$ and
+$\rho_i=x_i x_{i+1}$. Then $h_i=x_{i+1}-x_i$ and for $k\ge i$
+\[
+ A_{ik}=\frac{h_k}{1-x_i^2}\left(1+\frac{x_i^2}{\rho_k}\right).
+\]
+At $i=k=1$ the parenthesis means one. The triangular system
+has positive diagonal. To show positivity of its solution we prove
+the stronger fact $g_1>\cdots>g_n>0$ for $g_i=h_i t_i$.
+
+The last row gives $g_n=h_n$. For $i<n$ put
+$a=x_i$, $b=x_{i+1}$, $c=x_{i+2}$, so $0\le a<b<c\le1$.
+Assume $g_k>0$ for $k>i$ and use the two tail sums
+$S_d=\sum_{k\ge i+2}h_k g_k/\rho_k^d$, $d=1,2$.
+Subtract successive equalities
+\[
+  (1-x_i^2)^2=\sum_{k\ge i} h_k g_k(1+x_i^2/\rho_k)^2,
+\]
+including the empty equality at $x_{n+1}=1$. Division by
+the difference of the squared endpoints gives
+\begin{align*}
+ \frac{b+c}{c^2}g_{i+1}
+ &=2(1+S_1)-(b^2+c^2)(1-S_2),\\
+ \frac{a+b}{b^2}g_i
+ &=2(1+S_1)-(a^2+b^2)(1-S_2)\\
+ &\quad +(c-b)g_{i+1}\left(\frac2{bc}+\frac{a^2+b^2}{b^2 c^2}\right).
+\end{align*}
+Eliminating $S_2$ in the difference gives the useful identity
+\begin{align}
+ (a+b)(g_i-g_{i+1})
+ &=\frac{(b-a)(c-a)}{b+c}\,g_{i+1}
+ \notag\\
+ &\quad+\frac{2b^2(c^2-a^2)}{(b+c)^2}
+       \big[1+bc+S_1-bc S_2\big].\label{eq:step}
+\end{align}
+Both terms are positive since $\rho_k\ge c^2$ in the tail.
+This proves the claim by backward induction.
+
+\lead{The forward system.}
+Divide its $i$th equation by $h_i^2$. The right hand side is
+$1/g_i^2$, which strictly increases with $i$. For each previously
+included row $j<i$, the coefficient $(A_{ji}/h_i)^2$ is no larger
+than $(A_{j,i-1}/h_{i-1})^2$ by the explicit entry formula.
+Starting with $\nu_1>0$, the previous rows therefore leave a
+strictly positive residual. The positive diagonal gives $\nu_i>0$.
+
+\lead{Optimality.}
+Multiplying the two systems together gives
+$\sum_j\nu_j=\nu^{\top}Wt=\sum_i w_i$. Call this common
+sum $K_*$. All row costs at $w/K_*$ equal $K_*$. At any other
+allocation $p$ their average under $\nu/K_*$ equals
+\[
+ \frac1{K_*}\sum_i\frac{w_i^2}{p_i}
+ =K_*+\frac1{K_*}\sum_i\frac{(w_i-K_*p_i)^2}{p_i}.
+\]
+This proves optimality and uniqueness. Substitution of $\nu/K_*$
+into \eqref{eq:duality} gives the same value.
+\end{proof}
+
+\input{table}

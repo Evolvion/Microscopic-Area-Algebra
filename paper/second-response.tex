@@ -1,0 +1,362 @@
+\subsection{The cost of a second variation}\label{sec:curvature}
+
+Does the optimum in \eqref{ads:price} survive a nonlinear
+test? We keep the same quantum measurements. Along a
+particular family of states the mean boundary stress has
+zero second derivative on the entire measured interval.
+The geodesic length has a strictly negative second derivative.
+Asking the measurement to reproduce this one number adds
+a positive, finite cost. We also give the answer for any
+finite set of translates of the test.
+
+\lead{The pulse.}
+Use one chirality and write $T(k)=\int kT_+$, without the
+factor $2\pi$. Fix a nonzero nonnegative real
+$g\in C_c^\infty(2,\infty)$. Let $h$ be its Hilbert transform,
+\[
+ h(x)=\frac{1}{\pi}\operatorname{pv}\int\frac{g(y)}{x-y}\,dy .
+\]
+Choose real $b\in C_c^\infty(\mathbb R)$ with
+$b'''=h h^{(4)}+2h'h'''$ near $[-1,1]$ by integrating
+three times and cutting off outside a larger interval.
+Use the states
+\begin{equation}\label{curve:states}
+ \Psi_\alpha=e^{i\alpha^2 T(b)/2}e^{i\alpha T(h)}\Omega .
+\end{equation}
+This additional test allows smooth circle vector fields.
+In particular $h$ has a convergent expansion in $1/x$
+near infinity and gives a smooth vector field there.
+We use the vacuum Virasoro representation on the common
+domain of all powers of the rotation generator. Smooth
+smearings and their unitaries preserve this domain by
+the energy bounds and diffeomorphism covariance
+\cite[Secs.~3 and 5]{FH}.
+
+Write $D_L$ for \emph{minus} the second derivative at zero
+of the expectation of $L_1$ in \eqref{curve:states}.
+Write $\Delta_w$ for the same quantity for the radially
+averaged geometric length in units of $4G_3$. Only the plus
+coordinate varies. Its uniformizing map $U$ is the inverse
+flow of $h$ for time $\alpha$ composed with the inverse
+flow of $b$ for time $\alpha^2/2$, by the state convention
+in \eqref{ads:response}.
+
+\lead{The geometric target.}
+Use the Schwarzian derivative
+$S(U)=U'''/U'-3(U''/U')^2/2$. On the unit interval,
+\[
+\begin{aligned}
+ U&=x-\alpha h+\tfrac{\alpha^2}2(hh'-b)+O(\alpha^3),\\
+ S(U)&=\alpha f+O(\alpha^3),\\
+ f(x)&=-h'''(x)=\frac6\pi\int\frac{g(y)}{(y-x)^4}\,dy>0 .
+\end{aligned}
+\]
+The acceleration cancels the second derivative
+$h h^{(4)}+2h'h'''-b'''$ of the Schwarzian.
+Thus the mean stress $-c S(U)/(24\pi)$ has zero second
+derivative throughout the interval.
+
+For $I=[a,l]$ let
+\[
+\begin{aligned}
+ G_I(x,y)&=\frac{(\min(x,y)-a)(l-\max(x,y))}{l-a},\\
+ M_I(f)&=\int_I G_I(x,x)f(x)\,dx ,\\
+ P_I(f)&=\iint_{I^2}G_I(x,y)^2 f(x)f(y)\,dx\,dy .
+\end{aligned}
+\]
+With $I_v=[-v,v]$ the target is
+\begin{equation}\label{curve:target}
+ \Delta_w=\frac c{24}\int w(v) P_{I_v}(f)\,dv>0 .
+\end{equation}
+The kernel of Beach et al.~\cite[Eqs.~(3.27) and
+(4.27)]{Beach} is $24\pi^2 G_I^2/c$. Inserting the
+stress variation $-cf/(24\pi)$ gives \eqref{curve:target}.
+For a direct derivation define
+\[
+ Y(x)=\frac{U(x)-U(a)}{\sqrt{U'(x)U'(a)}} .
+\]
+Differentiation gives $Y''+S(U)Y/2=0$, $Y(a)=0$,
+$Y'(a)=1$. Iterating the integral equation
+\[
+ Y(x)=x-a-\tfrac12\int_a^x(x-y)S(U)(y)Y(y)\,dy
+\]
+twice gives
+\[
+\begin{aligned}
+ \left.\partial_\alpha\log Y(l)\right|_0&=-M_I(f)/2,\\
+ \left.\partial_\alpha^2\log Y(l)\right|_0&=-P_I(f)/4 .
+\end{aligned}
+\]
+Indeed on $a<x<y<l$ the difference between
+$G_I(x,x)G_I(y,y)$ and $(x-a)(y-x)(l-y)/(l-a)$ is
+$G_I(x,y)^2$. Multiplication by $c/6$ gives \eqref{curve:target}.
+
+\lead{Relative entropy.}
+For chiral coherent states~\cite{HollandsCFT}, the
+interval formula of Panebianco~\cite[Theorem~8]{Panebianco}
+gives the relative entropy to vacuum
+\[
+\begin{aligned}
+ S_{I_v}(\Psi_\alpha\|\Omega)
+ &=-\frac c{12}\int N_v(x)S(U)(x)\,dx\\
+ &\quad{}-\frac c6\log\frac{Y(v)}{2v}.
+\end{aligned}
+\]
+Here $a=-v$ in $Y$ and $U$ is the inverse of the
+implementing diffeomorphism. The flows fix infinity
+with derivative one there. The first term is the change
+of mean modular energy. Its second derivative vanishes
+on our path. Thus
+\[
+ \Delta_w=\int w(v)
+ \left.\partial_\alpha^2 S_{I_v}(\Psi_\alpha\|\Omega)
+ \right|_0\,dv .
+\]
+This averages individual interval Hessians. For their
+holographic relation to canonical energy see~\cite{Fisher}.
+
+\begin{theorem}[Two orders of the length response]\label{curve:main}
+In the product vacuum model impose the hypotheses and
+first-order accuracy of Theorem~\ref{ads:main}. Also require
+$|D_L-\Delta_w|\le\theta\Delta_w$ with $0<\theta<1$.
+For a constant $B_g>0$ independent of $w,e,\theta$,
+\begin{equation}\label{curve:price}
+ \inf_L\chi=(1-e)^2 E_w+
+                \frac{(1-\theta)^2\Delta_w^2}{4B_g}.
+\end{equation}
+The constant is a local projection norm specified in
+\eqref{curve:vector}. For fixed pulse, $B_g/c^2$ is bounded
+above and away from zero uniformly in $c\ge1$. Thus the
+second term stays of order one as $c$ grows.
+With $c,e,\theta$ fixed, taking the infimum also over
+profiles of width $d$ gives
+\begin{equation}\label{curve:limit}
+ \inf_{w,L}\chi=\frac{\kappa(1-e)^2}{d}
+        +\frac{(1-\theta)^2\Delta_*^2}{4B_g}+O(d)
+\end{equation}
+as $d\downarrow0$, where $\Delta_*=cP_{I_1}(f)/24>0$.
+\end{theorem}
+
+\begin{proof}
+\lead{Representing the second derivative.}
+Work in the real Hilbert space with scalar product
+$(a,b)=\operatorname{Re}\langle a,b\rangle$. Put
+$x_A=G^{1/2}(A-\varphi(A))\Omega$. Let $\mathcal L$ be the
+closed real span of $x_A$ for all bounded self-adjoint
+$A$ local in the unit diamond with finite energy form.
+Define
+\begin{equation}\label{curve:vector}
+\begin{aligned}
+ z&=[T(h)^2-T(g)^2-iT(b)]\Omega,\\
+ p&=P_{\mathcal L}G^{-1/2}z,\qquad B_g=\|p\|^2 .
+\end{aligned}
+\end{equation}
+
+The positive-frequency multiplier of the Hilbert transform
+is $i$ in our convention. Thus $T(h)\Omega=iT(g)\Omega$
+by the stress two-point function. Indeed compact cutoffs
+of $h$ converge in $H^2(\mathbb R)$, hence in the stress
+two-point norm. Their limit agrees with the circle
+smearing by testing on smooth vectors, since matrix
+elements of $T(x)$ on that domain decay as $O(|x|^{-4})$
+\cite[Eq.~(3.38)]{FH}. In particular $z\perp\Omega$.
+
+For bounded local $A$ as above,
+\begin{equation}\label{curve:dual}
+ D_A=2(z,A\Omega)=2(p,x_A).
+\end{equation}
+In fact the term with one derivative on each state vector
+in the second derivative is $2(T(g)^2\Omega,A\Omega)$
+because the exterior stress commutes strongly with $A$.
+The second state derivative is $[iT(b)-T(h)^2]\Omega$.
+This proves the first equality with the stipulated minus
+sign. Changes of $b$ by a field quadratic near $[-1,1]$
+do not affect $D_A$. The quadratic part generates a
+vacuum symmetry and the remaining field is exterior.
+The second equality follows from the inverse energy
+estimate below. For smooth local stress polynomials strictly inside
+the diamond the computation holds on the common smooth
+domain. The self-adjoint examples used below also have
+$x_A\in\mathcal L$ by spectral clipping and time averaging
+as in Theorem~\ref{ads:main}.
+
+\lead{The low energies.}
+The vector $z$ excites only one chirality. In this sector
+$G=\mathsf L_0+(\mathsf L_1+\mathsf L_{-1})/2$ in Virasoro mode notation,
+since $x=\tan(\phi/2)$ gives $d\phi/dx=1+\cos\phi$.
+Here $\mathsf L_0$ generates rotations. The inverse of
+$G$ below is taken on the positive spectrum.
+The vacuum module has no level one. For a finite sum
+$\xi=\sum_{n\ge2}\xi_n$ of rotation eigenvectors we have
+\begin{equation}\label{curve:inverse}
+\begin{aligned}
+ \sum_{n\ge2}\frac{\|\xi_n\|^2}{n}
+ &\le\langle \xi,G\xi\rangle,\\
+ B_g\le\|G^{-1/2}z\|^2&\le\langle z,\mathsf L_0 z\rangle .
+\end{aligned}
+\end{equation}
+Indeed on level $n$,
+$\|\mathsf L_{-1}\xi_n\|^2\le[n(n+1)-2]\|\xi_n\|^2$
+by induction from level two using
+$[\mathsf L_1,\mathsf L_{-1}]=2\mathsf L_0$ and $\mathsf L_1=\mathsf L_{-1}^*$.
+The squared raising norm on level $n$ is that on level
+$n-1$ plus $2n$, starting at four on level two.
+Thus twice the magnitude of the pairing of $\mathsf L_{-1}\xi_n$
+with $\xi_{n+1}$ is at most
+\[
+ (n+1-2/n)\|\xi_n\|^2+n\|\xi_{n+1}\|^2 .
+\]
+Summing proves the first inequality. Cauchy--Schwarz gives
+$|\langle z,\xi\rangle|^2\le
+\langle z,\mathsf L_0 z\rangle\langle\xi,G\xi\rangle$.
+Finite rotation sums together with the vacuum form a core
+for $G$ on this sector~\cite[Sec.~5.1]{FH}. The spectral
+theorem now gives the second bound by testing with
+$G^{-1}\mathbf1_{[1/N,N]}(G)z$ and letting $N$ grow.
+This proves in particular that \eqref{curve:vector}
+is well defined.
+
+\lead{Orthogonality to the first response.}
+Let $\mathcal S$ be the closed real span in both chiralities
+of $G^{-1/2}iT(k)\Omega$ for real smooth compactly supported
+$k$. By \eqref{ads:pairing} these vectors identify isometrically
+with $\sqrt{c/(48\pi)}\,k'$ in the corresponding copy of
+$L^2(\mathbb R;\mathbb R)$. Derivatives are dense there,
+since an orthogonal function is constant. In particular
+$x_{T(F)}$ corresponds to $\sqrt{c/(48\pi)}\,F''$.
+
+We claim that the projection of $\mathcal L$ onto $\mathcal S$
+is precisely the closed span of the $x_{T(F)}$ for
+$F\in C_c^\infty(-1,1)$ in both chiralities. For the inclusion
+requiring proof, let $j$ be the function representing one
+component of $P_{\mathcal S}x_A$. Then $\int j k'$ is
+proportional to the first response to $T(k)$. This vanishes
+for exterior $k$ by locality. Thus $j$ is constant on each
+exterior half-line, hence zero there by square integrability.
+It also vanishes in pairing with $k'$ for compact $k$ equal
+near $[-1,1]$ to $x$ or $x^2$. Indeed these polynomials
+generate vacuum-preserving M\"obius transformations on the
+circle, and the difference field is supported in the
+complementary arc. Thus $j$ has zero zeroth and first
+moments. On $(-1,1)$ these two conditions characterize the
+closed span of $F''$, since its orthogonal complement
+consists of the affine functions by distributional
+differentiation. The reverse inclusion follows by the local
+approximation just described and closedness of $\mathcal L$.
+
+By construction $D_{T(F)}=0$ for either chirality, as
+the mean stress has no quadratic term on the interval.
+By \eqref{curve:dual} the projection $P_{\mathcal S}p$
+is orthogonal to every local stress vector just used.
+The projection claim places it in their closed span, so
+$P_{\mathcal S}p=0$. Thus $p$ has zero pairing with
+\emph{every} first-order test in \eqref{ads:response},
+including nonlocal pulses.
+
+\lead{A local witness.}
+To show $B_g>0$ take $A=T(k)T(m)$ with nonzero nonnegative
+smooth functions supported on two strictly separated
+subintervals of $(-1,1)$, the first on the left. The two
+stress operators strongly commute, so their joint spectral
+product is self-adjoint and local. For $x<y$ in the two
+supports take $I=[x,y]$ and let $Y(y)$ denote the chord
+above starting at $x$. The two-point function in the pulse is
+\[
+ \frac{c}{8\pi^2}Y(y)^{-4}
+   +\left(\frac c{24\pi}\right)^2 S(U)(x)S(U)(y)
+\]
+by the stress transformation law. Its second derivative
+at zero is
+\begin{equation}\label{curve:witness}
+ \frac{c[P_I(f)+4 M_I(f)^2]}{8\pi^2(y-x)^4}
+ +2\left(\frac c{24\pi}\right)^2 f(x)f(y).
+\end{equation}
+Both terms are positive. Hence $D_A<0$ and
+$B_g\ge D_A^2/(4\|x_A\|^2)>0$.
+
+In fact $|D_A|$ is bounded below by a positive constant
+times $c^2$ from the last term. Both $\|x_A\|^2$ and
+$\langle z,\mathsf L_0 z\rangle$ are $O(c^2)$. Commute the generator
+to the vacuum in each expression. This leaves vacuum
+correlators of at most four smooth stresses, polynomial
+in $c$ of degree at most two. For finite Fourier sums this
+follows by commuting Virasoro modes, since each central
+term removes two modes. Smooth Fourier approximation
+preserves the degree bound by interpolation at three values
+of $c$. This proves both uniform bounds on $B_g/c^2$.
+
+\lead{The optimum.}
+Let $q=G^{1/2}q_w\in\mathcal L\cap\mathcal S$.
+The pulse used in Theorem~\ref{ads:main} gives
+$(q,x_{L_1})\ge(1-e)E_w$.
+Equation~\eqref{curve:dual} gives
+$(p,x_{L_1})\ge(1-\theta)\Delta_w/2$. Put
+\[
+ x_*=(1-e)q+\frac{(1-\theta)\Delta_w}{2B_g}p .
+\]
+Then $(x_*,x_{L_1})\ge\|x_*\|^2$ by orthogonality.
+For finite slope Theorem~\ref{micro:nested} gives
+\[
+ \chi\ge\|x_*\|^2+\|x_{L_1}-x_*\|^2 .
+\]
+The first term is the right side of \eqref{curve:price}.
+Thus every minimizing sequence converges to the same
+energy vector, even though its operators need not be
+uniformly bounded.
+
+For the converse take $1-e<\beta<1$, $1-\theta<\gamma<1$.
+The vector
+\[
+              \beta q+\frac{\gamma\Delta_w}{2B_g}p
+\]
+lies in $\mathcal L$. Its first response is $\beta R_w$
+and its second response is $\gamma\Delta_w$. Both
+constraints have strict slack. Approximate it by $x_A$
+from the definition of $\mathcal L$ (finite real linear
+combinations are allowed). The entire first response is
+continuous in this norm by \eqref{ads:pairing}, the second
+response by \eqref{curve:dual}. Use dilations as in
+Theorem~\ref{ads:main} to obtain slope $\|x_A\|^2$ for
+each approximant. Taking both parameters down to their
+lower endpoints proves \eqref{curve:price}.
+Finally $P_{I_v}(f)$ is smooth near $v=1$ by rescaling
+the interval. Thus $\Delta_w=\Delta_*+O(d)$ uniformly,
+and the width optimum in \eqref{ads:price} gives
+\eqref{curve:limit}.
+\end{proof}
+
+\lead{Several pulses.}
+Translate $g$ to $g_i(x)=g(x-\tau_i)$ at any finite
+number of distinct $\tau_i\ge0$, choosing an acceleration
+for each pulse as above. Write $\Delta_i,p_i$ for the
+corresponding targets and vectors and $B_{ij}=(p_i,p_j)$.
+The matrix $B$ is positive definite. With relative errors
+$0<\theta_i<1$ on all these second responses, replace the
+second term in \eqref{curve:price} by
+\begin{equation}\label{curve:many}
+ \frac14\min_{|u_i-\Delta_i|\le\theta_i\Delta_i}
+                            u^{\mathsf T}B^{-1}u .
+\end{equation}
+Indeed, for prescribed responses $2(p_i,x)=u_i$, the
+unique vector of least norm is
+$\tfrac12\sum_i(B^{-1}u)_i p_i$. It is orthogonal to all
+first-order tests. Moving a minimizer slightly toward
+the target gives strict slack in every constraint.
+
+To prove independence, a dependence among the $p_i$ gives
+the same relation among \eqref{curve:witness} for every
+$x<y$ in the interval, by testing all separated products.
+For $l=y-x\downarrow0$, $M_I/l^2\to f(x)/6$ and
+$P_I/l^4\to f(x)^2/90$ by rescaling. Thus the same
+relation holds among $f(x-\tau_i)^2$. By real analyticity
+it extends to all $x<1$. For large $t$, expand
+$t^8f(-t-\tau)^2$ in $1/t$. The coefficient of $t^{-n}$
+is a polynomial in $\tau$ of degree $n$ with leading
+coefficient
+$(-1)^n\binom{n+7}{7}(6\int g/\pi)^2$ by the integral
+for $f$. For $N$ pulses the first $N$ coefficients
+therefore give an invertible Vandermonde system.
+
+Appendix~\ref{app:pulses} computes this Gram matrix
+by projecting in each conformal weight. We now ask what
+happens if the measurement must pass every test.

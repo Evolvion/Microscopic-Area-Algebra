@@ -1,0 +1,78 @@
+\subsection{Size of the magnetic covariance}\label{app:kernel}
+
+Integrating Rodrigues' formula by parts gives
+\[
+ Q_j(z)=\frac12\int_{-1}^1\frac1{z-v}
+             \left(\frac{1-v^2}{2(z-v)}\right)^j\,dv,\qquad z>1 .
+\]
+The base is in $[0,1]$. Thus $0<Q_{j+1}\le Q_j$.
+For $a=\min(s,t)/\max(s,t)$, the expansion of
+$Q_2(z)=(3z^2-1)Q_0(z)/2-3z/2$ with
+$Q_0((a+a^{-1})/2)=\log((1+a)/(1-a))$ gives
+\[
+ Q_2((a+a^{-1})/2)=
+ \sum_{\substack{n\ge3\\ n\ \mathrm{odd}}}
+ \frac{2(n^2-1)}{n(n^2-4)}a^n .
+\]
+Integrate on either side of $t=s$. The coefficient of $s$ sums
+to $\sum_{n\ge3,\ n\ \mathrm{odd}}4/(n^2-4)=4/3$ by telescoping.
+Retaining the first negative term gives
+\[
+ \int_0^1\Sigma_2(s,t)\,dt\le \frac43s-\frac8{15}s^3
+ \le \frac89\sqrt{\frac56}.
+\]
+Symmetry and weighted Cauchy--Schwarz give the norm bound.
+
+For the squared Hilbert--Schmidt norm of one block the change
+$a=e^{-u}$ gives
+\[
+ t_j=\int_0^\infty e^{-u}Q_j(\cosh u)^2\,du .
+\]
+Use the representation
+\[
+ Q_j(\cosh u)=\int_0^\infty
+ (\cosh u+\sinh u\cosh v)^{-j-1}\,dv.
+\]
+For verification put $H=\cosh u+\sinh u\cosh v$. Substitution
+of $\tanh(v/2)$ gives the $j=0$ value $\log\coth(u/2)$.
+Integrating $\sinh u\,\partial_v(\sinh v\,H^{-j-1})$ gives
+$Q_1=zQ_0-1$ and
+$(j+1)Q_{j+1}=(2j+1)zQ_j-jQ_{j-1}$, the recurrence of
+\eqref{eq:kernel}, with $z=\cosh u$.
+
+Set $u=x/(j+1)$. The integrand in $v$ tends to $\exp(-x\cosh v)$
+and by Bernoulli's inequality is at most $1/(1+x\cosh v)$.
+Its integral is bounded by $\log(1+2/x)$, whose square is
+integrable in $dx$. Dominated convergence now gives
+\begin{align*}
+ \lim_{j\to\infty}(j+1)t_j
+ &=\int_0^\infty\!\!\int_0^\infty
+       \frac{du\,dv}{\cosh u+\cosh v}\\
+ &=\left(\int_0^\infty\frac{dz}{\cosh z}\right)^2=\frac{\pi^2}4 .
+\end{align*}
+The middle step uses the half sum and half difference, reflection
+and exchange of coordinates. Each block is compact, and its norm
+is at most $\sqrt{t_j}\to0$. Each has finite multiplicity at any
+fixed degree. Thus $\Sigma$ is compact. Finally
+$\operatorname{tr}\Sigma_{\le J}^2
+=\sum_{j=2}^J(2j+1)(t_j+t_{j+1})\sim\pi^2 J$.
+\lead{The four-preparation constant.}
+For $D_j=U_j^*U_j-V_j^*V_j$ the parallelogram identity gives
+$\operatorname{tr}R_j^2=2(t_j+t_{j+1})-\|D_j\|_{\rm HS}^2$.
+The recurrences $\partial_r w_j=(j+1)w_j/r-k w_{j+1}$ and
+$\partial_r w_{j+1}=k w_j-(j+1)w_{j+1}/r$ show that
+\[
+ D_j(k,l)=\frac{\pi}{R}
+ \frac{w_j(k,R)w_{j+1}(l,R)+w_{j+1}(k,R)w_j(l,R)}
+      {\sqrt{k l}\,(k+l)} .
+\]
+Indeed the derivative of the numerator at radius $r$ is $k+l$
+times the difference of the two same-degree products, and the
+lower endpoint vanishes. By Plancherel applied to
+$\int_{-1}^1 e^{itv} P_j(v)\,dv=2\mathrm i^j j_j(t)$,
+$\int_0^\infty w_j(k,R)^2\,dk/k^2=R/(2j+1)$.
+Using $(k+l)^2\ge4kl$ and $(a+b)^2\le2(a^2+b^2)$ gives
+\[
+ \|D_j\|_{\rm HS}^2\le\frac{\pi^2}{(2j+1)(2j+3)} .
+\]
+Substitution proves \eqref{eq:variancefloor}.

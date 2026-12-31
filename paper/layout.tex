@@ -1,0 +1,30 @@
+\usepackage{amsthm,graphicx,booktabs,xcolor}
+\definecolor{ink}{HTML}{154E61}
+\definecolor{slate}{HTML}{475F6E}
+\definecolor{sea}{HTML}{006862}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdfauthor={Jan Vorel},pdftitle={\fulltitle},pdfsubject={\subjectline}}
+\usepackage[open,numbered,openlevel=0]{bookmark}
+\urlstyle{same}
+\DeclareFontFamily{OT1}{cmss}{}
+\DeclareFontShape{OT1}{cmss}{m}{n}{<->cmss10}{}
+\DeclareFontFamily{TU}{upmono}{}
+\DeclareFontShape{TU}{upmono}{m}{n}{<->"[lmmono10-regular]:"}{}
+\renewcommand{\ttdefault}{upmono}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-10>cmbx10<10-12>cmbx10<12->cmbx12}{}
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<->msbm10}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\widowpenalty=9000 \clubpenalty=9000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\entrydoi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1}\enspace\ignorespaces}

@@ -1,0 +1,236 @@
+\subsection{An entropy formula for each cut}\label{sec:cutcode}
+
+Can the two values in Proposition~\ref{micro:binary} actually
+come from entanglement in a code? Set $w=B$ and write either
+area as $(\log 2)P_D$, with $P_D=Z$ or $P_D=I-E_d$ in the
+frame of the diamond $D$. Let $\mathcal N_D$ be the original
+local algebra of the three factors on the logical Hilbert
+space $\mathcal H$. Consider the smaller algebra
+\[
+       \mathcal L_D=\mathcal N_D\cap\{P_D\}' .
+\]
+It contains the local radiation, and $P_D$ is central in it.
+We compare two assignments of region algebras using one
+encoding. The incident states and their radiation readout
+on the parent are unchanged.
+
+To separate a norm obstruction from its energy cost, let
+$d_\Lambda$ be distance in the energy-constrained operator
+norm~\cite{Shirokov}
+\begin{equation}\label{code:norm}
+ \|X\|_\Lambda^2=\sup_{\rho:\,\rho(bG)\le\Lambda}
+                                      \rho(X^*X),
+\end{equation}
+where $G$ is total logical energy, $b$ the fixed smearing
+width and $\rho$ ranges over normal states on
+$\mathcal B(\mathcal H)$.
+
+\begin{theorem}[Recovery at one cut and inclusion across cuts]\label{code:main}
+There is a fixed isometry into a space with two additional
+three-level systems. For either assignment and each cut
+separately, $\mathcal L_D$ and its commutant admit exact
+recovery on complementary algebras. The mean entropy of the
+auxiliary system conditioned on the central sector is
+$(\log 2)\rho(P_D)$ in every normal logical state $\rho$.
+
+The bit assignment respects inclusion. For the scalar
+assignment take an outer ball of radius one and an inner ball
+of radius $1-2|s|$ with center shifted by $sn$ at equal time.
+Write $P_s$ for the inner projection and $c$ for the overlap
+of the two real, $L^2$-normalized position smearings.
+For all sufficiently small $s\ne0$, $0<c<1$ and
+\begin{equation}\label{code:distance}
+\begin{aligned}
+ \operatorname{dist}(P_s,\mathcal L_{\rm out})
+   &=\sup_{j\ge0} c^j\sqrt{1-c^{2j}}\\
+   &\ge\frac{c}{1+c^2}=\tfrac12-O(s^4).
+\end{aligned}
+\end{equation}
+This operator norm distance attains $1/2$ for a sequence
+of strictly nested cuts approaching coincidence. Moreover
+for every sufficiently small nonzero shift,
+\begin{equation}\label{code:gap}
+ \sup_{X\in\mathcal L_{\rm in},\ \|X\|\le1}
+       \operatorname{dist}(X,\mathcal L_{\rm out})=1 .
+\end{equation}
+For the area projection itself, putting $\sigma=|s|/b$,
+\begin{equation}\label{code:energy}
+ d_\Lambda(P_s,\mathcal L_{\rm out})
+       \asymp \min(1,\sigma\sqrt\Lambda),\qquad \Lambda\ge1 .
+\end{equation}
+The constants are independent of shift and energy.
+The distance tends to $1/2$ as $s\to0$ if
+$\Lambda\ge C/\sigma^2$ for a sufficiently large fixed $C$.
+\end{theorem}
+
+\begin{proof}
+\lead{Encoding.}
+Use $V_0\psi=\psi\otimes|00\rangle$ for all cuts.
+Let $W$ be a unitary on the two added systems taking
+$|00\rangle$ to $(|11\rangle+|22\rangle)/\sqrt2$.
+Abbreviate $P=P_D$, $P_0=I-P$, and put
+$W_P=P_0\otimes I+P\otimes W$.
+Take as left algebra
+\[
+ \mathcal B_D=W_P^*
+  (\mathcal N_D\otimes M_3\otimes I)W_P
+\]
+and as right algebra its commutant. The left compression is
+\begin{equation}\label{code:compression}
+\begin{aligned}
+ &V_0^* W_P^*(X\otimes Y\otimes I)W_P V_0\\
+ &\qquad=Y_{00}P_0XP_0+\tfrac12(Y_{11}+Y_{22})PXP .
+\end{aligned}
+\end{equation}
+It takes values in $\mathcal L_D$ and fixes every
+$X\in\mathcal L_D$ for $Y=I$. Such an $X$ acts directly on
+the code since it commutes with the control. On the right
+the same calculation with $X\in\mathcal N_D'$ gives
+$\mathcal L_D'=\mathcal N_D'\vee\{P\}$ by the double
+commutant theorem. For $P=Z$ lift right operators directly,
+as on the left. For the scalar projection both $P_0,P$
+have full central support in $\mathcal N_D$ since they are
+nonzero projections of a unital oscillator factor. Hence
+each right logical operator has a unique decomposition
+$P_0Y_0+PY_1$ with $Y_i\in\mathcal N_D'$. Lift it by
+the right diagonal $\operatorname{diag}(Y_0,Y_1,Y_1)$
+before conjugation. These normal unital sections give exact
+complementary recovery. For $P=Z$ the control is the same
+for all cuts, so both left and logical inclusions hold.
+
+Conditioned on the sector, the left auxiliary states are
+pure or maximally mixed on two levels. Their mean entropy
+is the asserted area term. In a type I factor with finite
+entropies, the left entropy is the entropy of the logical
+blocks, including their classical probabilities, plus this
+term. For general local algebras the conditional auxiliary
+entropy is still finite. Also relative entropy on either
+physical side equals that on the corresponding logical
+algebra by data processing for compression and the reverse
+lift. No subtraction of infinite field entropies is needed.
+
+\lead{Exact distance.}
+Put $E=I-P_{\rm out}$ and $F=I-P_s$. Pinching $F$ into
+its two diagonal blocks for $E$ gives an element of
+$\mathcal L_{\rm out}$ since $F\in\mathcal N_{\rm out}$.
+The discarded off-diagonal part has norm $\|[E,F]\|$.
+This is optimal because $2E-I$ is unitary and
+$2[E,F]=[2E-I,F-X]$ for every $X\in\mathcal L_{\rm out}$.
+The squared distance is therefore
+\[
+               \|EFE-(EFE)^2\|.
+\]
+
+Keep the smearing width fixed as in the construction.
+Write $u$ for the normalized outer smearing and
+$u_s=cu+\sqrt{1-c^2}\,v$ for its translate, $v\perp u$
+of norm one. A nonzero compactly supported function cannot
+equal a nontrivial translate up to sign. Thus $|c|<1$ for
+$s\ne0$ and $c\to1$. The same real rotation relates the
+two momentum smearings. The two orthogonal modes give the
+ordinary two-oscillator representation up to multiplicity.
+By a common displacement set both projection centers to
+zero, possible because $u,u_s$ are independent.
+
+On the range of $E$ use number vectors $|0,j\rangle$ of
+the $u,v$ modes. In the rotated basis the component with
+no excitation in the $u_s$ mode has amplitude $c^j$.
+Indeed each of the $j$ creation operators in the $v$ mode
+has coefficient $c$ along the orthogonal rotated mode.
+Total oscillator occupation is preserved, so $EFE$ is
+diagonal here with eigenvalues $c^{2j}$. This proves the
+equality in \eqref{code:distance}. Choose the first $j$ with
+$c^{2j}\le1/(1+c^2)$. Then $c^{2j}>c^2/(1+c^2)$, proving
+the lower bound. Now $1-c=\|u_s-u\|_2^2/2=O(s^2)$ and
+$1/2-c/(1+c^2)=(1-c)^2/[2(1+c^2)]$.
+Continuity supplies arbitrarily small nonzero shifts with
+$c^{2j}=1/2$ for suitable $j$.
+
+\lead{Other inner observables.}
+For $3|s|<1-b$ both smearings fit inside the inner ball.
+Take $h=(u-cu_s)/\sqrt{1-c^2}$ and let $U_t$ be the Weyl
+unitary translating position by $t$ in this normalized mode
+with the same canonical scaling. It commutes with the inner
+pair since $h\perp u_s$, hence lies in $\mathcal L_{\rm in}$.
+It translates the outer position by $t\sqrt{1-c^2}$.
+The two Gaussian vectors of the outer mode then have squared
+overlap $\exp[-t^2(1-c^2)/2]$. Thus
+\[
+ \|[E,U_t]\|=\|E-U_t E U_t^*\|
+     =\sqrt{1-e^{-t^2(1-c^2)/2}} .
+\]
+This lower bounds the distance by the same reflection
+argument. Let $t\to\infty$ and compare with zero to obtain
+\eqref{code:gap}.
+
+\lead{Finite energy.}
+For the upper bound in \eqref{code:energy} use $P_{\rm out}$
+as approximant. In the Weyl integral
+\eqref{micro:projector}, write $R_s=xQ_s+yP^{\rm can}_s$
+for the translated canonical combination. It commutes
+strongly with $R_0$ since both use the same coefficients
+and the overlap is real. Hence on unit vectors
+\[
+\begin{aligned}
+ \|(e^{iR_s}-e^{iR_0})\psi\|
+ &\le\|(R_s-R_0)\psi\|\\
+ &\le C(|x|+|y|)\sigma
+        (1+\|\sqrt{bG}\psi\|).
+\end{aligned}
+\]
+Indeed, after scaling momentum to $k=bp$, the two
+one-particle smearings are proportional to
+$|k|^{\mp1/2}\widehat g(k)$. For the difference of the
+translated and original smearings the extra factor is
+$e^{\pm i\sigma k\cdot n}-1$.
+Both the $L^2$ norm of the difference and its
+norm after division by $\sqrt{|k|}$ are $O(\sigma)$.
+The annihilation bound follows by Cauchy--Schwarz with
+weight $|k|$ on each particle sector, and creation adds
+the squared one-particle norm to the squared bound.
+Integrate against the Gaussian and take mixtures.
+The approximant $I/2$ gives the other upper bound.
+
+For the reverse inequality start with
+$\psi=E\Omega/\|E\Omega\|$, of finite energy by the
+argument after \eqref{micro:projector}. Translate the
+position of the $v$ mode by
+$-\sqrt{2\log 2}/\sqrt{1-c^2}$ with a Weyl unitary $T_s$.
+It preserves the range of $E$. The vector $\psi_s=T_s\psi$
+has mean $bG$ at most $C/\sigma^2$. Indeed
+$1-c^2\asymp\sigma^2$ by differentiability of translations
+and $\partial_n g\ne0$. After scaling to unit width,
+$v=(u_s-cu)/\sqrt{1-c^2}$ stays bounded in $H^1$.
+The classical energy of the shift is therefore
+$O(\sigma^{-2})$ in these units. The cross term is
+bounded by Cauchy--Schwarz in the energy form.
+
+Now $T_s^*FT_s$ is the translated projection with its
+center moved from $d$ to $d+\sqrt{2\log 2}$. It converges
+strongly to this displaced projection of the outer mode.
+The squared overlap with the original Gaussian is $1/2$.
+Consequently, uniformly in $X\in\mathcal L_{\rm out}$,
+\[
+ \|(F-X)\psi_s\|\ge\|(I-E)F\psi_s\|\longrightarrow\tfrac12 .
+\]
+Mix this vector state with the vacuum, giving it weight
+$\min(1,\Lambda\sigma^2/C)$. The norm in
+\eqref{code:norm} retains at least the square root of that
+weight times the displayed lower bound. Passing from $F$
+to $I-F$ preserves the distance. This proves both claims.
+\end{proof}
+
+The unrestricted distances are the same for lifted operators
+$X\otimes I$ relative to $\mathcal B_{\rm out}$. Compression
+is contractive and the outer logical approximants lift
+isometrically. At fixed positive energy the projection distance
+vanishes linearly in the shift. The norm obstruction becomes
+visible at energy of order $b/s^2$.
+With zero energy assigned to the two flags the constrained
+distances also agree. Indeed $G_{\rm phys}=G\otimes I$
+makes $V_0$ energy preserving, and taking the partial trace
+over the flags preserves this energy bound.
+Faithfulness is imposed on the logical parent.
+The encoded vacuum has unused flags. The construction gives
+one split per cut and imposes no spacelike locality on the
+physical algebras.

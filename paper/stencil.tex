@@ -1,0 +1,103 @@
+\lead{A test at every precision.}
+We give a family of signed spatial averages which kill
+polynomials but retain the change of slope at the rim.
+For $m\ge10$ an integer put $b=13m/10$, $\theta=\pi/3$ and
+\begin{equation}\label{stencil:nodes}
+ x_j=\sin\frac{j\pi}{2m}\quad(0\le j\le m),\qquad
+ x_*=\sin\frac{\theta}{2m}.
+\end{equation}
+Use the Lagrange weights $l_j$ for evaluating at $x_*^2$
+from the nodes $x_j^2$, put $A=1+\sum|l_j|$, and divide
+$\delta_{x_*}-\sum l_j\delta_{x_j}$ by $A$. Split each
+mass equally between $s=\pm x/4$. The resulting measure
+$\nu$ has variation one, has zero mass and annihilates all
+polynomials in $s$ through degree $2m+1$. There are $2m+3$
+positions. Independently take $t=u/4$ with the probability
+law $\mu_b$ of \eqref{par:windowtransform}.
+
+\lead{Signal at the rim.}
+Put $E_m=x_*-\sum l_jx_j$. We will use
+\begin{equation}\label{stencil:corner}
+             A<2.16,\qquad m E_m>0.269 .
+\end{equation}
+For $s=x/4>0$, summing the target over both signs gives
+$(x/4-x^2/32-t^2/2)_+/10$. For positive weights drop the
+clipping for a lower bound. For negative weights use the
+value at $t=0$ as an upper bound on the clipped expression.
+The quadratic in $x$ cancels and the positive weights have
+mass $1/2$. Since $\mathbb E t^2=\tanh(b)/(16b)$, the signed
+average of $K/10$ satisfies
+\begin{equation}\label{stencil:signal}
+ S_m^{\rm int}\ge\frac{E_m}{80A}-\frac1{1280b}
+                       >\frac1{1050m}.
+\end{equation}
+
+To prove \eqref{stencil:corner}, set
+$c=\sin\theta\sin(\theta/m)/(2m)$.
+The interpolation weights are
+\[
+ l_0=\frac{\sin\theta}{2m}\cot\frac{\theta}{2m},\qquad
+ l_j=\frac{(-1)^{j+1}c}{x_j^2-x_*^2}\quad(j\ge1)
+\]
+with $l_m$ halved. This follows by using the nodal polynomial
+$(1-z^2)T'_m(z)$ in $z=1-2x^2$, with $T_m$ the Chebyshev
+polynomial. Interpolating $T_m$ gives
+$\sum(-1)^j l_j=\cos\theta$. Thus
+$A=1+2l_0-\cos\theta\le1/2+3\sqrt3/\pi<2.16$.
+
+The numbers $D_j=x_j/(x_j^2-x_*^2)$ for $j\ge1$ form
+a decreasing convex sequence. Indeed $x/(x^2-x_*^2)$
+is decreasing and convex for $x>x_*$ and $x_j$ is concave.
+The alternating sum starting at $D_2$, with the last
+term halved, is at least $D_2/2$. Twice the excess is
+the alternating sum of successive nonnegative decreasing
+differences starting with $D_2-D_3$. Consequently
+\[
+ E_m\ge x_*-c(D_1-D_2/2).
+\]
+For $m\ge10$, $u-u^3/6\le\sin u\le u$ at the angles used
+gives $0.523<m x_*<0.524$, $m x_1>1.564$ and $m x_2\le\pi$.
+Hence $D_1<0.721m$, $D_2>0.327m$ and
+$m^2c\le\sqrt3\pi/12<0.454$. This proves
+\eqref{stencil:corner}.
+
+\lead{Leakage on the cone.}
+Let $z=|p_1|/4$. For $z\ge b$ the time factor alone
+has modulus at most $1/\cosh b$. For $z\le b$ the same
+factor is bounded by $\cosh(\sqrt{b^2-z^2})/\cosh b$.
+On $[-1,1]$ expand $e^{izx}$ in Chebyshev polynomials.
+Shifting the Fourier contour of $e^{iz\cos u}$ by
+$\alpha=6/5$ bounds the coefficient at index $j>0$
+by $2\exp(z\sinh\alpha-j\alpha)$. Only the tail starting
+at $2m+2$ survives the spatial test. Its product with
+$\cosh\sqrt{b^2-z^2}$ is at most
+\[
+ \frac{2\exp(b\cosh\alpha-(2m+2)\alpha)}{1-e^{-\alpha}}
+ <1,
+\]
+since $z\sinh\alpha+\sqrt{b^2-z^2}\le b\cosh\alpha$
+and $\cosh(6/5)<1.82$. Thus the Fourier transform of
+the product test has modulus at most $1/\cosh b$ everywhere
+on the double cone. Applying it to \eqref{scan:cone}
+divided by 10 proves \eqref{energy:single}.
+
+At zero error this fails for large $m$ at finite cost.
+For $0<\eta\le10^{-5}$ choose $m=\lfloor1/(1100\eta)\rfloor$.
+The signal exceeds $22\eta/21$. Therefore
+\begin{equation}\label{scan:explicit}
+ \log(VJ)>\frac{13}{5500\eta}-\frac{13}5
+                     +2\log(\eta/42)>\frac1{500\eta}.
+\end{equation}
+For the last step the difference decreases up to $10^{-5}$,
+where it is positive by $\log(42\times10^5)<16$.
+At $\eta=10^{-7}$, for instance, $m=9090$ and the
+exponential bound alone gives $VJ>10^{8685}$. For a
+single packet the same statement uses $\eta_f$ and $J_f$.
+\end{proof}
+
+\subsection{A smooth test for finite sampling}\label{sec:smooth}
+
+The interpolation test uses an integral in time. For a finite
+set of instantaneous measurements we will also need a smooth
+weight with explicit tail and sampling errors. Use the same
+notation as in \eqref{scan:cone}.

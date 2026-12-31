@@ -1,0 +1,196 @@
+\subsection{Sharpness with a localized excess}\label{par:sharp}
+
+Fix the geometry of Theorem~\ref{par:local}. Take a real unit
+vector $w$ with only the electric-tower velocity nonzero, smooth
+in a single harmonic of degree two, supported strictly inside a ball
+of radius
+\[
+ 0<b<\min\{T,r-(m-1)T\}.
+\]
+The right endpoint is positive also when $r/T$ is an integer.
+Set $w_j=U_{(2j-m+1)T}w$ and
+\[
+ \alpha_j=\sin\frac{(j+1)\pi}{m+1},\qquad
+ z=\sum_{j=0}^{m-1}\alpha_j w_j .
+\]
+The translates $w_j$, for all integer $j$, are orthonormal by
+\eqref{par:huygens} at radius $b$. Those used in $z$ are supported
+strictly inside $B_r$ by finite propagation, hence $z\in K_r$.
+Since $\Theta w=-w$ and $\alpha_{m-1-j}=\alpha_j$, we have
+$\Theta z=-z$. The sine recurrence with
+$\alpha_{-1}=\alpha_m=0$ gives
+\[
+ \langle z,U_{2T}z\rangle
+ =\sum_{j=0}^{m-2}\alpha_j\alpha_{j+1}
+ =c_m\sum_{j=0}^{m-1}\alpha_j^2=c_m\|z\|^2 .
+\]
+Thus $\|\Pi_{\pm T}z\|^2=(1-c_m)\|z\|^2/2$. The form
+\[
+ \Gamma_C(x)=
+ \frac{2\varepsilon}{1-c_m}
+ \frac{|\langle z,x\rangle|^2}{\|z\|^2}
+\]
+is local to $C$, obeys both tests and attains
+\eqref{par:localbound} at $x=z$. For $m=1$ the same example
+attains the bound for a single time.
+
+\subsubsection{The same example under the magnetic bound}
+
+In fact $z$ has only an electric-tower velocity, since this
+tower is invariant under evolution and $z$ is time odd. Call its
+radial coefficient $h(s)$ in the chosen normalized real harmonic
+of degree $\ell=2$. For arbitrary smooth $x$ write $g(s)$ for
+the corresponding coefficient of $p_E$. The positive remainder
+formula of \cite{Dynamics}, in the normalization of
+\eqref{par:energy}, gives
+\begin{equation}\label{par:primitive}
+ \begin{aligned}
+ W(s)&=s^{-\ell-1}\int_0^s v^{\ell+2}g(v)\,dv,\\
+ \mathcal P_C(x)&\ge\frac1r\int_0^r W(s)^2\,ds .
+ \end{aligned}
+\end{equation}
+This retains just the velocity term in one harmonic. In particular
+the gravitational radial field $y^iy^j E_{ij}$ has velocity
+coefficient $2\sqrt{\ell(\ell+1)(\ell-1)(\ell+2)}\,g$, which
+cancels the square-root normalization in the remainder.
+Since $h$ is smooth and vanishes near $r$, integration by parts gives
+\[
+ \langle z,x\rangle=\int_0^r s^2h(s)g(s)\,ds
+ =\int_0^r(\ell h(s)-s h'(s))W(s)\,ds .
+\]
+The endpoint at zero contributes nothing by regularity.
+Thus $|\langle z,x\rangle|^2\le K\mathcal P_C(x)$ for
+$K=r\int_0^r(\ell h(s)-s h'(s))^2ds$, with $0<K<\infty$.
+The inequality extends by continuity using
+$\mathcal P_C\le\mathcal S_C/3$ and \eqref{par:energy}.
+Consequently our extremizer satisfies $\Gamma_C\le\mathcal P_C$
+whenever $2\varepsilon K\le(1-c_m)\|z\|^2$. Both projected
+norms are identical, so this also proves sharpness for the one
+shifted parent in Corollary~\ref{par:one}. At $T=0$ the same
+odd vector is invisible to the test even with the magnetic bound.
+
+\subsection{The optimal continuous range of parent times}
+\label{par:window}
+
+\subsubsection{An averaging measure}
+
+The extremal transform here is the continuous
+Dolph--Chebyshev window of line-source theory~\cite{Taylor}.
+We need positivity and a matching obstruction for the wave
+tests. Put $A=2aT$. We construct an even probability measure $\mu_A$
+on $[-1,1]$ with
+\begin{equation}\label{par:windowtransform}
+ \int_{-1}^1\cos(zu)\,d\mu_A(u)
+ =\frac{\cos\sqrt{z^2-A^2}}{\cosh A}.
+\end{equation}
+The cosine of a square root here and below is interpreted by its
+entire power series. For a direct proof let
+\[
+ D=\begin{pmatrix}iz&0\\0&-iz\end{pmatrix},
+ \qquad J=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+The square of $D+AJ$ is $(A^2-z^2)I$, so the numerator in
+\eqref{par:windowtransform} is half the trace of $\exp(D+AJ)$.
+Expanding by the integral equation
+\[
+ e^{s(D+AJ)}=e^{sD}
+   +A\int_0^s e^{(s-v)D}J e^{v(D+AJ)}\,dv
+\]
+gives absolutely convergent integrals. Each $J$ switches the
+diagonal index. Odd numbers of switches have zero trace.
+For $2n$ switches, integrate with weight $A^{2n}$ on the simplex
+$0<v_1<\cdots<v_{2n}<1$, setting $v_0=0$ and $v_{2n+1}=1$.
+Half the trace of the product is $\cos(zu)$, where
+\[
+ u=\sum_{j=0}^{2n}(-1)^j(v_{j+1}-v_j)\in[-1,1].
+\]
+For $n=0$ this gives $u=1$. Sum the images of these positive
+measures under $u$, symmetrize with their reflections and divide
+by their total mass $\sum_{n\ge0} A^{2n}/(2n)!=\cosh A$.
+
+On each two-coordinate fiber the average of $\Pi_{Tu}$ against
+$\mu_A$ is diagonal, with entries $(1\pm f(2kT))/2$ where $f$
+is the right side of \eqref{par:windowtransform}. For $k\ge a$,
+$|f(2kT)|\le 1/\cosh A$. Consequently
+\[
+ \int\|\Pi_{Tu} z\|^2\,d\mu_A(u)\ge d_A\|z\|^2,\qquad
+ d_A=\tfrac12(1-1/\cosh A).
+\]
+Use $z=Gx$ as in \eqref{par:dual}, this time with
+$|\langle x,Gx\rangle|\le\|x\|\|Gx\|$.
+The tests bound the integral by $\varepsilon\Gamma_C(x)$ and
+give \eqref{par:allbound}.
+
+\subsubsection{An obstruction at every time}
+
+For $j=0,1,\ldots$ set
+\[
+ k_j=\frac{\sqrt{A^2+j^2\pi^2}}{2T},\qquad
+ w_j=\frac{(2-\mathbf 1_{\{j=0\}})A\tanh A}{A^2+j^2\pi^2}.
+\]
+These positive weights sum to one and satisfy
+\begin{equation}\label{par:equalizer}
+ \sum_{j\ge0}(-1)^j w_j\cos(2k_jTu)=\frac{1}{\cosh A}
+ \qquad (|u|\le1).
+\end{equation}
+To verify both statements, for an even entire $F$ with
+$|F(z)|\le \exp(|\operatorname{Im} z|)$ integrate
+\[
+ \frac{F(z)}{(z^2+A^2)\sin z}
+\]
+around squares centered at zero with sides parallel to the axes
+at distance $(n+1/2)\pi$ from the origin. On the boundary,
+$|\sin z|$ is bounded below by a fixed positive multiple of
+$\exp(|\operatorname{Im}z|)$, so the integral tends to zero.
+For large $n$ the residues at $\pm iA$ sum to
+$-F(iA)/(A\sinh A)$. Those at $j\pi$, $j\in\mathbb Z$, are
+$(-1)^j F(j\pi)/(A^2+j^2\pi^2)$. Their series converges absolutely.
+Hence
+\[
+ \sum_{j\ge0}(-1)^j w_j F(j\pi)=F(iA)/\cosh A.
+\]
+First take $F(z)=\cos z$ for normalization. Next take
+$F(z)=\cos(u\sqrt{z^2+A^2})$ for \eqref{par:equalizer}.
+The required growth bound follows from
+$|\operatorname{Im}\sqrt{z^2+A^2}|\le|\operatorname{Im}z|$,
+obtained by using $|z^2+A^2|\le |z|^2+A^2$.
+
+In the orthogonal sum of oscillators of frequencies $k_j$, take
+a unit vector $z$ whose $j$th component has norm $\sqrt{w_j}$.
+Choose the second coordinate for even $j$, the first for odd $j$.
+By \eqref{par:equalizer},
+$\|\Pi_t z\|^2=d_A$ at \emph{every} $|t|\le T$. Thus
+$\varepsilon |\langle z,x\rangle|^2/d_A$ attains the claimed
+bound in the discrete model.
+
+For Lebesgue spectrum on the half-line, truncate the sum at
+$j=N$, normalize the retained weights and replace each component
+by a packet with that squared norm on a disjoint interval within
+distance $h$ of $k_j$, staying above $a$. Truncation changes
+each squared projection by at most $\sum_{j>N}w_j$, since
+all component fractions lie in $[0,1]$. The additional error is
+at most $Th$ by the derivative bounds for $\sin^2(kt)$ and
+$\cos^2(kt)$. These estimates are uniform for $|t|\le T$.
+For the resulting unit vector $z_{N,h}$ use the rank-one form
+\[
+ \Gamma_C(x)=\varepsilon
+ \frac{|\langle z_{N,h},x\rangle|^2}
+ {\sup_{|t|\le T}\|\Pi_t z_{N,h}\|^2}.
+\]
+Let $N\to\infty$ and $h\downarrow0$ with disjoint intervals.
+The ratio at $x=z_{N,h}$ tends to $\varepsilon/d_A$.
+
+\subsubsection{Why finitely many times do not suffice on a half-line}
+
+For fixed $t_1,\ldots,t_n$ and any base frequency $k_0\ge a$,
+partition the unit $n$-cube into $M^n$ equal subcubes.
+Two of the $M^n+1$ points
+$(j k_0t_i/\pi\bmod 1)_{i=1}^n$ for $0\le j\le M^n$
+share one subcube. Taking the positive difference of their indices
+times $k_0$ gives $k\ge a$ with $|\sin(kt_i)|\le\pi/M$ for
+every $i$. Unit packets in the second coordinate supported
+sufficiently near that frequency have all squared projections
+arbitrarily small as $M$ grows. The same rank-one construction,
+now dividing by the maximum over the sampled times, proves the
+last assertion of Theorem~\ref{par:all}. If the maximum is zero,
+any positive multiple of that rank-one form passes the tests.

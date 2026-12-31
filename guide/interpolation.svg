@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 126" font-family="Georgia, serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M34 102 L34 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.4"/>
+<text x="34" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-2</text>
+<path d="M74 102 L74 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.4"/>
+<text x="74" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-1</text>
+<path d="M114 102 L114 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.4"/>
+<text x="114" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">0</text>
+<path d="M154 102 L154 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.4"/>
+<text x="154" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">1</text>
+<path d="M194 102 L194 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.4"/>
+<text x="194" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">2</text>
+<path d="M24 95 L204 95" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="14" y="95" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-1</text>
+<path d="M24 61 L204 61" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="14" y="61" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">0</text>
+<path d="M24 27 L204 27" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="14" y="27" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">1</text>
+<path d="M24 102 L204 102 L204 20 L24 20 L24 102" fill="none" stroke="rgb(191,204,207)" stroke-width="0.55"/>
+<path d="M24 32.68 L25.169 31.091 L26.338 29.795 L27.506 28.794 L28.675 28.088 L29.844 27.678 L31.013 27.559 L32.182 27.729 L33.351 28.182 L34.519 28.909 L35.688 29.902 L36.857 31.149 L38.026 32.64 L39.195 34.359 L40.364 36.292 L41.532 38.421 L42.701 40.729 L43.87 43.197 L45.039 45.806 L46.208 48.533 L47.377 51.357 L48.545 54.256 L49.714 57.207 L50.883 60.188 L52.052 63.174 L53.221 66.143 L54.39 69.072 L55.558 71.938 L56.727 74.72 L57.896 77.395 L59.065 79.943 L60.234 82.345 L61.403 84.583 L62.571 86.638 L63.74 88.496 L64.909 90.142 L66.078 91.564 L67.247 92.751 L68.416 93.693 L69.584 94.384 L70.753 94.818 L71.922 94.992 L73.091 94.905 L74.26 94.557 L75.429 93.952 L76.597 93.093 L77.766 91.987 L78.935 90.644 L80.104 89.073 L81.273 87.286 L82.442 85.297 L83.61 83.121 L84.779 80.776 L85.948 78.279 L87.117 75.649 L88.286 72.906 L89.455 70.073 L90.623 67.169 L91.792 64.218 L92.961 61.242 L94.13 58.265 L95.299 55.308 L96.468 52.395 L97.636 49.549 L98.805 46.79 L99.974 44.14 L101.143 41.62 L102.312 39.248 L103.481 37.044 L104.649 35.024 L105.818 33.203 L106.987 31.596 L108.156 30.214 L109.325 29.069 L110.494 28.169 L111.662 27.521 L112.831 27.131 L114 27 L115.169 27.131 L116.338 27.521 L117.506 28.169 L118.675 29.069 L119.844 30.214 L121.013 31.596 L122.182 33.203 L123.351 35.024 L124.519 37.044 L125.688 39.248 L126.857 41.62 L128.026 44.14 L129.195 46.79 L130.364 49.549 L131.532 52.395 L132.701 55.308 L133.87 58.265 L135.039 61.242 L136.208 64.218 L137.377 67.169 L138.545 70.073 L139.714 72.906 L140.883 75.649 L142.052 78.279 L143.221 80.776 L144.39 83.121 L145.558 85.297 L146.727 87.286 L147.896 89.073 L149.065 90.644 L150.234 91.987 L151.403 93.093 L152.571 93.952 L153.74 94.557 L154.909 94.905 L156.078 94.992 L157.247 94.818 L158.416 94.384 L159.584 93.693 L160.753 92.751 L161.922 91.564 L163.091 90.142 L164.26 88.496 L165.429 86.638 L166.597 84.583 L167.766 82.345 L168.935 79.943 L170.104 77.395 L171.273 74.72 L172.442 71.938 L173.61 69.072 L174.779 66.143 L175.948 63.174 L177.117 60.188 L178.286 57.207 L179.455 54.256 L180.623 51.357 L181.792 48.533 L182.961 45.806 L184.13 43.197 L185.299 40.729 L186.468 38.421 L187.636 36.292 L188.805 34.359 L189.974 32.64 L191.143 31.149 L192.312 29.902 L193.481 28.909 L194.649 28.182 L195.818 27.729 L196.987 27.559 L198.156 27.678 L199.325 28.088 L200.494 28.794 L201.662 29.795 L202.831 31.091 L204 32.68" fill="none" stroke="rgb(17,81,97)" stroke-width="1.8"/>
+<path d="M24 95.322 L25.169 86.973 L26.338 79.302 L27.506 72.316 L28.675 66.017 L29.844 60.403 L31.013 55.468 L32.182 51.202 L33.351 47.59 L34.519 44.616 L35.688 42.257 L36.857 40.489 L38.026 39.287 L39.195 38.619 L40.364 38.455 L41.532 38.76 L42.701 39.5 L43.87 40.637 L45.039 42.133 L46.208 43.95 L47.377 46.049 L48.545 48.389 L49.714 50.932 L50.883 53.638 L52.052 56.469 L53.221 59.386 L54.39 62.353 L55.558 65.333 L56.727 68.293 L57.896 71.199 L59.065 74.02 L60.234 76.728 L61.403 79.294 L62.571 81.695 L63.74 83.907 L64.909 85.91 L66.078 87.687 L67.247 89.221 L68.416 90.501 L69.584 91.515 L70.753 92.256 L71.922 92.72 L73.091 92.903 L74.26 92.805 L75.429 92.429 L76.597 91.78 L77.766 90.863 L78.935 89.689 L80.104 88.268 L81.273 86.614 L82.442 84.741 L83.61 82.665 L84.779 80.406 L85.948 77.982 L87.117 75.413 L88.286 72.722 L89.455 69.93 L90.623 67.06 L91.792 64.137 L92.961 61.182 L94.13 58.221 L95.299 55.278 L96.468 52.374 L97.636 49.534 L98.805 46.781 L99.974 44.134 L101.143 41.616 L102.312 39.247 L103.481 37.043 L104.649 35.023 L105.818 33.203 L106.987 31.596 L108.156 30.214 L109.325 29.069 L110.494 28.169 L111.662 27.521 L112.831 27.131 L114 27 L115.169 27.131 L116.338 27.521 L117.506 28.169 L118.675 29.069 L119.844 30.214 L121.013 31.596 L122.182 33.203 L123.351 35.023 L124.519 37.043 L125.688 39.247 L126.857 41.616 L128.026 44.134 L129.195 46.781 L130.364 49.534 L131.532 52.374 L132.701 55.278 L133.87 58.221 L135.039 61.182 L136.208 64.137 L137.377 67.06 L138.545 69.93 L139.714 72.722 L140.883 75.413 L142.052 77.982 L143.221 80.406 L144.39 82.665 L145.558 84.741 L146.727 86.614 L147.896 88.268 L149.065 89.689 L150.234 90.863 L151.403 91.78 L152.571 92.429 L153.74 92.805 L154.909 92.903 L156.078 92.72 L157.247 92.256 L158.416 91.515 L159.584 90.501 L160.753 89.221 L161.922 87.687 L163.091 85.91 L164.26 83.907 L165.429 81.695 L166.597 79.294 L167.766 76.728 L168.935 74.02 L170.104 71.199 L171.273 68.293 L172.442 65.333 L173.61 62.353 L174.779 59.386 L175.948 56.469 L177.117 53.638 L178.286 50.932 L179.455 48.389 L180.623 46.049 L181.792 43.95 L182.961 42.133 L184.13 40.637 L185.299 39.5 L186.468 38.76 L187.636 38.455 L188.805 38.619 L189.974 39.287 L191.143 40.489 L192.312 42.257 L193.481 44.616 L194.649 47.59 L195.818 51.202 L196.987 55.468 L198.156 60.403 L199.325 66.017 L200.494 72.316 L201.662 79.302 L202.831 86.973 L204 95.322" fill="none" stroke="rgb(184,61,16)" stroke-width="1.25" stroke-dasharray="4 2"/>
+<path d="M24 30.638 L25.169 29.415 L26.338 28.434 L27.506 27.704 L28.675 27.229 L29.844 27.014 L31.013 27.059 L32.182 27.366 L33.351 27.93 L34.519 28.749 L35.688 29.815 L36.857 31.121 L38.026 32.656 L39.195 34.409 L40.364 36.366 L41.532 38.513 L42.701 40.832 L43.87 43.305 L45.039 45.915 L46.208 48.641 L47.377 51.461 L48.545 54.355 L49.714 57.3 L50.883 60.273 L52.052 63.252 L53.221 66.214 L54.39 69.135 L55.558 71.994 L56.727 74.769 L57.896 77.437 L59.065 79.98 L60.234 82.377 L61.403 84.61 L62.571 86.661 L63.74 88.515 L64.909 90.158 L66.078 91.577 L67.247 92.761 L68.416 93.702 L69.584 94.391 L70.753 94.824 L71.922 94.997 L73.091 94.908 L74.26 94.56 L75.429 93.954 L76.597 93.094 L77.766 91.988 L78.935 90.645 L80.104 89.073 L81.273 87.286 L82.442 85.297 L83.61 83.122 L84.779 80.776 L85.948 78.279 L87.117 75.649 L88.286 72.906 L89.455 70.073 L90.623 67.169 L91.792 64.218 L92.961 61.242 L94.13 58.265 L95.299 55.308 L96.468 52.395 L97.636 49.549 L98.805 46.79 L99.974 44.14 L101.143 41.62 L102.312 39.248 L103.481 37.044 L104.649 35.024 L105.818 33.203 L106.987 31.596 L108.156 30.214 L109.325 29.069 L110.494 28.169 L111.662 27.521 L112.831 27.131 L114 27 L115.169 27.131 L116.338 27.521 L117.506 28.169 L118.675 29.069 L119.844 30.214 L121.013 31.596 L122.182 33.203 L123.351 35.024 L124.519 37.044 L125.688 39.248 L126.857 41.62 L128.026 44.14 L129.195 46.79 L130.364 49.549 L131.532 52.395 L132.701 55.308 L133.87 58.265 L135.039 61.242 L136.208 64.218 L137.377 67.169 L138.545 70.073 L139.714 72.906 L140.883 75.649 L142.052 78.279 L143.221 80.776 L144.39 83.122 L145.558 85.297 L146.727 87.286 L147.896 89.073 L149.065 90.645 L150.234 91.988 L151.403 93.094 L152.571 93.954 L153.74 94.56 L154.909 94.908 L156.078 94.997 L157.247 94.824 L158.416 94.391 L159.584 93.702 L160.753 92.761 L161.922 91.577 L163.091 90.158 L164.26 88.515 L165.429 86.661 L166.597 84.61 L167.766 82.377 L168.935 79.98 L170.104 77.437 L171.273 74.769 L172.442 71.994 L173.61 69.135 L174.779 66.214 L175.948 63.252 L177.117 60.273 L178.286 57.3 L179.455 54.355 L180.623 51.461 L181.792 48.641 L182.961 45.915 L184.13 43.305 L185.299 40.832 L186.468 38.513 L187.636 36.366 L188.805 34.409 L189.974 32.656 L191.143 31.121 L192.312 29.815 L193.481 28.749 L194.649 27.93 L195.818 27.366 L196.987 27.059 L198.156 27.014 L199.325 27.229 L200.494 27.704 L201.662 28.434 L202.831 29.415 L204 30.638" fill="none" stroke="rgb(56,71,79)" stroke-width="0.8" stroke-dasharray="1 2"/>
+<text x="114" y="9" font-size="9" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)" font-weight="bold">(a)   Local oscillation</text>
+<text x="211" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">u</text>
+<path d="M26 122 L40 122" fill="none" stroke="rgb(56,71,79)" stroke-width="0.8" stroke-dasharray="1 2"/>
+<text x="56" y="122" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">cos (3u)</text>
+<path d="M98 122 L112 122" fill="none" stroke="rgb(184,61,16)" stroke-width="1.25" stroke-dasharray="4 2"/>
+<text x="128" y="122" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(184,61,16)">F₄</text>
+<path d="M153 122 L167 122" fill="none" stroke="rgb(17,81,97)" stroke-width="1.8"/>
+<text x="183" y="122" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(17,81,97)">F₈</text>
+<text x="296" y="9" font-size="9" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)" font-weight="bold">(b)   Error at u=1</text>
+<path d="M242 93.8 L350 93.8" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="232" y="93.8" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-4</text>
+<path d="M242 77.4 L350 77.4" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="232" y="77.4" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-3</text>
+<path d="M242 61 L350 61" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="232" y="61" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-2</text>
+<path d="M242 44.6 L350 44.6" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="232" y="44.599999999999994" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-1</text>
+<path d="M242 28.2 L350 28.2" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="232" y="28.200000000000003" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">0</text>
+<path d="M242 102 L242 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="242" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">0</text>
+<path d="M269 102 L269 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="269" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">2</text>
+<path d="M296 102 L296 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="296" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">4</text>
+<path d="M323 102 L323 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="323" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">6</text>
+<path d="M350 102 L350 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="350" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">8</text>
+<path d="M242 102 L350 102 L350 20 L242 20 L242 102" fill="none" stroke="rgb(191,204,207)" stroke-width="0.55"/>
+<path d="M242 26.139 L255.5 28.181 L269 33.172 L282.5 40.271 L296 48.992 L309.5 59.031 L323 70.18 L336.5 82.288 L350 95.24" fill="none" stroke="rgb(17,81,97)" stroke-width="0.95"/>
+<path d="M240.4 27.739 L243.6 27.739 L243.6 24.539 L240.4 24.539 L240.4 27.739Z" fill="rgb(17,81,97)" stroke="none" stroke-width="0.55"/>
+<path d="M253.9 29.781 L257.1 29.781 L257.1 26.581 L253.9 26.581 L253.9 29.781Z" fill="rgb(17,81,97)" stroke="none" stroke-width="0.55"/>
+<path d="M267.4 34.772 L270.6 34.772 L270.6 31.572 L267.4 31.572 L267.4 34.772Z" fill="rgb(17,81,97)" stroke="none" stroke-width="0.55"/>
+<path d="M280.9 41.871 L284.1 41.871 L284.1 38.671 L280.9 38.671 L280.9 41.871Z" fill="rgb(17,81,97)" stroke="none" stroke-width="0.55"/>
+<path d="M294.4 50.592 L297.6 50.592 L297.6 47.392 L294.4 47.392 L294.4 50.592Z" fill="rgb(17,81,97)" stroke="none" stroke-width="0.55"/>
+<path d="M307.9 60.631 L311.1 60.631 L311.1 57.431 L307.9 57.431 L307.9 60.631Z" fill="rgb(17,81,97)" stroke="none" stroke-width="0.55"/>
+<path d="M321.4 71.78 L324.6 71.78 L324.6 68.58 L321.4 68.58 L321.4 71.78Z" fill="rgb(17,81,97)" stroke="none" stroke-width="0.55"/>
+<path d="M334.9 83.888 L338.1 83.888 L338.1 80.688 L334.9 80.688 L334.9 83.888Z" fill="rgb(17,81,97)" stroke="none" stroke-width="0.55"/>
+<path d="M348.4 96.84 L351.6 96.84 L351.6 93.64 L348.4 93.64 L348.4 96.84Z" fill="rgb(17,81,97)" stroke="none" stroke-width="0.55"/>
+<text x="296" y="122" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">Matched order n</text>
+<text x="435" y="9" font-size="9" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)" font-weight="bold">(c)   Global squared norm</text>
+<path d="M381 102 L489 102" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="371" y="102" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">0</text>
+<path d="M381 83.077 L489 83.077" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="371" y="83.07692307692308" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">3</text>
+<path d="M381 64.154 L489 64.154" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="371" y="64.15384615384616" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">6</text>
+<path d="M381 45.231 L489 45.231" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="371" y="45.230769230769226" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">9</text>
+<path d="M381 26.308 L489 26.308" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="371" y="26.307692307692307" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">12</text>
+<path d="M381 102 L381 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="381" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">0</text>
+<path d="M408 102 L408 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="408" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">2</text>
+<path d="M435 102 L435 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="435" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">4</text>
+<path d="M462 102 L462 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="462" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">6</text>
+<path d="M489 102 L489 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<text x="489" y="110" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">8</text>
+<path d="M381 102 L489 102 L489 20 L381 20 L381 102" fill="none" stroke="rgb(191,204,207)" stroke-width="0.55"/>
+<path d="M381 102 L394.5 92.872 L408 83.449 L421.5 73.885 L435 64.277 L448.5 54.65 L462 45.014 L475.5 35.371 L489 25.725" fill="none" stroke="rgb(184,61,16)" stroke-width="0.95"/>
+<path d="M379.4 103.6 L382.6 103.6 L382.6 100.4 L379.4 100.4 L379.4 103.6Z" fill="rgb(184,61,16)" stroke="none" stroke-width="0.55"/>
+<path d="M392.9 94.472 L396.1 94.472 L396.1 91.272 L392.9 91.272 L392.9 94.472Z" fill="rgb(184,61,16)" stroke="none" stroke-width="0.55"/>
+<path d="M406.4 85.049 L409.6 85.049 L409.6 81.849 L406.4 81.849 L406.4 85.049Z" fill="rgb(184,61,16)" stroke="none" stroke-width="0.55"/>
+<path d="M419.9 75.485 L423.1 75.485 L423.1 72.285 L419.9 72.285 L419.9 75.485Z" fill="rgb(184,61,16)" stroke="none" stroke-width="0.55"/>
+<path d="M433.4 65.877 L436.6 65.877 L436.6 62.677 L433.4 62.677 L433.4 65.877Z" fill="rgb(184,61,16)" stroke="none" stroke-width="0.55"/>
+<path d="M446.9 56.25 L450.1 56.25 L450.1 53.05 L446.9 53.05 L446.9 56.25Z" fill="rgb(184,61,16)" stroke="none" stroke-width="0.55"/>
+<path d="M460.4 46.614 L463.6 46.614 L463.6 43.414 L460.4 43.414 L460.4 46.614Z" fill="rgb(184,61,16)" stroke="none" stroke-width="0.55"/>
+<path d="M473.9 36.971 L477.1 36.971 L477.1 33.771 L473.9 33.771 L473.9 36.971Z" fill="rgb(184,61,16)" stroke="none" stroke-width="0.55"/>
+<path d="M487.4 27.325 L490.6 27.325 L490.6 24.125 L487.4 24.125 L487.4 27.325Z" fill="rgb(184,61,16)" stroke="none" stroke-width="0.55"/>
+<text x="435" y="122" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">Matched order n</text>
+</svg>

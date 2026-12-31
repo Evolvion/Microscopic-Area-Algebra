@@ -1,0 +1,160 @@
+\subsection{A rare wave and the geometric prescription}\label{mix:section}
+
+Send a wave with probability \(p\), choose its sign with equal
+probabilities and discard the preparation label. The change per signal
+as \(p\downarrow0\) tests the information carried by the wave. The
+test requires equilibrium on the mixtures themselves.
+
+Fix the diamond, the observer and the proper volume. Write
+\(\epsilon=\ell_P^2=G_N\hbar\). At amplitude \(\lambda>0\) let
+\(\rho_0,\rho_+,\rho_-\) be the microscopic preparations for vacuum
+and for the profiles \(\pm\lambda h\). A bar denotes the arithmetic
+mean over the two wave branches. Assume
+\(\sigma_p=(1-p)\rho_0+p\bar\rho\) is admissible on the same system.
+Use one fixed channel to the radiative states
+\(\omega_i\), with mixture \(\omega_p\).
+In area units define
+\begin{equation}\label{mix:units}
+\begin{aligned}
+ d_\lambda&=(A_0-\overline A)/4,
+ &\mathcal D&=[\lambda^2]d_\lambda,\\
+ \mathcal S&=\epsilon[\lambda^2]\,
+ \overline{D(\omega_\pm\Vert\omega_0)},
+ &\mathcal T&=\epsilon[\lambda^2]\,
+ \overline{D(\rho_\pm\Vert\rho_0)} .
+\end{aligned}
+\end{equation}
+Here \(D\) is quantum relative entropy. The brackets select the
+quadratic coefficient when the expansion exists. The tests below
+also admit one-sided bounds on these coefficients.
+
+Let \(G\) be the proposed entropy in nats, with finite differences
+in a common prescription. Put
+\begin{equation}\label{mix:balance}
+\begin{aligned}
+ b_\lambda&=\epsilon\big(\overline{G(\rho_\pm)}-G(\rho_0)\big)+d_\lambda,\\
+ g_\lambda(p)&=\epsilon\big(G(\sigma_p)-G(\rho_0)\big)\\
+ &=p(b_\lambda-d_\lambda)+\chi_\lambda(p)+M_\lambda(p).
+\end{aligned}
+\end{equation}
+Positive \(b_\lambda\) means that the mean entropy loss on the wave
+branches is \emph{smaller} than the area cost in the same units.
+The counted mixing information \(\chi_\lambda\) and its residual
+\(M_\lambda\) are both in area units. An affine area term makes no
+contribution to the mixing gain.
+
+\begin{proposition}[Dilute mixture]\label{mix:rare}
+For all sufficiently small \(p>0\) suppose
+\[
+ \chi_\lambda(p)\ \ge\
+ (1-p)I_0(p)+\tfrac p2\big(I_+(p)+I_-(p)\big),
+ \qquad I_0(p)\ge0 .
+\]
+As \(p\downarrow0\), let \(I_+\), \(I_-\) and \(m_\lambda\)
+be finite lower bounds for the lower limits of \(I_+(p)\),
+\(I_-(p)\) and \(M_\lambda(p)/p\), respectively.
+If the upper limit of \(g_\lambda(p)/p\) is at most \(t_\lambda\), then
+\begin{equation}\label{mix:fixed}
+ \tfrac12(I_++I_-)+b_\lambda+m_\lambda
+ \le d_\lambda+t_\lambda .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Divide \eqref{mix:balance} by \(p\) and drop the nonnegative
+vacuum contribution from the lower bound. For any \(\eta>0\) the
+three lower estimates hold simultaneously up to \(\eta\) and the
+upper estimate up to \(\eta\) for all sufficiently small \(p\).
+Thus \eqref{mix:fixed} holds with \(3\eta\) added on the right.
+Send \(\eta\) to zero.
+\end{proof}
+
+For example, take \(I_i(p)=\epsilon D(\omega_i\Vert\omega_p)\) and
+\(I_\pm=\epsilon D(\omega_\pm\Vert\omega_0)\). The inputs are then
+lower semicontinuity at the reference state and the requirement that
+the counted gain include the output Holevo information. The latter
+follows by data processing when the counted gain is the microscopic
+Holevo information. In that case the same proof also applies to the
+identity channel, giving the stronger test with \(\mathcal T\).
+
+Divide \eqref{mix:fixed} by \(\lambda^2\) and then let
+\(\lambda\downarrow0\). Denote lower bounds on the respective lower
+limits of \(b_\lambda/\lambda^2\) and \(m_\lambda/\lambda^2\) by
+\(b_2,m_2\), and an upper bound on the upper limit of
+\(t_\lambda/\lambda^2\) by \(\delta\). For the radiative output this gives
+\begin{equation}\label{mix:coeff}
+ \mathcal S+b_2+m_2\le\mathcal D+\delta .
+\end{equation}
+One may instead bound the combined correction
+\((b_\lambda+m_\lambda-t_\lambda)/\lambda^2\) from below.
+No interchange of the probability and amplitude limits is needed.
+
+\subsubsection{Which coupling can the mixture constrain?}
+
+Vary the wave as \(h=e+s v\) with \(e\) an electric standing wave.
+The signed admixture \(s\) is independent of \(p\) and \(\lambda\).
+Suppose the geometric comparison gives
+\[
+  \mathcal D[e+s v]-\mathcal S[e+s v]\le 2Cs+Hs^2 .
+\]
+For a quadratic gap vanishing at \(e\), \(C\) is its mixed bilinear
+coefficient and \(H\) can be taken equal to the gap on \(v\).
+Let \(\mathcal R(s)\) be a lower bound on the lower limit of the
+combined correction at this profile.
+
+\begin{proposition}[Slope and finite error]\label{mix:slope}
+If the comparisons hold near \(s=0\),
+\(\mathcal R(0)\ge0\), and \(\mathcal R\) is differentiable at zero,
+then \(\mathcal R(0)=0\) and \(\mathcal R'(0)=2C\).
+Alternatively, suppose only that the comparisons hold at two
+settings \(\pm s\), where \(s>0\), and that
+\(\mathcal R(\pm s)\ge\pm Ls-\eta\), with \(\eta\ge0\). Then
+\begin{equation}\label{mix:finite}
+ |2C-L|\le \eta/s+Hs .
+\end{equation}
+For \(H,\eta>0\) the minimum is \(2\sqrt{H\eta}\) at
+\(s=\sqrt{\eta/H}\), if this setting is available.
+\end{proposition}
+\begin{proof}
+By \eqref{mix:fixed}, \(2Cs+Hs^2-\mathcal R(s)\ge0\).
+In the differentiable case this function has a local minimum of
+zero at the origin. At finite settings apply the two inequalities
+separately and divide by \(s\). The arithmetic--geometric mean
+inequality gives the stated minimum. It is sharp from these data
+alone. For \(H>0\), completing the square gives
+\[
+ \big(\forall s\in\mathbb R,\ Ls-\eta\le 2Cs+Hs^2\big)
+ \;\Longleftrightarrow\;
+ |2C-L|\le 2\sqrt{H\eta}.
+\]
+\end{proof}
+
+To apply the slope result, keep the free graviton algebra fixed.
+Use the four-dimensional local covariant candidate equations of
+\cite{Dynamics}, with Einstein linearization, perturbative wave
+extensions and at most eight derivatives in total in the quadratic
+correction. Let \(\beta\) be the complex coefficient of the even
+and odd Weyl cubics in the dynamics. Let \(\gamma\) denote the
+corresponding choice in the Wald entropy prescription, with
+\(\gamma=0\) for ordinary area. For this comparison replace
+\(d_\lambda\) throughout by the loss of geometric entropy in area
+units at the prescribed volume. The pure Weyl cubics leave the
+volume unchanged through this order.
+
+The right-angle experiment of \cite{Dynamics} uses an electric
+standing wave \(u\) and two calibrated transverse probes \(v_*,w_*\)
+at frequencies \(\omega,2\omega\), with \(\omega R=1\).
+Its geometric input is a zero gap at \(u\) and
+\(2(C_v+\mathrm i C_w)=\mathcal K_\omega(\beta-\gamma)\)
+for the two mixed coefficients, with known positive response
+normalization \(\mathcal K_\omega\). Thus under the differentiable
+hypotheses for both probes,
+\begin{equation}\label{mix:cubic}
+ \mathcal K_\omega(\beta-\gamma)
+ =\mathcal R_v'(0)+\mathrm i\mathcal R_w'(0).
+\end{equation}
+Vanishing slopes give \(\beta=\gamma\). The separation of the two
+coefficients requires independent microscopic input. Indeed,
+holding the states and \(G\) fixed while shifting \(d_\lambda\) by
+\(\Delta_\lambda\) shifts \(b_\lambda\) by exactly the same amount
+in \eqref{mix:balance}. Recomputing the correction from the chosen
+area would leave the original inequality unchanged.

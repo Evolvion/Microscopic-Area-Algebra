@@ -1,0 +1,112 @@
+\subsection{Information loss for one wave}\label{sec:direct}
+
+Can the unknown variance be eliminated from Table~\ref{tab:scan}?
+An upper bound on the norm of one representative, as in
+\eqref{energy:physical}, does not control how small the
+infimum in \eqref{energy:budget} can be. Local time translations
+give the missing inequality.
+
+\begin{corollary}[Loss at a given frequency]\label{loss:direct}
+Let $f\ne0$ be a smooth free packet localized at time zero
+in a ball of radius $d<20r$ concentric with the parent.
+Assume $f\in\operatorname{dom}H$. Use the particle and energy
+weighted mean frequencies
+\[
+ \bar k=\frac{\langle f,Hf\rangle}{\|f\|^2}
+       =\frac{\overline E}{\hbar},\qquad
+ k_{\rm eff}=\frac{\|Hf\|^2}{\langle f,Hf\rangle}.
+\]
+Then
+\begin{equation}\label{loss:squeeze}
+ \frac{1}{20\pi r k_{\rm eff}}\le q_P(f)
+ \le\frac{1}{20\pi r\bar k\,[1-(d/20r)^2]} .
+\end{equation}
+Under the scan hypotheses of Theorem~\ref{scan:main},
+if $\eta_f\le10^{-4}$ then
+\begin{equation}\label{loss:floor}
+             J_f>\frac{2.95\times10^{15}}{(r k_{\rm eff})^2}.
+\end{equation}
+In particular $J_f>1$ for $r k_{\rm eff}\le5.4\times10^7$
+whenever the error budget holds.
+\end{corollary}
+
+\begin{proof}
+For sufficiently small $|u|$ the Weyl displacement with
+label $e^{iuH}f$ is still local in the parent. Test the
+equality of the two states for $g\sim_P f$ on this unitary.
+The Weyl relations and the nonzero vacuum expectation give
+\[
+       \operatorname{Im}\langle g-f,e^{iuH}f\rangle=0 .
+\]
+Varying the incident amplitude removes any phase ambiguity.
+Differentiation at zero gives
+$\operatorname{Re}\langle g,Hf\rangle=\langle f,Hf\rangle$.
+No domain condition on $g$ is needed. Thus
+$\|g\|^2\ge\langle f,Hf\rangle^2/\|Hf\|^2$.
+The centered estimate in Lemma~\ref{scan:packet} puts
+$s_P(f)/M(f)$ between $10r-d^2/(40r)$ and $10r$.
+Take the infimum for the lower bound and $g=f$ for the upper.
+
+Write $e$ for any positive allowance for $C_Aq_P(f)$.
+Since $\sqrt V\le B$, \eqref{loss:squeeze} gives
+$(1+\sqrt2)\sqrt V\le20\pi r k_{\rm eff} e$.
+Consequently every row with $VJ_f>T$ yields
+\begin{equation}\label{loss:eliminate}
+    J_f>T\left(\frac{1+\sqrt2}{20\pi r k_{\rm eff} e}\right)^2 .
+\end{equation}
+For finite $J_f$, use $T=2\times10^{10}$ and $e=10^{-4}$.
+The conclusion for infinite $J_f$ is immediate.
+\end{proof}
+
+The frequency ratio $k_{\rm eff}/\bar k$ is one plus the
+relative frequency variance in the normalized one-particle
+state. Thus the two estimates on $q_P$ approach each other
+for narrow relative bandwidth and $d/r\to0$. The bound on
+$J_f$ concerns a normalized fourth-order coefficient. It
+does not give a lost fraction of the incoming energy.
+
+\lead{Interpreting the range.}
+Convert the centered area excursion to a linearized radius
+by $8\pi r\,\Delta r_B=4G_N\hbar B$. Put
+$\xi=1+\sqrt{2V}/B$ for $B>0$. The upper estimate for
+$C_Aq_P$ is then
+\[
+ \frac{\xi\,\Delta r_B}{10G_N\overline E\,[1-(d/20r)^2]} .
+\]
+The lower estimate has $\hbar k_{\rm eff}$ in place of
+$\overline E$ and no support correction. In particular
+$\eta_f\le10^{-4}$ requires
+$\xi\,\Delta r_B\le10^{-3}G_N\hbar k_{\rm eff}$.
+At zero loss \eqref{energy:zero} instead requires
+\[
+ \frac{\Delta r_B}{G_N\overline E}\ge
+ \frac{10[1-(d/20r)^2]}{\xi}
+             (7/320-\eta-\delta_f).
+\]
+For vanishing profile and calibration errors and $d/r\to0$,
+the limiting lower estimate is $7/(32\xi)$, at least
+$0.0906$ even at the largest allowed variance. The conversion
+uses the derivative of the sphere area. It assigns no
+radius operator or sharp energy to a coherent state.
+
+\lead{Which fluctuations can the packet test?}
+Let $\ell_P=\sqrt{G_N\hbar}$ and $S=\pi r^2/\ell_P^2$.
+Under the localization hypotheses of Corollary~\ref{loss:direct},
+suppose $k_{\rm eff}\ell_P\le1$. If $e$ is the allowance for
+the range term, \eqref{loss:squeeze} requires
+\begin{equation}\label{loss:window}
+ (1+\sqrt2)\sqrt V\le B+\sqrt{2V}
+            \le20\sqrt{\pi}\,e\sqrt S .
+\end{equation}
+For example, reserving $10$ and $32$ parts per million for
+calibration and profile leaves $e=58\times10^{-6}$ of the
+$10^{-4}$ budget. Then $\sqrt V<8.52\times10^{-4}\sqrt S$
+and $V<7.26\times10^{-7}S$. The same first bound applies
+to $B$ if one budgets for the largest permitted variance
+$V=B^2$. For smaller variance the bound on $B$ relaxes.
+Even spending the entire $10^{-4}$ on range gives only
+$V<2.16\times10^{-6}S$. Thus a variance comparable to $S$
+with coefficient of order one would lie outside this test
+if it referred to the same observable. The commuting
+conclusion of Theorem~\ref{micro:nested} needs no such
+smallness.

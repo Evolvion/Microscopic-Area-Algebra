@@ -1,0 +1,167 @@
+\subsection{How accurate can any nested readout be?}\label{sec:joint}
+
+The failure of inclusion in Theorem~\ref{code:main}
+concerns particular algebras. Could a different encoding
+retain the same two binary areas to high precision?
+In a nested physical net an inner readout commutes with
+every readout on the complement of the outer region.
+An area recoverable from either side in particular has a
+readout on that complement.
+
+Allow any isometry $V_1$ and any commuting physical effects
+$R_1,R_2$ with $0\le R_i\le I$. For
+$(P_1,P_2)=(P_{\rm out},P_s)$ define
+\begin{equation}\label{joint:error}
+ \varepsilon_\Lambda(s)=\inf_{V_1,R_1,R_2}
+    \max_i\sup_{\rho(bG)\le\Lambda}
+        |\rho(P_i-V_1^*R_iV_1)|.
+\end{equation}
+This is an absolute error in a yes probability, uniform
+over the indicated states. Write $\varepsilon_\infty$
+for the unrestricted problem. Its infimum even allows the
+encoding to depend on the pair of cuts.
+
+\begin{corollary}[Error of commuting readouts]\label{joint:main}
+For the oscillator areas in Theorem~\ref{code:main}, let
+$D_s$ be the distance in \eqref{code:distance}. Then
+\begin{equation}\label{joint:sharp}
+ \varepsilon_\infty(s)=\frac{\sqrt{1+2D_s}-1}{2\sqrt2}
+       \ \longrightarrow\ \frac{2-\sqrt2}{4}>0.1464
+\end{equation}
+as $s\to0$ through nonzero shifts. For $\Lambda\ge1$,
+\begin{equation}\label{joint:budget}
+ \varepsilon_\Lambda(s)\asymp\min(1,\sigma\sqrt\Lambda).
+\end{equation}
+The limit in \eqref{joint:sharp} holds also for
+$\Lambda\ge C/\sigma^2$ with sufficiently large fixed $C$.
+\end{corollary}
+
+\begin{proof}
+\lead{From readouts to effects.}
+We give the symmetric qubit joint measurement calculation
+\cite{BH,YO} to fix the probability convention.
+Commuting effects compress to the marginals of a joint
+measurement by taking products of the two effects and their
+complements. Conversely for four positive effects $G_{ab}$
+summing to $I$, $a,b=\pm1$, use the isometry
+$\psi\mapsto\bigoplus_{a,b}\sqrt{G_{ab}}\psi$ and read the
+two signs. This converse is for the pair of tests alone.
+
+\lead{The universal binary maximum.}
+The limit in \eqref{joint:sharp} is the largest possible
+optimal error for two binary effects in this probability
+metric. For the associated noise bound see
+\cite[Proposition~4]{HKR}. Here is a direct proof. Given
+effects $E,F$ in any dimension, set $X=2E-I$, $Y=2F-I$.
+For $a,b=\pm1$ use
+\begin{equation}\label{joint:universal}
+ G_{ab}=\frac{(\sqrt2 I+aX+bY)^2+2I-X^2-Y^2}{16}.
+\end{equation}
+Both the square and the remainder $2I-X^2-Y^2$ are
+positive since $X,Y$ are self-adjoint contractions.
+The four operators sum to $I$ and the yes marginals are
+$(I+X/\sqrt2)/2$ and $(I+Y/\sqrt2)/2$. The error is at
+most $(1-1/\sqrt2)/2=\sin^2(\pi/8)$ for every state.
+Orthogonal Pauli directions attain it by the calculation
+below. The same number occurs as the error of the optimal
+two-bit to one-qubit random access code~\cite{CHT}.
+Here the geometric content is the approach to this maximum
+for arbitrarily close strictly nested cuts, with a specific
+energy cost.
+
+\lead{The sharp qubit bound.}
+For two rank-one projections with absolute vector overlap
+$x$, put $y=\sqrt{1-x^2}$. Their sign observables, twice the
+projections minus $I$, can be written $xZ\pm yX$ for two
+anticommuting Pauli matrices. This follows by normalizing
+the sum and difference, with commuting endpoints immediate.
+Let $A',B'$ be the two approximate sign observables and
+$\tau_2$ the normalized trace. Then
+\[
+ \tau_2[Z(A'+B')+X(A'-B')]\le 2,
+\]
+since $(a+b)Z+(a-b)X\le2I$ for each joint outcome.
+The target value is $2(x+y)$. A probability error at most
+$e$ bounds the norm error of each sign by $2e$. As
+$\|Z\pm X\|=\sqrt2$, this gives $2(x+y)\le2+4\sqrt2 e$.
+Measure $Z$ with probability $(1+x-y)/2$ and report equal
+signs. Otherwise measure $X$ and report opposite signs.
+The two probability errors are both $(x+y-1)/(2\sqrt2)$,
+giving equality.
+
+In each two-mode occupation sector $j$ the two oscillator
+vacuum projections span a two-dimensional problem with
+$x=c^j$, up to multiplicity and common trivial subspaces.
+Complementing both projections preserves the error.
+Compression gives the lower bound on every block, and
+taking the direct sum of the joint measurements attains
+their supremum. Use $(x+y)^2=1+2xy$ and
+\eqref{code:distance} to obtain \eqref{joint:sharp}.
+
+\lead{Energy of the test states.}
+Use the outer projection twice. Its explicit error estimate
+in the proof of \eqref{code:energy} and Cauchy--Schwarz give
+the upper bound. For the lower bound
+use the vector $\psi$ of the preceding proof. For
+$0<t\le t_0=\sqrt{2\log 2}$ let $E(t)$ be the outer
+projection displaced from $d$ to $d+t$. Put
+$q=e^{-t^2/2}$. The plane
+\[
+ \operatorname{span}\left\{\psi,
+       \frac{E(t)\psi-q\psi}{\sqrt{q(1-q)}}\right\}
+\]
+reduces $E,E(t)$ and has vector overlap $\sqrt q$ for
+their ranges. The displayed vectors are orthonormal since
+$EE(t)E=qE$. Their mean $bG$ is uniformly bounded.
+Indeed $E(t)\psi$ is differentiable in the energy form norm
+by the Gaussian integral \eqref{micro:projector}. One
+derivative inserts one linear factor. The Weyl translations
+increase the square root of the energy by at most a constant
+times the displacement. Thus the numerator is $O(t)$ in
+form norm near zero, as required.
+
+Translate this entire plane by the unitary of the preceding
+proof with $t$ in place of $t_0$. Every unit vector now
+costs at most $C_0(1+t^2/\sigma^2)$ in mean $bG$.
+Thus the probability guarantee on all unit vectors of this
+plane bounds the norm error of the compressed effects.
+Pulling the tests back to the original plane preserves
+$E$ and replaces $F$ by the spatial translate of $E(t)$.
+The upper estimate in that proof bounds its difference
+from $E(t)$ on this plane by $C_1\sigma$ uniformly in $t$,
+since the displacement changes only a phase in the integral.
+Consequently whenever $\Lambda\ge C_0(1+t^2/\sigma^2)$,
+\[
+ \varepsilon_\Lambda(s)\ge
+ \frac{\sqrt q+\sqrt{1-q}-1}{2\sqrt2}-C_1\sigma .
+\]
+Taking $t=t_0$ proves the limit. The fraction is at
+least $t/10$ on $(0,t_0]$. Indeed $q\ge1/2$ and
+$1-q\ge t^2 q/2\ge t^2/4$. Multiply the numerator by
+$1+\sqrt q+\sqrt{1-q}\le1+\sqrt2$ to obtain
+$2\sqrt{q(1-q)}$.
+
+To fit the test plane into the available budget, take
+\[
+ M=\max(1,\sqrt{2C_0}),\qquad
+ t=\min(1,\sigma\sqrt\Lambda/M)
+\]
+for $\Lambda\ge M^2$. If also $20C_1\sigma\le1$ and
+$20C_1M\le\sqrt\Lambda$, the error is at least
+$t/20$. This proves \eqref{joint:budget} above a fixed
+$\Lambda_0$ for all sufficiently small shifts.
+For $1\le\Lambda<\Lambda_0$, mix each test state at
+$\Lambda_0$ with the vacuum in proportion
+$p=\Lambda/\Lambda_0$. The error on the original state
+is at most $(2/p-1)$ times the worst error on the mixture
+and vacuum. This gives the remaining lower bound.
+\end{proof}
+
+The obstruction concerns all states in an energy budget.
+Calibration on the prescribed incident waves alone does
+not demand this uniform accuracy. The optimal measurement
+for one pair supplies no simultaneous realization on a net.
+When both cuts resolve many distinct area levels, one
+joint measurement must answer all the sector questions.
+Appendix~\ref{app:many} shows that its optimal error can
+approach $1/2$ even for arbitrarily close cuts.

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the paper for the scientific results. Cite the accompanying source files when using the calculations or formal proofs."
+type: software
+license: MIT
+title: "Microscopic Area, Positive Energy and the Cost of Resolving Causal Diamonds — companion files"
+authors:
+  - family-names: Vorel
+    given-names: Jan
+    email: jan.vorel@evolvion.com
+preferred-citation:
+  type: generic
+  title: "Microscopic Area, Positive Energy and the Cost of Resolving Causal Diamonds"
+  authors:
+    - family-names: Vorel
+      given-names: Jan
+  year: 2026
+  month: 12
+  day: 31
+  notes: "The paper, appendices, LaTeX source, original figures and explanatory guide and reader text are licensed under CC BY 4.0."

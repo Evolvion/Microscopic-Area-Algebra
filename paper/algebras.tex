@@ -1,0 +1,256 @@
+\subsection{How incompatible must two reconstructions be?}
+\label{alg:section}
+
+Consider a child diamond \(C\) inside a parent \(P\).
+Neither microscopic nor radiative relative entropy increases on restriction.
+Their difference can increase. We quantify the failure of compatibility
+needed for such an increase. All algebras in this calculation are finite
+dimensional. This allows quantum systems, classical registers and direct
+sums, with a faithful reference on each algebra.
+
+\subsubsection{State tangents and restriction}
+
+Use the real space of traceless self-adjoint density tangents at a
+reference state \(\sigma\). Give it the Bogoliubov--Kubo--Mori inner
+product in area units, with \(\epsilon=G_N\hbar\),
+\begin{equation}
+ \langle x,y\rangle_\sigma
+ =\frac{\epsilon}{2}\int_0^\infty
+ \operatorname{tr}\!\left[x(\sigma+sI)^{-1}y(\sigma+sI)^{-1}\right]ds .
+ \label{alg:bkm}
+\end{equation}
+Indeed the derivative of the logarithm in direction \(y\) is the
+integral of \((\sigma+sI)^{-1}y(\sigma+sI)^{-1}\), by the resolvent
+formula. The first variation of relative entropy at the reference
+vanishes on traceless directions. Hence a differentiable path with
+tangent \(x\) satisfies
+\[
+ \epsilon D(\sigma+\lambda x+o(\lambda)\Vert\sigma)
+   =\lambda^2\|x\|_\sigma^2+o(\lambda^2).
+\]
+Data processing~\cite{Lindblad1975} makes each reference-preserving
+quantum channel a contraction between these tangent spaces. Here and
+below a channel acts on states and takes its input reference to its
+output reference. Adjoint maps use the inner products
+in~\eqref{alg:bkm}.
+
+Write \(H_D\) for the microscopic and \(K_D\) for the radiation space at
+\(D=P,C\). Assume that the readouts \(R_D:H_D\to K_D\) and
+the restrictions \(U,V\) arise from channels as above, with
+\[
+ U:H_P\longrightarrow H_C,\qquad V:K_P\longrightarrow K_C,
+ \qquad R_C U=V R_P .
+\]
+The last equality says that reading out the radiation commutes with
+restriction. Reconstructing the microscopic state can fail this test. For \(x_P=x\) and \(x_C=Ux\), set
+\begin{align}
+ \mathcal T_D&=\|x_D\|^2,&
+ \mathcal S_D&=\|R_D x_D\|^2,\nonumber\\
+ \Gamma_D&=\mathcal T_D-\mathcal S_D=\|Q_D x_D\|^2,&
+ Q_D&=(I-R_D^*R_D)^{1/2}.
+ \label{alg:gamma}
+\end{align}
+These quantities are quadratic in the physical wave whenever its
+preparation tangent depends linearly on that wave. Matching
+\(\mathcal S_D\) to the free graviton coefficient is a physical input.
+
+\subsubsection{A defect measured on the lost radiation}
+
+Let \(Q_V=(I-V^*V)^{1/2}\). For each \(x\in H_P\) write
+\[
+ a=Q_V R_P x,\quad b=Q_P x,\quad h=Q_C Ux .
+\]
+Write \(B=\|a\|^2=\mathcal S_P-\mathcal S_C\) for the radiation lost. Contractivity of \(U\) gives
+\begin{equation}
+ \|h\|^2=\mathcal T_C-\mathcal S_C
+ \le \mathcal T_P-\mathcal S_C=\|a\|^2+\|b\|^2 .
+ \label{alg:budget}
+\end{equation}
+Thus the rule \((a,b)\mapsto h\) is well defined and contractive on
+the subspace of attained pairs. Extend the rule by zero on its
+orthogonal complement. In particular the following minimum exists,
+by compactness in finite dimension,
+\begin{equation}
+ \delta=\min\left\{\|L\|:\,
+   \begin{aligned}
+   LQ_V R_P+WQ_P&=Q_C U,\\
+   LL^*+WW^*&\le I_{H_C}
+   \end{aligned}\right\}.
+ \label{alg:defect}
+\end{equation}
+Here \(L:K_P\to H_C\), \(W:H_P\to H_C\), and \(\|\cdot\|\) on maps
+is the operator norm. The inequality says that the row
+\((L,W)\) is a contraction. No channel property is required of these
+two auxiliary linear maps. The number \(0\le\delta\le1\) measures how
+strongly one must use the radiation lost on restriction to account
+for the child's excess, uniformly over all parent tangents.
+
+\begin{theorem}[Transfer of excess]\label{alg:theorem}
+For each parent tangent there is a \(t\in[0,\delta]\) such that
+\begin{equation}
+ \sqrt{\Gamma_C}
+ \le t\sqrt B+\sqrt{1-t^2}\sqrt{\Gamma_P}
+ \le \delta\sqrt B+\sqrt{\Gamma_P}.
+ \label{alg:transfer}
+\end{equation}
+Consequently
+\begin{equation}
+ \Gamma_C-\Gamma_P
+ \le \delta(B+\Gamma_P)=\delta(\mathcal T_P-\mathcal S_C).
+ \label{alg:linear}
+\end{equation}
+Monotonicity \(\Gamma_C\le\Gamma_P\) on every parent tangent holds
+if and only if \(\delta=0\).
+\end{theorem}
+
+\begin{proof}
+Choose a minimizing row. If \(h\ne0\), put \(y=h/\|h\|\) and
+\(t=\|L^*y\|\). Then \(\|W^*y\|\le\sqrt{1-t^2}\). Pair
+\(h=La+Wb\) with \(y\) and use Cauchy--Schwarz to obtain
+\eqref{alg:transfer}. Take \(t=0\) if \(h=0\).
+For \(u=\sqrt{1-t^2}\), the matrix
+\[
+ \begin{pmatrix}t&u\\u&-t\end{pmatrix}
+\]
+is orthogonal. Its quadratic form at \((\sqrt B,\sqrt{\Gamma_P})\)
+multiplied by \(t\) equals
+\((t\sqrt B+u\sqrt{\Gamma_P})^2-\Gamma_P\), proving
+\eqref{alg:linear}. Finally, if \(\|h\|\le\|b\|\) for all \(x\),
+the rule \(b\mapsto h\) extends by zero to a contraction \(W\).
+Taking \(L=0\) proves the converse.
+\end{proof}
+
+\subsubsection{Conditional expectations and approximate recovery}
+
+Suppose first that there are reference-preserving channel sections
+\(J_D:K_D\to H_D\) with \(R_D J_D=I\). A vacuum-preserving
+conditional expectation onto the radiation subalgebra gives such a
+section by extending states along the expectation. Contractivity in
+both directions gives \(J_D^*J_D=I\) and
+\((I-R_D^*R_D)J_D=0\), whence \(J_D=R_D^*\).
+Thus \(Q_D=I-J_D R_D\) projects onto \(\ker R_D\).
+In this case the minimum has the explicit value
+\begin{equation}
+ \delta=\sup_{\|r\|>\|Vr\|}
+ \frac{\|(U J_P-J_C V)r\|}
+      {\sqrt{\|r\|^2-\|Vr\|^2}},
+ \qquad r\in K_P ,
+ \label{alg:sections}
+\end{equation}
+with an empty supremum taken as zero. In fact, \(x=J_P r\) forces
+\(LQ_V r=(U J_P-J_C V)r\) for any admissible row. When \(Q_V r=0\)
+the numerator vanishes by~\eqref{alg:budget}. The attained pairs
+are exactly \(\operatorname{ran}Q_V\oplus\ker R_P\), since one can
+take \(x=J_P r+b\) for any \(b\in\ker R_P\). The extension by zero
+therefore attains~\eqref{alg:sections}. In particular, compatibility
+\(U J_P=J_C V\) is necessary and sufficient for monotonicity on all
+tangents. A restricted family of waves may test fewer directions.
+
+There is a second estimate using the full parent radiation,
+which avoids division by a small loss. Equations~\eqref{alg:transfer}
+and~\eqref{alg:linear} in their \(B,\Gamma_P\) forms also hold with
+\begin{equation}
+ B_0=\mathcal S_P,\qquad \delta_0=\|Q_C U R_P^*\|
+ \label{alg:raw}
+\end{equation}
+in place of \(B,\delta\). Indeed
+\(x=R_P^*R_Px+Q_P Q_Px\), and
+\(Q_C U(R_P^*,Q_P)\) is contractive because
+\(R_P^*R_P+Q_P^2=I\).
+For channel maps \(J_D\) that satisfy only
+\(\eta_D=\|I-R_DJ_D\|\le1\), this gives the estimate
+\begin{equation}
+ \delta_0\le
+ \|U J_P-J_C V\|+\sqrt{2\eta_P}+\sqrt{2\eta_C}.
+ \label{alg:approx}
+\end{equation}
+To see this, on a unit vector \(r\) expand the square to get
+\(\|(R_D^*-J_D)r\|^2\le2-2\langle r,R_D J_D r\rangle\le2\eta_D\).
+Also \(\|Q_DJ_Dr\|^2\le1-(1-\eta_D)^2\).
+Apply the triangle inequality to
+\[
+ Q_C U R_P^*
+ =Q_C U (R_P^*-J_P)+Q_C(UJ_P-J_C V)+Q_CJ_CV .
+\]
+The norm in~\eqref{alg:approx} matters. For a binary reference
+\((p,1-p)\) the tangent \((\sqrt p,-\sqrt p)\) has trace norm
+vanishing as \(p\downarrow0\), while its squared norm
+in~\eqref{alg:bkm} tends to \(\epsilon/2\).
+
+\subsubsection{The compatibility required by one preparation}
+
+\begin{proposition}[Inverse test]\label{alg:inverse}
+Suppose \(0\le\Gamma_P\le e<q\le\Gamma_C\) and \(B\le s\).
+Then \(q\le s+e\) and
+\begin{equation}
+ \delta\ge
+ \frac{\sqrt{s q}-\sqrt{e(s+e-q)}}{s+e}.
+ \label{alg:lower}
+\end{equation}
+The conclusion also holds for \(B_0,\delta_0\) in
+\eqref{alg:raw} when \(B_0\le s\).
+\end{proposition}
+
+\begin{proof}
+Put \(u=\sqrt{1-t^2}\) in~\eqref{alg:transfer}. The two quantities
+\(p=t\sqrt{s}+u\sqrt e\) and \(v=u\sqrt{s}-t\sqrt e\) satisfy
+\(p^2+v^2=s+e\) and \(p\ge\sqrt q\). Hence
+\[
+ (s+e)t=\sqrt{s}\,p-\sqrt e\,v
+ \ge \sqrt{s q}-\sqrt{e(s+e-q)} .
+\]
+Use \(t\le\delta\).
+\end{proof}
+
+For a vanishing parent excess and a target child excess equal to
+one third of the child radiation, the condition becomes
+\begin{equation}
+ \mathcal S_C\le 3\delta^2(\mathcal S_P-\mathcal S_C).
+ \label{alg:magnetic}
+\end{equation}
+In particular, even a maximally incompatible reconstruction requires
+\(\mathcal S_P\ge4\mathcal S_C/3\) for this assignment.
+Theorem~\ref{alg:duality} in the appendix shows that the supremum of
+the exact inverse tests over all parent tangents recovers \(\delta\).
+
+\begin{example}[Sharpness with three classical bits]\label{alg:bits}
+Let \(X,Y,Z\) be signs with joint reference probabilities
+\(\Pr(X=i,Y=j,Z=k)=(1+dij)/8\), \(0\le d<1\).
+The parent observes \((X,Y,Z)\) microscopically and \((X,Z)\)
+radiatively. The child observes \((Y,Z)\) microscopically and \(Z\)
+radiatively. All restrictions are marginals. The sections restore
+discarded coordinates from their conditional reference distributions.
+Represent a density tangent by its score, the tangent divided by its
+reference probability and multiplied by \(\sqrt{\epsilon/2}\).
+The norm is then ordinary \(L^2\). Restriction is conditional averaging
+and a section acts by inclusion of functions.
+
+For a parent radiation score \(r=f(Z)+Xg(Z)\), the lost part is
+\(Xg(Z)\) and the difference in~\eqref{alg:sections} is \(dYg(Z)\).
+Thus \(\delta=\delta_0=d\). With \(u=\sqrt{1-d^2}\), use the parent
+microscopic score
+\[
+         \alpha X+\beta(Y-dX)/u+\zeta Z .
+\]
+It is a valid tangent since the reference is faithful and the score
+has zero mean. The three random variables multiplying the coefficients
+are orthonormal. Direct conditional averaging gives
+\begin{align}
+ \mathcal S_P&=\alpha^2+\zeta^2,& \mathcal S_C&=\zeta^2,\nonumber\\
+ \Gamma_P&=\beta^2,& \Gamma_C&=(d\alpha+u\beta)^2 .
+ \label{alg:bitsvalues}
+\end{align}
+Taking \(\beta=0\), \(\zeta=\sqrt{3}\,d\alpha\) realizes equality
+in~\eqref{alg:magnetic}. Thus nesting of both observed algebras
+alone allows the full increase. Taking
+\(\alpha=\sqrt{(1+d)/2}\) and \(\beta=\sqrt{(1-d)/2}\) gives
+equality in~\eqref{alg:linear}.
+For~\eqref{alg:lower} set \(\alpha=\sqrt s\), \(\beta=\sqrt e\)
+and choose \(d\) equal to its right hand side. Then
+\(u=(\sqrt{e q}+\sqrt{s(s+e-q)})/(s+e)\), so
+\(\Gamma_C=q\). Set \(\zeta=0\) for the version with \(B_0\).
+The endpoint \(d=1\) for the inverse bound has \(e=0\), \(q=s\) and
+is realized on the support \(Y=X\), omitting the \(\beta\) term.
+These are sharp examples for the information inequalities alone.
+They do not realize graviton wave dynamics.
+\end{example}

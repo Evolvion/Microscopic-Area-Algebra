@@ -1,0 +1,145 @@
+\section{What one readout can hide}\label{sec:response}
+
+Consider any collection of bounded self-adjoint areas in the
+parent. Write $a_y=(A_y-\varphi(A_y)I)\Omega$ and use the real
+inner product $\operatorname{Re}\langle\cdot,\cdot\rangle$.
+Then $\|a_y\|^2=\operatorname{Var}_{\varphi} A_y$. We use the
+global one-particle label $f$ of the coherent state with convention
+$|\lambda f\rangle=e^{-\lambda^2\|f\|^2/2}
+ \bigoplus_{m\ge0}\lambda^m f^{\otimes m}/\sqrt{m!}$.
+The norm of this label and its local relative entropy have very
+different high-frequency behavior.
+
+\begin{lemma}[One vector for all positions]\label{scan:vector}
+Assume the setup of \eqref{scan:resources} and
+\eqref{scan:calibration}, with $J<\infty$. Suppose a sequence of
+incident packets satisfies
+\begin{equation}\label{scan:thin}
+  \frac{\|f_j\|^2}{s_P(f_j)}\longrightarrow0,\qquad
+  \frac{d_y(f_j)}{s_P(f_j)}\longrightarrow F_y .
+\end{equation}
+The second limit may be restricted to a set of test positions.
+There is one vector $b$ with $\|b\|\le\sqrt J$ such that
+\begin{equation}\label{scan:factor}
+  |\operatorname{Re}\langle b,a_y\rangle-F_y|\le\eta
+\end{equation}
+at all those positions. No readout in a smaller region is required.
+\end{lemma}
+
+\begin{proof}
+By the improved data-processing inequality of Hollands
+\cite[Theorem 2, Eqs.~(121)--(122)]{Hollands} there is one
+recovery map preserving the reference,
+$\alpha:\mathcal M\to\mathcal R_P$, independent of the wave.
+Put $\widehat\rho_\pm=\nu_{\pm\lambda f}\circ\alpha$. The loss
+$\Delta_\pm$ bounds below the measured relative entropy of
+$\rho_\pm$ with respect to $\widehat\rho_\pm$. Measuring any
+bounded self-adjoint $h$ and using the classical variational
+inequality, then averaging and using concavity of the logarithm,
+gives
+\begin{equation}\label{scan:measured}
+ \overline\Delta\ \ge\
+ \overline\rho(h)-\log\overline{\widehat\rho}(e^h).
+\end{equation}
+This step averages the losses of the two branches. Replacing
+their input entropies by the entropy of the mixture would change
+the experiment.
+
+For a real linear combination $X=\sum_y c_y A_y$ with finite
+support write $\ell_X=\sum_y c_y\ell_y$. In the recovered mean
+the coefficient $r_X(f)$ of $\lambda^2$ satisfies
+\begin{equation}\label{scan:fock}
+\begin{aligned}
+ r_X(f)={}&\langle f,\widehat X f\rangle-\|f\|^2\langle 0,\widehat X0\rangle\\
+ &+\sqrt2\,\operatorname{Re}\langle 0,\widehat X f^{\otimes2}\rangle,\\
+ |r_X(f)|\le{}&(2+\sqrt2)\|X\|\|f\|^2 ,
+ \qquad \widehat X=\alpha(X).
+\end{aligned}
+\end{equation}
+Here $0$ in a ket or matrix element denotes the vacuum.
+This follows by expanding the two coherent vectors in Fock
+space and using contractivity. The recovered reference is
+$\varphi$. In particular the recovered variance of $X$ tends
+to its vacuum variance.
+
+Take $h=-u\lambda^2X$ in \eqref{scan:measured}. Expanding the
+logarithm through its variance term has an $O_{u,X}(\lambda^6)$
+remainder uniform in the state since $X$ is bounded.
+After division by $\lambda^4$ the liminf gives, for every real $u$,
+\begin{equation}\label{scan:test}
+ 2u(\ell_X+r_X)\le
+ Js_P^2+u^2\Big\|\sum_y c_y a_y\Big\|^2 .
+\end{equation}
+Optimization bounds $|\ell_X+r_X|/s_P$ by
+$\sqrt J\,\|\sum_y c_y a_y\|$. If the norm is zero take
+arbitrary $u$ in \eqref{scan:test}. Thus this normalized
+functional descends to the real span of the $a_y$. Riesz
+representation on its closure gives a vector $b_f$ of norm
+at most $\sqrt J$. The same vector works for every finite
+combination. A weak cluster point along \eqref{scan:thin} exists
+by weak compactness. Equation~\eqref{scan:fock} removes the
+recovered coefficient at each fixed position, yielding
+\eqref{scan:factor}.
+\end{proof}
+
+\lead{Keeping the finite packet.}
+Apply the argument first to one packet, using $J_f$ in
+\eqref{scan:test}. In \eqref{scan:fock} center $X=A_y$ at
+$\varphi(A_y)$ and use any representative $g\sim_P f$.
+The vacuum term vanishes. The one-particle matrix element
+costs at most $B\|g\|^2$. The vacuum to two-particle term is
+bounded using the Schwarz inequality for the recovery map,
+\[
+ \|\alpha(A_y-\varphi(A_y)I)|0\rangle\|^2
+       \le\varphi((A_y-\varphi(A_y)I)^2)\le V .
+\]
+Thus $|r_{A_y}(f)|/s_P(f)\le C_A q_P(f)$ after taking the
+infimum. The functional is independent of the representative.
+For the vector $b_f$ just constructed this gives
+\begin{equation}\label{energy:representation}
+ \|b_f\|\le\sqrt{J_f},\quad
+ \left|\operatorname{Re}\langle b_f,a_y\rangle
+             -K(y)/10\right|\le\eta_f .
+\end{equation}
+The infimum uses only the restriction of the coherent state.
+It does not assign the energy of a different representative
+to the incident wave.
+
+\lead{What the variance measures.}
+For a centered radiative observable $T(B)$ with $B$ bounded
+and self-adjoint, both the actual and recovered expectations
+are coherent matrix elements, of $B$ and $\alpha T(B)$.
+Their normalized quadratic coefficients vanish in the packet
+limit. Including all such observables in the construction makes
+$b$ orthogonal to the closed real span of their vacuum vectors.
+Thus in a finite array one may even project the $a_y$ off that
+span. The unprojected vectors will be used for the spectrum
+argument, since the projection need not commute with translations.
+
+\lead{Unbounded areas.}
+For a positive affiliated $A_y$ with finite reference variance,
+write $A_y^{(m)}=\min(A_y,mI)$ and let $\ell_y^{(m)}$ denote its
+coefficient. A sufficient condition is existence of these coefficients
+and
+\begin{equation}\label{scan:caps}
+ \lim_{m\to\infty}\ \sup_{y,f}
+       \frac{|\ell_y^{(m)}(f)-\ell_y(f)|}{s_P(f)}=0 .
+\end{equation}
+The supremum need only cover the probes used. Capping respects
+translations and cannot increase variance, by the two-copy formula
+for a classical variance applied to the spectral measure. At
+each fixed interpolation order use the capped observables,
+enlarging the error by the supremum in \eqref{scan:caps}.
+Send the cap to infinity before optimizing the order. The
+strict signal margin in \eqref{stencil:signal} is independent
+of the cap. Finite vacuum
+variance by itself does not control this order of limits.
+
+For example, let a classical variable $Y$ have reference masses
+$q_k\propto k^{-4}$ on positive integers. Add a spike at
+$N=\lceil\lambda^{-4}\rceil$ by mixing it with the reference
+with weight $p=\lambda^2/(N-\mathbb E Y)$. The mean rises by
+$\lambda^2$ and the divergence is at most $p\log(1/q_N)
+=o(\lambda^4)$ by convexity. Every fixed cap misses that
+coefficient. The prepared second moments diverge. This example
+tests the cap assumption alone.

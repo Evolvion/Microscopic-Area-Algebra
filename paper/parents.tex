@@ -1,0 +1,272 @@
+\subsection{How many parent diamonds suffice?}\label{par:section}
+
+An electric preparation with zero magnetic surplus in a parent
+can have positive surplus in a child. We quantify the implication for
+$\Gamma_C$, the excess microscopic information in the child.
+With locality alone there is a sharp time separation at which
+a \emph{single} parent suffices. Under the magnetic bound in the
+child, any nonzero separation suffices.
+
+\subsubsection{Data and normalization}
+
+Take a common spatial center and rest frame. The child
+$C$ has radius $r$ at time zero. A parent $D_t$ has radius $R$ at
+time $t$, with $R>r+|t|$. Use the two real scalar towers of
+\cite[Appendix A]{Dynamics}. In area units their
+initial data are $x=(q,p)$, where, for $X=E,B$,
+\[
+ q_X=\big[2\sqrt{\mathcal L(\mathcal L-2)}\big]^{-1}
+              (y^i y^j X_{ij}),
+ \quad p_X=\partial_t q_X .
+\]
+Here $\mathcal L=-\Delta_{S^2}$. The inverse square root acts on angular degrees $\ell\ge2$.
+Work in the real energy space $\mathcal H$ of these scalar waves,
+two copies of $\dot H^1(\mathbb R^3)\oplus L^2(\mathbb R^3)$
+with the lower angular degrees deleted. Write
+\begin{equation}\label{par:energy}
+ \|x\|^2=\int_{\mathbb R^3} (|\nabla q|^2+|p|^2)\,d^3y,\qquad
+ \mathcal S_{D_t}(x)\le \frac R2\|x\|^2 .
+\end{equation}
+Indeed, for the free evolution $(q_t,p_t)=U_t x$, the input
+entropy formula in this normalization is
+\[
+ \mathcal S_{D_t}(x)=\int_{|y|<R}
+ \left[\frac{R^2-|y|^2}{2R}
+       (|\nabla q_t|^2+|p_t|^2)+\frac{|q_t|^2}{R}\right]d^3y .
+\]
+On each unit sphere the integral of $|\nabla_{S^2} q_t|^2$
+is at least six times that of $|q_t|^2$. Thus the last term
+is absorbed by the unused gradient
+weight $|y|^2/(2R)$. The global norm is conserved.
+
+Time reversal $\Theta$ fixes $q_E,p_B$ and reverses the signs
+of $p_E,q_B$. Put
+\[
+ \Pi_t=U_{-t}\frac{I+\Theta}{2}U_t .
+\]
+This orthogonal projection selects waves even under gravitational
+time reversal about $t$. In particular $q_B(t)=p_E(t)=0$.
+On the free tidal data the angular reconstruction in
+\cite{Dynamics} then gives $B(t)=0$, hence $\mathcal P_{D_t}=0$.
+
+Assume $\Gamma_C$ is a bounded nonnegative quadratic form on
+$\mathcal H$. At each stated time impose a test with an
+energy-normalized tolerance $\varepsilon\ge0$ of dimension length,
+\begin{equation}\label{par:test}
+ \Gamma_C(y)\le\varepsilon\|y\|^2
+ \qquad (y\in\operatorname{ran}\Pi_t).
+\end{equation}
+For example, if $\Gamma_{D_t}(y)\le\eta\,\mathcal S_{D_t}(y)$
+on these preparations for $\eta\ge0$, and \eqref{alg:transfer}
+holds with defect at most $\delta$, then one may take
+\begin{equation}\label{par:eps}
+ \varepsilon=\tfrac R2(\sqrt\eta+\delta)^2 .
+\end{equation}
+This uses $\mathcal S_C\ge0$. Applying the wave result requires
+the same quadratic form in the child for every parent and the
+stated tests on the indicated subspaces, or on dense families
+by continuity. The finite-dimensional channel theorem supplies
+such an estimate on tested modes only. A continuum application
+requires an independent extension or a limit with uniform control.
+All sharpness statements below
+concern the quadratic forms obeying the stated tests. They do
+not assert realization of the extremizers by microscopic algebras.
+
+\subsubsection{A local excess at all frequencies}
+
+Say that the form is local to $C$ if it vanishes on data zero in
+the open ball $B_r$ at time zero. This follows, for example, from
+$0\le\Gamma_C\le\mathcal P_C\le\mathcal S_C/3$. By positivity,
+adding any such invisible data leaves the form unchanged. Define
+the least extension energy
+\[
+ \mathcal E_r(x)=\inf\{\|y\|^2:\ y=x\ \text{in } B_r\}.
+\]
+
+\begin{theorem}[Two enclosing diamonds]\label{par:local}
+Let $\Gamma_C$ be local to $C$ and assume \eqref{par:test} at
+$t=\pm T$ with $T>0$. For $m=\lceil r/T\rceil$,
+\begin{equation}\label{par:localbound}
+ \Gamma_C(x)\le
+ \frac{2\varepsilon}{1-\cos(\pi/(m+1))}\,\mathcal E_r(x).
+\end{equation}
+The coefficient is sharp. For $T\ge r$ either test alone suffices.
+\end{theorem}
+
+\begin{proof}
+Write $\Gamma_C(x)=\langle x,Gx\rangle$ with $G$ positive and
+bounded. Let $K_r$ be the orthogonal complement of the data zero
+in $B_r$. Then $z=Gx\in K_r$ and the squared norm of the
+projection of $x$ onto $K_r$ is $\mathcal E_r(x)$. By
+Cauchy--Schwarz for the positive form,
+\begin{equation}\label{par:dual}
+ \|\Pi_t z\|^2\le\varepsilon\,\Gamma_C(x),\qquad
+ \Gamma_C(x)^2\le\mathcal E_r(x)\|z\|^2 .
+\end{equation}
+For the first inequality test $\langle y,Gx\rangle$ against
+unit vectors in $\operatorname{ran}\Pi_t$.
+
+The wave propagation fact needed here is
+\begin{equation}\label{par:huygens}
+ \langle v,U_s w\rangle=0
+ \quad(v,w\in K_r,\ |s|\ge2r).
+\end{equation}
+The position component of a vector in $K_r$ can have a harmonic
+tail, so this needs proof. Put $H=\sqrt{-\Delta}$. The vectors
+$(H^{-2} f,g)$ with $f,g$ smooth and compactly supported
+\emph{strictly inside} $B_r$, retaining degrees $\ell\ge2$, span a
+dense subspace of $K_r$. Pairing with them in the energy inner
+product tests precisely $q,p$ in the ball. Between two such
+vectors the kernels needed are $H^{-1}\sin(sH)$, $\cos(sH)$
+and $H^{-2}\cos(sH)$. For $s>0$ the first is the spherical
+wave kernel $\delta(|y|-s)/(4\pi s)$, as follows by spatial
+Fourier transform. The second is its time derivative. The third is
+\[
+ H^{-2}-\int_0^s H^{-1}\sin(uH)\,du,
+ \qquad \text{with kernel}\quad
+ \frac{\mathbf 1_{\{|y|>s\}}}{4\pi |y|}.
+\]
+All three pairings vanish for $s\ge2r$. Unitarity gives the
+claim for the closure, including $s=2r$, and for negative $s$.
+
+We use the classical first-coefficient bound for nonnegative
+trigonometric polynomials~\cite{ES}. We include the short
+proof to fix the lag convention. For $v\in K_r$ set $a_j=\langle v,U_{2jT}v\rangle$.
+By \eqref{par:huygens}, $a_j=0$ for $|j|\ge m$. The polynomial
+$F(\theta)=\sum_{|j|<m} a_j e^{ij\theta}$ is nonnegative.
+Indeed it is the limit of
+$n^{-1}\|\sum_{j=0}^{n-1}e^{ij\theta}U_{2jT}v\|^2$
+in the complexified space. Average $F$ and $F\cos\theta$ at the
+$m+1$ angles $(2j+1)\pi/(m+1)$ for $0\le j\le m$.
+Both averages equal their constant coefficients, $a_0$ and
+$a_1$, since the degrees are at most $m$. The largest sampled
+cosine is $\cos(\pi/(m+1))$. Applying the same argument to
+$F(\theta+\pi)$ gives
+\begin{equation}\label{par:lag}
+ |a_1|\le c_m a_0,\qquad c_m=\cos(\pi/(m+1)).
+\end{equation}
+Split $z=z_++z_-$ into the two eigenspaces of $\Theta$.
+Both parts belong to $K_r$. Since $\Theta U_s=U_{-s}\Theta$,
+\begin{align*}
+ \|\Pi_Tz\|^2+\|\Pi_{-T}z\|^2
+ &=\|z\|^2+\langle z_+,U_{2T}z_+\rangle\\
+ &\quad-\langle z_-,U_{2T}z_-\rangle\\
+ &\ge(1-c_m)\|z\|^2 .
+\end{align*}
+Combine with \eqref{par:dual}. For $T\ge r$,
+\eqref{par:huygens} applied to $z,\Theta z$ gives
+$\|\Pi_T z\|^2=\|z\|^2/2$ directly. Sharpness is proved in
+Appendix~\ref{par:sharp}.
+\end{proof}
+
+\begin{corollary}[One enclosing diamond]\label{par:one}
+Assume locality and a single parent test at $T\ge0$.
+For $T\ge r$ the sharp factor is $2$. For $0\le T<r$ no
+finite factor follows from that test and locality alone.
+
+If additionally $\Gamma_C$ vanishes on $\operatorname{ran}\Pi_0$,
+then \eqref{par:localbound} holds for every $T>0$. In particular,
+the child bound $0\le\Gamma_C\le\mathcal P_C$ supplies both
+locality and this additional hypothesis. The coefficient in
+\eqref{par:localbound} remains sharp under this bound for all
+sufficiently small positive $\varepsilon$ at fixed $r,T$.
+\end{corollary}
+\begin{proof}
+For $T\ge r$ use Theorem~\ref{par:local}. For $T<r$ choose
+nonzero pure electric-tower velocity
+data $w$ supported in $B_{r-T}$ and set $z=U_{-T}w$.
+Finite propagation gives $z\in K_r$ and $\Pi_T z=0$.
+Arbitrary positive multiples of $|\langle z,x\rangle|^2$
+pass the test.
+
+When the form also vanishes on the child time-even data,
+positivity implies $G\Pi_0=\Pi_0G=0$. Thus $\Theta Gx=-Gx$, and
+$\Theta\Pi_T\Theta=\Pi_{-T}$ gives equal norms for the two
+projections of $Gx$. The single test therefore bounds both
+terms in the proof of Theorem~\ref{par:local}. The magnetic
+bound suffices because $\mathcal P_C$ is zero for child
+time-even data and is bounded above by $\mathcal S_C/3$.
+Appendix~\ref{par:sharp} checks sharpness under this bound.
+\end{proof}
+
+For initial data supported in $B_b$ with $b<r$ the child weight
+gives $\mathcal S_C(x)\ge(r^2-b^2)\|x\|^2/(2r)$.
+Combining \eqref{par:eps} and \eqref{par:localbound} yields
+\begin{equation}\label{par:ratio}
+ \Gamma_C(x)\le
+ \frac{2Rr\,(\sqrt\eta+\delta)^2}
+ {(r^2-b^2)(1-c_m)}\,\mathcal S_C(x).
+\end{equation}
+This last coefficient need not be optimal. In the exact case
+$\eta=\delta=0$, \eqref{par:localbound} gives zero excess even
+without a margin at the spatial rim. More explicitly, suppose
+$0\le\Gamma_D=\mathcal T_D-\mathcal S_D$ and
+$\mathcal T_D\le\mathcal S_D+\mathcal P_D$ in $C$ and one
+shifted parent $D_T$. If $\Gamma_C\le\Gamma_{D_T}$ on the
+parent's time-even preparations, then $\Gamma_C=0$ on all data.
+Here the parent provides the time-even test, and the child
+provides the magnetic bound. The surplus in the child can
+remain unused in the area inequality.
+
+\subsubsection{Tests without locality}
+
+The following statements use only the free mode representation.
+Let $V$ be a real direct integral of multiplicity spaces over
+frequencies $k>0$ and use $\mathcal H=V\oplus V$.
+In each oscillator write its two coordinates as
+$(kq_E,p_E)$ or $(p_B,-kq_B)$ in the spectral representation
+of $H$. Then $\Pi_t$ projects onto the range of the isometry
+\[
+ L_t f=(\cos(kt)f,\sin(kt)f),\qquad f\in V .
+\]
+An assumption on a band means \eqref{par:test} for packets in
+that band with the conclusion on the same band.
+
+\begin{theorem}[Two times in a band]\label{par:two}
+Consider a frequency band on which
+$\rho=\operatorname*{ess\,sup}_k|\cos(2kT)|<1$.
+The sharp consequence of \eqref{par:test} at $\pm T$ is
+\begin{equation}\label{par:twobound}
+ \Gamma_C(x)\le\frac{2\varepsilon}{1-\rho}\,\|x\|^2 .
+\end{equation}
+For full support on $[a,b]$, $0<a<b$, the best unrestricted
+choice is $2T=\pi/(a+b)$ and $\rho=\cos(\pi a/(a+b))$.
+\end{theorem}
+\begin{proof}
+Write $x=(u,v)=L_T f_++L_{-T}f_-$, where
+$f_\pm=u/(2\cos(kT))\pm v/(2\sin(kT))$. Both denominators
+are bounded away from zero and
+$\|f_+\|^2+\|f_-\|^2\le\|x\|^2/(1-\rho)$.
+The parallelogram identity and nonnegativity give
+\eqref{par:twobound}. For sharpness concentrate a unit vector
+$z$ on a set where $\cos(2kT)$ approaches either $\rho$ or
+$-\rho$, whichever is approached in essential range. Use the
+second coordinate in the first case and the first in the second.
+Then $\|\Pi_{\pm T}z\|^2$ both approach $(1-\rho)/2$.
+The form $\varepsilon|\langle z,x\rangle|^2/
+\max_{\pm}\|\Pi_{\pm T}z\|^2$ proves optimality.
+For the best separation with $\rho<1$ put $\alpha=\arccos\rho$.
+The interval $[2aT,2bT]$ must fit in
+$[j\pi+\alpha,(j+1)\pi-\alpha]$ for some $j\ge0$.
+Hence $(a+b)\alpha\le\pi(a-j(b-a))\le\pi a$,
+with equality at the stated choice.
+\end{proof}
+
+\begin{theorem}[A continuous range of times]\label{par:all}
+On frequencies $k\ge a>0$ assume \eqref{par:test} for
+every $|t|\le T$, $T>0$. Then
+\begin{equation}\label{par:allbound}
+ \Gamma_C(x)\le
+ \frac{2\varepsilon}{1-1/\cosh(2aT)}\,\|x\|^2 .
+\end{equation}
+This is sharp on the full half-line, including for continuous
+Lebesgue spectrum. For $\varepsilon>0$ no finite set of times
+gives a finite uniform factor on that half-line without an
+additional hypothesis.
+\end{theorem}
+
+The proof in Appendix~\ref{par:window} uses a positive distribution
+of parent times and an explicit family of near-extremizers.
+The low-frequency loss in \eqref{par:allbound} is genuine without
+locality. A second-coordinate packet at $k\downarrow0$ has
+vanishingly small projections throughout any bounded time interval.

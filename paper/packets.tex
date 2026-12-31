@@ -1,0 +1,297 @@
+\section{A packet of bounded energy}\label{sec:packets}
+
+We verify the packet hypothesis in linearized gravity about flat
+space with the stationary, fixed-volume prescription of
+\cite{Dynamics,Reconstruction}. The second-order metric satisfies
+the Einstein vacuum constraint. For the limiting result we need
+only balls whose rims the limiting rays miss.
+In particular it does not use a formula for the magnetic surplus.
+
+\begin{lemma}[Standing packet]\label{scan:packet}
+Fix $x$ strictly inside the parent on its central slice, and a
+unit vector $v$. There are smooth, compactly supported initial
+transverse traceless metric data with zero initial velocity and
+bounded free energy such that \eqref{scan:thin} holds for a ball
+of center $z$, radius $r>0$ and central time $t$ with
+\begin{equation}\label{scan:rays}
+ F_{z,t,r}(x,v)=
+ \frac{N_r(|z-x-tv|)+N_r(|z-x+tv|)}
+      {2N_R(|x|)} .
+\end{equation}
+The limit holds at every fixed ball in the parent for which
+neither distance equals $r$.
+\end{lemma}
+
+\begin{proof}
+\lead{Normalization.}
+Write $h$ for the spatial transverse traceless metric and set
+\begin{equation}\label{scan:energy}
+ M(h)=\frac{1}{32\epsilon}\int_{\mathbb R^3}
+             (|\nabla h|^2+|\dot h|^2)\,d^3y .
+\end{equation}
+This is $2\pi$ times the free energy in units of $\hbar$,
+from the quadratic action with prefactor $1/(64\pi G_N)$.
+We use two facts about the radiation readout. First, for data
+supported at time zero within distance $\delta$ of $x$, with $|x|+\delta<R$,
+\begin{equation}\label{scan:normal}
+ |s_P-N_R(|x|)M|\le\delta M .
+\end{equation}
+Second, at zero initial velocity the Fourier one-particle
+norm and Cauchy--Schwarz give
+\[
+  \|f\|^2\le\frac{\|h\|_2\|\nabla h\|_2}{64\pi\epsilon}.
+\]
+
+Here is a derivation of \eqref{scan:normal} that avoids any
+formula for the graviton entropy density. Set $H$ equal to the
+generator of time translations on the one-particle space, so
+$M=2\pi\langle f,H f\rangle$. The free finite-helicity net
+has double-cone duality and conformal modular flow
+\cite[Sec.~4]{LMPR}. The packet displacement is local in
+the diamond of radius $\delta$ centered at $x$. Indeed its
+classical curvature vanishes at spacelike separation, by finite
+propagation. Its Weyl operator therefore commutes with the
+complement, which suffices by duality.
+
+For a local Weyl displacement the relative entropy in an
+enclosing ball of center $z$ and radius $b$ is
+\[
+ s_{z,b}=\langle f,-\log\Delta_{z,b}\,f\rangle
+         =\frac{b^2 M-C(z)}{2b}.
+\]
+Here $\Delta$ is the one-particle modular operator.
+The first equality follows from the local unitary formula
+for relative entropy and second quantization. For the second,
+the ball generator is $\pi(bH-H'_z/b)$, with $H'_z$ conjugate
+to $H$ by a translated conformal inversion
+\cite[Sec.~3, Eqs.~(37)--(39)]{Longo}.
+In particular $C(z)=2\pi\langle f,H'_z f\rangle\ge0$.
+Along a line of centers $z=x+a n$ the conformal Lie algebra
+gives
+\[
+ C(x+a n)=c+2a\beta+a^2 M .
+\]
+Indeed the time component of the special conformal vector
+field at time zero is the squared distance to its center.
+Translation adds a boost term linear in $a$ and $a^2$ times
+the time translation. Take $n$ towards the origin.
+
+Positivity of $s_{x,\delta}$ gives $0\le c\le\delta^2 M$.
+Testing $C$ at $a=\pm\delta$ gives $|\beta|\le\delta M$.
+Writing $d=|x|$ we conclude
+\[
+ |s_P-N_R(d)M|
+ \le\frac{\delta^2+2d\delta}{2R}M\le\delta M
+\]
+since $d+\delta\le R$. At the center the error is at most
+$\delta^2 M/(2R)$.
+
+For the domain justification first use smooth vectors of the
+conformal group. A localized finite-energy label can be
+approximated in the norm of $(1+H)^{1/2}$ by such labels in
+arbitrarily slightly enlarged diamonds. Indeed average over a
+small group neighborhood with a smooth real kernel, giving
+norm approximation and preserving the enlarged localization.
+Follow this by convolution with a smooth compact time kernel.
+For fixed time kernel this last map is bounded from the Hilbert
+norm to the energy norm and preserves group smoothness.
+Let its width tend to zero, choosing the first approximation
+sufficiently close at each step. For differences $g$ of these
+labels inside the parent, the negative part of $-\log\Delta_P$
+is bounded in form by $\Delta_P$, with
+$\|\Delta_P^{1/2}g\|=\|g\|$ by localization. The positive
+part therefore costs at most $\pi R\|H^{1/2}g\|^2+\|g\|^2$
+by the ball formula. Closedness of both forms passes the
+parent estimate to the limit.
+
+\lead{Construction.}
+Choose a real smooth bump $\chi$ in the unit ball and a constant
+unit polarization $e$ trace free and transverse to $v$.
+Let $P_{ij}=\delta_{ij}\Delta-\partial_i\partial_j$ and
+$\Pi_{ij}^{kl}=P_i{}^k P_j{}^l-\tfrac12P_{ij}P^{kl}$.
+Take
+\begin{equation}\label{scan:seed}
+ h_{ij}(0,y)=
+ \frac{c_0\,\Pi_{ij}^{kl}}{k^5\delta^{3/2}}
+ \left[e_{kl}\chi\left(\frac{y-x}{\delta}\right)
+              \cos(kv\cdot(y-x))\right].
+\end{equation}
+The identities $P^2=\Delta P$ and $\operatorname{tr}P=2\Delta$
+give the constraints identically. Set $\dot h(0)=0$ and evolve
+by the free wave equation.
+Let $k\to\infty$ through integers and set
+$\delta=k^{-1/2}$. The leading symbol of $\Pi$ on the carrier
+is $k^4$ on $e$. A derivative on the envelope costs only
+$\sqrt k$. Oscillatory averaging gives
+$M=c_0^2\|\chi\|_2^2/(64\epsilon)+O(k^{-1/2})$.
+Choose $c_0$ to make the limit one. The Fourier energy is
+centered at $\pm kv$ with spread $O(\sqrt k)$. Thus
+\begin{equation}\label{energy:carrier}
+ \|f_k\|^2=\frac{1+O(k^{-1/2})}{2\pi k},\quad
+ \frac{\|f_k\|^2}{s_P(f_k)}
+ =\frac{1+O(k^{-1/2})}{2\pi k N_R(|x|)} .
+\end{equation}
+Indeed multiply the position spectrum by $|\xi|$ for the
+one-particle norm and by $2\pi|\xi|^2$ for $M$, with the
+same overall factor. Rescaling about the two carriers gives
+the error by the first moment of a Schwartz function.
+
+At bounded times the two branches propagate along $\pm v$.
+More precisely, putting $X=y-x$, they are of the form
+\[
+ \frac{\operatorname{Re}}{k\delta^{3/2}}
+ \sum_{\pm}e^{ik(v\cdot X\mp t)}
+   G_{\pm,k,t}\big((X\mp tv)/\delta\big)
+\]
+up to a remainder rapidly decreasing in $k$ in every fixed
+Sobolev norm. The envelopes and their fixed time derivatives
+are uniformly Schwartz. To see this, write the cosine propagator
+as two exponentials. At $\xi=kv+\sqrt k\,p$ the residual phase
+frequency is
+\[
+ |kv+\sqrt k\,p|-k-\sqrt k\,v\cdot p .
+\]
+On $|p|\le\sqrt k/2$ it and its derivatives have polynomial
+bounds independent of $k$, by Taylor's formula. Insert a
+smooth cutoff there equal to one on $|p|\le\sqrt k/3$.
+The Fourier transform of the bump absorbs those powers. The
+discarded tail has rapid decay even after fixed derivatives
+in spacetime. The negative carrier supplies the conjugates.
+The envelopes need not be rigid translates.
+
+Consequently the field and all its derivatives tend to zero
+faster than any inverse power of $k$ on compact sets separated
+from both rays. For $t\ne0$ the two centers separate and the
+two branches carry equal limiting energy, by Plancherel and
+the equal amplitudes in the cosine propagator. At time zero
+the energy is concentrated at $x$.
+
+\lead{A local calculation of the area.}
+At a fixed nongrazing ball the linear perturbation and its
+derivatives at the rim tend to zero faster than any power of $k$.
+In transverse traceless gauge the slice is already maximal to
+first order. The remaining linear stationarity equations require
+constant spatial mean curvature and vanishing normal-normal
+extrinsic curvature at the rim. Their embedding corrections are
+negligible here. In angular degree $\ell\ge2$ the spatial
+shape equation divides the mean-curvature error by
+$(\ell-1)(\ell+2)/r^2$, and the harmonic time extension divides
+the normal-normal error by $\ell(\ell-1)/r^2$.
+The volume condition fixes the mean spatial shift and the frame
+fixes the free translations and boosts~\cite{Dynamics}.
+Thus the corrections vanish in every fixed smooth norm.
+Products with the packet derivatives still vanish. The second
+embedding variation enters only through the volume constraint
+by stationarity of the background ball.
+
+Write the intrinsic spatial metric as
+$I+\lambda h+\lambda^2 b+o(\lambda^2)$ in this calculation,
+and put $\mathcal L b=\partial_i\partial_j b_{ij}
+ -\Delta\operatorname{tr}b$. On the ball $B$ of radius $r$,
+two integrations by parts give
+\begin{equation}\label{scan:ibp}
+ \int_B N_r\,\mathcal L b=
+ \frac{2}{r}\int_B\operatorname{tr} b
+   -\int_{\partial B}\operatorname{tr}_{\rm tan} b .
+\end{equation}
+Indeed $N_r=0$ and $\partial_n N_r=-1$ on the boundary.
+The quadratic volume density is
+$\tfrac12\operatorname{tr} b-\tfrac14|h|^2$.
+Subtracting $(2/r)$ times the volume change from the area
+change yields
+\[
+  \epsilon d_B=\frac18\int_B N_r\,\mathcal L b
+                  -\frac{1}{8r}\int_B|h|^2+o(1).
+\]
+The vacuum Hamiltonian constraint on the maximal slice gives
+$\mathcal L b=|\dot h|^2/4-\mathcal R_2(h)$ up to negligible
+embedding terms, where $\mathcal R_2$ is the quadratic part of
+the spatial scalar curvature. In transverse traceless gauge
+\[
+ \int_B N_r\mathcal R_2(h)=
+             -\frac14\int_B N_r|\nabla h|^2+o(1).
+\]
+For the coefficient, the first variation of
+$\int\sqrt g\,\mathcal R$ with respect to the covariant metric
+is $-G^{ij}$ up to a divergence. The linear Einstein tensor on
+these data is $-\Delta h/2$. Half the second variation therefore
+gives $h:\Delta h/4$ up to a divergence of terms of size
+$O(|h||\nabla h|)$. The volume factor adds no quadratic term
+because the linear scalar curvature vanishes. Derivatives on
+the lapse cost at most a constant times
+$\|h\|_2\|\nabla h\|_2=o(1)$ and the boundary terms vanish.
+Consequently
+\begin{equation}\label{scan:localenergy}
+ d_B=\frac1{32\epsilon}\int_B N_r
+           (|\dot h|^2+|\nabla h|^2)+o(1).
+\end{equation}
+All $o(1)$ terms here refer to the packet limit after extracting
+the amplitude coefficient. Evaluating the lapse at the two
+centers and using \eqref{scan:normal} proves \eqref{scan:rays}.
+\end{proof}
+
+For the continuous scan take $x=0$ and $v\perp n$. The two
+terms in \eqref{scan:rays} agree. By Lemma~\ref{scan:vector}
+a continuous matrix element approximates \eqref{scan:rim}
+off the rim, so it approximates it on the rim as well.
+There is no assertion of a smooth nonlinear solution on an
+amplitude interval uniform in the carrier frequency.
+
+\lead{Uniform error at the crossing.}
+For $x=0$ and $v\perp n$, we will also use
+\begin{equation}\label{energy:shape}
+ \delta_{f_k}:=\sup_y\left|\frac{d_y(f_k)}{s_P(f_k)}
+                         -\frac{K(y)}{10}\right|
+                         =O(k^{-1/2}) .
+\end{equation}
+The normalized responses are uniformly Lipschitz on the scan.
+Here is the estimate, including the variations of the rim.
+
+We recall the two boundary variations to fix the signs
+used in Appendix~\ref{app:packet}. In unit-sphere
+coordinates the spatial and temporal Hessian eigenvalues
+of $A-2V_{\rm geom}$ on the modes $\ell\ge2$ are
+$(\ell-1)(\ell+2)$ and $-\ell(\ell-1)$ after harmonic
+extension in time. Indeed the flat quadratic terms for
+displacements $u,\psi$ are
+\[
+ \tfrac12\int_{S^2}(|Du|^2-2u^2-|D\psi|^2)
+      +\int_{B_1}|\nabla\mathsf H\psi|^2 ,
+\]
+where the extension energy has eigenvalue $\ell$.
+The sources are the perturbed mean curvature and tangential
+trace of the extrinsic curvature, first-order expressions in
+the metric. For a divergence-free trace-free tensor, testing
+the flux against the radial dilation and special conformal
+fields gives zero monopole and dipole of its normal-normal
+component. The spatial dipole identity follows by translating
+the first area variation of a round coordinate sphere, zero
+at every center by the dilation identity.
+
+The exact surface identity \eqref{cert:surface} below
+bounds the departure from the lapse-weighted free energy
+by $O(1/k)$ uniformly. Indeed $a=O(1/k)$ in
+\eqref{cert:rim} by \eqref{scan:seed} and the energy
+normalization. In the notation of Appendix~\ref{app:packet},
+$X,Y\le\delta$ by support and $b=O(1/(k\delta))$ since
+$\partial_n$ differentiates only the envelope. By
+\eqref{cert:moments} the energy averages of $|z|$ and
+$|w^2-t^2|$ are $O(k^{-1/2})$ by Cauchy--Schwarz.
+These second-moment estimates do not require inversion
+symmetry. The unit lapse differs from $K$ pointwise by
+at most $5|z|/4+|w^2-t^2|/2$ in spatial coordinates.
+This proves \eqref{energy:shape} using the centered
+normalization.
+
+The weighted energy is uniformly Lipschitz by the lapse
+gradient and the free energy flux bound. The remaining
+correction is a bounded quadratic form of the rim traces
+of $G=(h,p)$ in \eqref{cert:surface}, using the curl
+representation there. In coordinates following the sphere,
+the global $L^2$ norms of $G$, its first derivatives and
+its second derivatives are respectively $O(k^{-1})$,
+$O(1)$ and $O(k)$. This follows from the propagator and
+\eqref{scan:seed}. The trace inequality following
+\eqref{cert:surface} therefore gives rim norms $O(k^{-1/2})$
+for $G$ and $O(k^{1/2})$ for its first derivatives. Their
+product bounds each scan derivative of the correction.

@@ -1,0 +1,148 @@
+\subsection{Recovering the compatibility defect from single directions}
+\label{alg:extra}
+
+A minimum over common linear maps need not, in general, agree with a
+supremum of separate tests. For~\eqref{alg:defect} two blocks suffice
+and the two values coincide.
+
+\begin{theorem}[Directional characterization]\label{alg:duality}
+For a parent tangent \(x\) let
+\(s=\mathcal S_P-\mathcal S_C\), \(e=\Gamma_P\), \(q=\Gamma_C\).
+Set \(d(x)=0\) when \(q\le e\) and otherwise set
+\[
+ d(x)=\frac{\sqrt{s q}-\sqrt{e(s+e-q)}}{s+e}.
+\]
+Then \(\delta=\sup_{x\in H_P}d(x)\), with no channel sections assumed.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{alg:inverse} gives one inequality. Let \(d\) denote
+the supremum on the right, and use the notation \(a,b,h\) of
+\eqref{alg:budget}. For each \(x\) there is a \(t\in[0,d]\) with
+\[
+ \|h\|\le t\|a\|+\sqrt{1-t^2}\|b\|.
+\]
+For \(q\le e\) take \(t=0\). Otherwise \(t=d(x)\) gives equality,
+since \(\sqrt{1-t^2}=(\sqrt{e q}+\sqrt{s(s+e-q)})/(s+e)\).
+
+Let \(Z\subset K_P\oplus H_P\) be the subspace of attained pairs,
+\(\Pi\) its orthogonal projection and \(F:Z\to H_C\) the contraction
+\(F(a,b)=h\). Write \(i:K_P\to K_P\oplus H_P\) for the first
+coordinate inclusion. Define the compact convex set
+\[
+ \mathcal K_d=\{z\in K_P\oplus H_P:\ \|z\|\le1,\ \|i^*z\|\le d\}.
+\]
+Aligning the two components with \(a,b\), using zero for
+any zero component, gives the support function
+\[
+ \max_{0\le t\le d}\left(t\|a\|+\sqrt{1-t^2}\|b\|\right).
+\]
+For every unit \(y\in H_C\) the preceding bound therefore gives
+\(\langle F^*y,w\rangle\le\max_{z\in\mathcal K_d}\langle z,w\rangle\)
+for all \(w\in Z\). By finite-dimensional separation
+\(F^*y=\Pi z\) for some \(z\in\mathcal K_d\).
+
+Put \(N=(I-FF^*)^{1/2}\), \(E=(I-\Pi)i\) and \(M=F\Pi i\).
+The remaining component of \(z\) has norm at most
+\(\sqrt{1-\|F^*y\|^2}=\|Ny\|\).
+Taking the inner product with \(i r\) and using homogeneity gives
+\begin{equation}
+ |\langle y,Mr\rangle|
+ \le d\|y\|\|r\|+\|Ny\|\|Er\|,
+ \quad y\in H_C,\quad r\in K_P.
+ \label{alg:forms}
+\end{equation}
+The two-form decomposition proved below gives
+\(M=M_0+N A E\) for \(\|M_0\|\le d\) and a contraction
+\(A:Z^\perp\to H_C\), using \(E:K_P\to Z^\perp\).
+Consequently
+\(\widetilde F=F\Pi-N A(I-\Pi)\) extends \(F\) and has
+\(\|\widetilde F i\|=\|M_0\|\le d\).
+It is a contraction since
+\(\widetilde F\widetilde F^*=FF^*+N AA^* N\le I\).
+This gives a common admissible row in~\eqref{alg:defect} with
+first block norm at most \(d\).
+\end{proof}
+
+\lead{The two-form decomposition.}
+For clarity, we prove the finite real case of the two-form result
+in~\cite[Theorem~1.2]{Elmursi2016} used above.
+The desired decomposition is membership in the compact convex sum
+of an operator norm ball of radius \(d\) and the set of matrices
+\(N A E\) for \(\|A\|\le1\). With the trace pairing, separation
+and duality of the operator and trace norms reduce this to
+\begin{equation}
+ \big|\operatorname{tr}(Y^*M)\big|
+ \le d\|Y\|_1+\|N Y E^*\|_1
+ \quad\text{for all }Y:K_P\to H_C .
+ \label{alg:dualnorm}
+\end{equation}
+The second norm equals the supremum over all contractions
+\(A\) of \(\operatorname{tr}((N Y E^*)^*A)\).
+Here \(\|\cdot\|_1\) denotes the sum of singular values.
+
+We may replace \(E\) by \((E^*E)^{1/2}\) in
+\eqref{alg:forms} and~\eqref{alg:dualnorm} since the vector norms
+and the products of the weighted matrices with their adjoints do
+not change. We may also assume \(N,E\) are positive definite. Adding
+\(\xi I\) to each for \(\xi>0\) enlarges the right hand side of
+\eqref{alg:forms}, and~\eqref{alg:dualnorm} then passes to the limit
+\(\xi\downarrow0\).
+
+For \(Y\ne0\) take a reduced singular value decomposition
+\(Y=U_1\Sigma U_2^*\) with \(U_1,U_2\) isometries.
+Set \(A_1=NU_1\Sigma^{1/2}\) and \(A_2=EU_2\Sigma^{1/2}\).
+Both have full column rank. In the polar decomposition
+\(A_1 A_2^*=J|A_1 A_2^*|\), the partial isometry \(J\) maps
+\(\operatorname{ran} A_2\) isometrically onto
+\(\operatorname{ran} A_1\). Thus \(J^* A_1=A_2 T\)
+for a square matrix \(T\). The identity
+\(A_2 T A_2^*=|A_1 A_2^*|\) and surjectivity of \(A_2^*\) give
+\(T\ge0\). Choose an orthonormal eigenbasis \(v_j\) of \(T\)
+with eigenvalues \(\tau_j\), and put
+\[
+ y_j=U_1\Sigma^{1/2}v_j,\qquad r_j=U_2\Sigma^{1/2}v_j .
+\]
+Then \(Y=\sum_j y_j r_j^*\) and
+\(\sum_j\|y_j\|\|r_j\|=\operatorname{tr}\Sigma=\|Y\|_1\).
+Also \(Ny_j=\tau_j J E r_j\), so
+\[
+ \sum_j\|Ny_j\|\|Er_j\|
+ =\operatorname{tr}(A_2 T A_2^*)
+ =\|N Y E^*\|_1 .
+\]
+Summing~\eqref{alg:forms} on these pairs proves
+\eqref{alg:dualnorm}. This argument uses the two separate terms
+of~\eqref{alg:forms} and requires no simultaneous decomposition
+for three or more forms.
+
+\lead{An eigenvalue test.}
+We need only the three forms \(s,e,q\) from
+Theorem~\ref{alg:duality}. Writing \(p_+=\max(p,0)\), we have
+\begin{equation}
+ \delta^2=\sup_{\substack{0<z<1\\x\in H_P}}
+ \frac{(q-e-zs)_+}{(1-z)(s+e/z)} ,
+ \qquad 0/0=0 .
+ \label{alg:pencil}
+\end{equation}
+Indeed, for \(0\le d\le1\),
+\begin{multline*}
+ \max_{0\le t\le d}\big(t\sqrt s+\sqrt{1-t^2}\sqrt e\big)^2\\
+ =\inf_{0<z<1}\big\{e+zs+d^2(1-z)(s+e/z)\big\}.
+\end{multline*}
+For \(s,e>0\) and \(d<1\), differentiation gives the optimizing pair
+in the closure,
+\[
+ t_*=\min\!\left(d,\sqrt{\frac{s}{s+e}}\right),\quad
+ z_*=\min\!\left(1,d\sqrt{\frac{e}{(1-d^2)s}}\right).
+\]
+Substitution gives the identity. When \(d=1\) take the limit
+\(z\uparrow1\). Zero weights follow directly by endpoint limits.
+Requiring the maximum to
+dominate \(q\) on every tangent gives~\eqref{alg:pencil}.
+For fixed \(z\) the inner supremum is the positive part of the largest
+generalized eigenvalue of \(q-e-zs\) against \((1-z)(s+e/z)\)
+on the complement of the denominator's kernel. A zero denominator
+form contributes zero by~\eqref{alg:budget}. The same proof applies
+on any real linear subspace of accessible preparations, provided
+the identity in~\eqref{alg:defect} is imposed only on that subspace.

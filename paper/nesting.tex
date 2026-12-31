@@ -1,0 +1,177 @@
+\section{What locality gives in nested diamonds}\label{sec:nesting}
+
+The cost in \eqref{scan:resources} can be finite only if the
+quadratic information loss vanishes, whenever that coefficient
+exists. We now ask when such vanishing is forced. Here use
+the geometric comparison \eqref{eq:given} and an information
+budget in each diamond. Appendix~\ref{mix:section} derives a
+sufficient budget from a dilute mixture experiment.
+
+\subsection{Two regions distinguish the interpretations}
+
+Consider a parent centered at time zero with radius $R$ and a
+child at time $T$ of radius $r$, where $R>T+r$ and $T>r>0$.
+A smooth transverse traceless standing packet can have zero
+magnetic field in the parent and a constant pure magnetic tide
+in the child. Locally take
+\[
+ h_{ij}=e_{ij}\{f(z+t)+f(z-t)\}
+\]
+with a unit transverse polarization. Choose $f''$ equal to $a$ on
+$[T-r,T+r]$ and $-a$ on $[-T-r,-T+r]$. At time zero the velocity
+vanishes. On the child's middle slice the second derivatives
+cancel in $E=-\ddot h/2$ and add in the curl of $\dot h/2$.
+The data can be made compact. On the initial slice multiply
+$e_{kl}H(z)$, $H^{(4)}=2f$, by a smooth cutoff equal to one
+near the parent ball. Apply
+$P_i{}^k P_j{}^l-\tfrac12P_{ij}P^{kl}$ with
+$P_{ij}=\delta_{ij}\Delta-\partial_i\partial_j$.
+This gives a transverse traceless tensor by $P^2=\Delta P$
+and $\operatorname{tr}P=2\Delta$. Inside the ball it equals
+$2e_{ij}f(z)$. Use zero initial velocity and finite propagation.
+
+Let $\mathcal T_D$ be the full microscopic relative entropy coefficient
+in area units. A fixed radiation readout and a budget
+$\mathcal T_D\le\mathcal D_D$ imply
+$0\le\Gamma_D:=\mathcal T_D-\mathcal S_D\le\mathcal P_D$.
+If $\Gamma$ also decreases under restriction, this packet has
+$\Gamma_C=0$ despite $\mathcal P_C=\pi r^6a^2/1260>0$.
+The central issue is that subtracting two monotone quantities
+does not preserve monotonicity.
+
+\subsection{Compression onto the radiation sector}
+
+\begin{proposition}[A sufficient locality hypothesis]\label{scan:locality}
+Suppose the radiation is a local subnet of the microscopic
+net on a common vacuum Hilbert space. Require a faithful
+normal vacuum on each microscopic diamond, faithful local
+identifications with the radiation vacuum representation,
+and commutation of microscopic observables with radiation at
+spacelike separation. Assume double-cone Haag duality for the
+radiation in its vacuum representation. Then the loss of
+relative entropy on restriction to radiation is monotone
+under inclusion for consistent states with finite relative
+entropies.
+
+If in addition $\Gamma_D$ is a common nonnegative quadratic
+form on the wave data in each region and
+$\Gamma_D\le\mathcal P_D$, one time-shifted enclosing diamond
+with nonzero shift suffices to force $\Gamma_C=0$ on all
+child data of Appendix~\ref{par:section}.
+\end{proposition}
+
+\begin{proof}
+Use the vacuum-sector compression of subnet theory
+\cite{CDR}. Let $P_0$ project onto the closure of the vectors
+obtained by applying all radiation observables to $\Omega$.
+It commutes with the radiation algebra. For $X\in\mathcal M_D$
+the compression to this subspace commutes with radiation in
+the causal complement of $D$. By Haag duality it belongs to
+the represented algebra $\mathcal R_D$ of $D$. For free
+finite helicity this duality on double cones is available
+in~\cite[Sec.~4]{LMPR}. The faithful normal local identification
+lifts the compression to a normal map $E_D$ onto the radiation
+subalgebra. It fixes that subalgebra and respects left and right
+multiplication by its elements. It is therefore a vacuum-preserving
+conditional expectation. The same projection and compatible
+identifications work for every diamond.
+
+Write $\rho_D^r$ for the radiation restriction. The conditional
+expectation identity~\cite[Theorem 2.1]{Xu} is
+\begin{equation}\label{scan:chain}
+\begin{aligned}
+ &D(\rho_D\Vert\varphi_D)-D(\rho_D^r\Vert\omega_D)\\
+ &\hspace{10mm}=D(\rho_D\Vert\rho_D^r\circ E_D).
+\end{aligned}
+\end{equation}
+Both arguments on the right restrict consistently.
+Data processing gives the first assertion. Compatible
+expectations also enter the commuting-square inequalities
+for subalgebras~\cite{GJL,BCR}.
+
+For the second assertion, represent the child quadratic form
+by a bounded positive operator $G$ on the real wave energy space,
+using \eqref{par:energy}. Its range is orthogonal to data
+vanishing in the child by the local budget. The form vanishes
+on time-even waves at the child time and, by the first
+assertion and the parent budget, at the parent time $T$.
+Positivity puts each $z=Gx$ in the odd subspaces of both
+reflections. Their product fixes $z$, so $U_{2T}z=z$ for
+the free wave evolution. Choose an integer $m$ with
+$m|T|\ge r$. The propagation identity \eqref{par:huygens}
+gives $\|z\|^2=\langle z,U_{2mT}z\rangle=0$.
+\end{proof}
+
+Requiring a relatively local subnet adds a physical hypothesis
+to compatibility of the readout channels. Example~\ref{alg:bits}
+exhibits the latter without monotone loss. In particular
+\eqref{scan:chain} is not an assumption of
+Theorem~\ref{scan:main}. Whether the required commutants
+survive gravitational dressing is a physical question
+\cite{DG}.
+
+\subsection{An exact test of finite observer algebras}
+
+The full local radiation readout also restricts what can serve
+as a microscopic algebra. In the following test finite algebras
+include matrix algebras and type $\mathrm{II}_1$ factors.
+
+\begin{proposition}[Two states on one diamond]\label{scan:finite}
+Let a microscopic algebra admit a faithful normal tracial
+state and let its reference be faithful and normal, possibly
+nontracial. No single positive unital readout can send this
+reference and a second normal state to the free local vacuum
+and its displacement by a nonscalar Weyl unitary supported in
+a strictly smaller diamond with an open spacelike neighbor
+inside the first.
+\end{proposition}
+
+\begin{proof}
+With respect to the trace $\tau$ let the two densities be
+$h_0,h_1$. They have a nonzero common positive functional
+below them in the order of functionals. Indeed the traces of
+$p_i=1_{[\delta,\infty)}(h_i)$ approach $1$ and the positive
+trace of the support of $h_1$, respectively, as $\delta$
+decreases to zero. For small $\delta$,
+$\tau(p_0\wedge p_1)\ge\tau(p_0)+\tau(p_1)-1>0$.
+The density $\delta(p_0\wedge p_1)$ suffices. A positive unital
+map preserves the domination and the mass $m>0$ of this common
+part on passage to the output.
+
+Write $U$ for the displacement. Choose a Weyl unitary $V$ in
+the parent with $U^*VU=-V$. The parent free field algebra is
+a factor, so some Weyl pairing is nonzero and its test can
+be rescaled to give this phase. By vacuum cyclicity in the
+spacelike neighbor~\cite{Witten}, for any $e>0$ there is a
+bounded operator $B$ there with $\|(B-V)\Omega\|<e$.
+Thus $[B,U]=0$. Set $X=V^*B$. Then
+$\|(X-I)\Omega\|<e$ and $\|(X+I)U\Omega\|<e$.
+For any two output states $\omega_0,\omega_1$ with a common
+positive part of mass $m$, the triangle inequality in the
+seminorm of that functional gives
+\begin{equation}\label{scan:minorant}
+ 2\sqrt m\le
+ \sqrt{\omega_0(|X-I|^2)}+\sqrt{\omega_1(|X+I|^2)} .
+\end{equation}
+For the stated pair this forces $m=0$.
+\end{proof}
+
+This is an order statement. It does not imply perfect
+discrimination of the two states. There is also a finite test
+for a tracial reference. With second density $h$ the common
+mass $m=\tau(\min(I,h))$ satisfies
+\[
+ e^{-D(\rho\Vert\tau)}\le\tau(\sqrt h)^2
+                  \le m(2-m).
+\]
+The first inequality is Jensen's inequality in the spectral
+law weighted by $h$, the second Cauchy--Schwarz applied to
+the minimum and maximum. If the two squared errors in
+\eqref{scan:minorant} are each measured to absolute accuracy
+$\delta$, then $m\le e^2+\delta$ and
+$D(\rho\Vert\tau)\ge-\log(2(e^2+\delta))$.
+The norm of the approximant $B$ may be large.
+No uniform rate in a finite detector cutoff follows.
+The test constrains an exact readout assumption added to a
+finite observer model. It makes no claim that the observer
+construction in~\cite{JSS} imposes such a readout.

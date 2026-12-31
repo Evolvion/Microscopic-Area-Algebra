@@ -1,0 +1,476 @@
+\section{The cost of a spacelike corner}\label{sec:spectrum}
+
+We give the quantitative part of the proof. A jump in a spatial
+derivative at one time is consistent with many spectra. What
+matters here is that the normal to the curve of derivative
+jumps in the $(t,s)$ plane is spacelike at the point of contact.
+
+\begin{proof}[Proof of Theorem~\ref{scan:main}]
+Use $(b,J,\eta)$ for the sequence in Lemma~\ref{scan:vector},
+or $(b_f,J_f,\eta_f)$ in \eqref{energy:representation} for the
+single-packet experiment. We suppress the subscripts for both.
+Since $a_{t,s}=U(t,s)a_{0,0}$, the joint spectral theorem gives
+\begin{equation}\label{scan:cone}
+\begin{aligned}
+ H(y)&=N_R(0)\operatorname{Re}\langle b,U(y)a_{0,0}\rangle
+       =\int e^{ip\cdot y}\,d\mu(p),\\
+ \operatorname{supp}\mu&\subset\{(p_0,p_1): |p_1|\le |p_0|\},\\
+ \|\mu\|_{\rm TV}&\le N_R(0)\sqrt{VJ},\\
+ |H-K|&\le N_R(0)\eta\quad\text{on the scan}.
+\end{aligned}
+\end{equation}
+Here $p\cdot y$ denotes the coordinate Fourier pairing. Taking
+the real part reflects the spectrum. For any partition into
+spectral projections $E_i$, Cauchy--Schwarz bounds the sum of
+$|\langle E_i b,E_i a_{0,0}\rangle|$ by the product of the
+two vector norms. This gives the variation bound without a
+spectral density assumption.
+
+\input{stencil}
+
+\lead{An explicit spacelike test.}
+Use the Fourier convention $\widehat w(p)=\int e^{-ip\cdot y}
+w(y)\,d^2y$. For $L\ge256$ put
+\begin{equation}\label{scan:filter}
+\begin{aligned}
+ P_L(t)&=\sqrt{L/\pi}\,e^{-Lt^2},\\
+ b(u)&=\cos(2u)\left(\frac{\sin(u/2)}{u/2}\right)^2,\\
+ B_L(s)&=e^{-Ls^2}b(Ls),\\
+ W_L(t,s)&=P_L(t) B_L''(s)/L .
+\end{aligned}
+\end{equation}
+Use the continuous value at zero. The squared sinc is the
+characteristic function of the sum of two independent uniform
+variables on $[-1/2,1/2]$. Adding an independent fair sign
+times two gives $b$. Thus its frequency law $\rho$ is supported
+on $1\le |u|\le3$ with second moment $25/6$.
+
+We record the size and leakage estimates
+\begin{equation}\label{scan:leak}
+\begin{aligned}
+ \|W_L\|_1&\le64,\\
+ \int_{\max(|t|,|s|)>1/4}|W_L|&\le160 e^{-L/32},\\
+ \sup_{|k|\le|\omega|}|\widehat W_L(\omega,k)|&\le e^{-L/12}.
+\end{aligned}
+\end{equation}
+For the first two, $b$ is the real part of the square of the
+characteristic function of the uniform law on $[1/2,3/2]$.
+Its $j$th derivative satisfies $\|b^{(j)}\|_1\le2\pi 3^j$
+by the product rule, Cauchy--Schwarz and Plancherel.
+Differentiating $B_L$ twice gives
+\[
+\begin{aligned}
+ \frac{B_L''(s)}{L}
+  &=Le^{-Ls^2}\big[b''(Ls)-4s b'(Ls)\\
+  &\hspace{18mm}+(4s^2-2/L)b(Ls)\big].
+\end{aligned}
+\]
+Retaining half the Gaussian for the tail, use
+$|s|e^{-Ls^2/2}\le1/\sqrt L$ and
+$s^2e^{-Ls^2/2}\le1/L$. The weighted spatial $L^1$
+norm with weight $e^{Ls^2/2}$ is at most
+$2\pi(9+12/\sqrt L+6/L)\le64$. The corresponding time
+norm is $\sqrt2$. Splitting the omitted region by coordinates
+proves the tail estimate.
+
+For the third bound take absolute values after transforming
+the two Gaussians. The integrand against $\rho(du)$ is
+\[
+ \sqrt{\frac{\pi}{L}}\frac{k^2}{L}
+       \exp\left(-\frac{\omega^2+(k-Lu)^2}{4L}\right).
+\]
+On the cone the positive quantity in the exponent before the
+minus sign is at least $k^2/(8L)+L/12$. Indeed
+\[
+ \frac{k^2}{8}+\frac{(k-Lu)^2}{4}
+     =\frac{L^2 u^2}{12}+\frac{(3k-2Lu)^2}{24}.
+\]
+The remaining prefactor is bounded by $8\sqrt{\pi/L}\le1$
+after using $x e^{-x}\le1$.
+
+\lead{The signal from the rim.}
+Write $I_L=\int W_L K$. We claim
+\begin{equation}\label{scan:hinge}
+                        L I_L\ge1/3 .
+\end{equation}
+At $|t|<1$ put $r=\sqrt{1-t^2}$ and $s_\pm=-1\pm r$.
+The spatial second derivative of $K$ equals $-1$ on the
+intervening interval, zero outside, with a mass $r$ at each
+endpoint. Integrating twice by parts gives
+\begin{equation}\label{scan:endpoints}
+\begin{aligned}
+ LI_L=\int_{-1}^1 P_L(t)\Big[
+    &r B_L(s_+)+ r B_L(s_-)\\
+    &-\int_{s_-}^{s_+} B_L(s)\,ds\Big]dt .
+\end{aligned}
+\end{equation}
+The far endpoint costs at most $e^{-L}$ in absolute value
+and the interior at most $2\pi/L$. For $|t|\le1/2$ we have
+$1-r\le t^2$ and $3s_+^2\le t^4$. The second moment of
+$\rho$ gives $1-b(u)\le25u^2/12$. Hence, extending the
+endpoint term by zero for $|t|\ge1$,
+\[
+ 1-\mathbf1_{|t|<1}rB_L(s_+)
+ \le 8t^2+(L+25L^2/12)t^4/3 .
+\]
+For $|t|>1/2$ the first term alone suffices.
+Using $\mathbb E_{P_L} t^2=1/(2L)$ and
+$\mathbb E_{P_L} t^4=3/(4L^2)$ proves
+\[
+ LI_L\ge1-\frac{4}{L}-\frac1{4L}
+                 -\frac{25}{48}-e^{-L}-\frac{2\pi}{L}
+                 \ge\frac13 .
+\]
+
+\lead{Combining the bounds.}
+Put $M=\sqrt{VJ}$. By \eqref{scan:cone},
+$|\int W_L H|\le10 M e^{-L/12}$. Inside the scan square,
+the error in replacing $K$ by $H$ costs at most $640\eta$.
+Outside, use $|K-H|\le1/2+10M$ with the tail in
+\eqref{scan:leak}. We obtain the finite test
+\begin{equation}\label{scan:scalar}
+ \boxed{\frac1{3L}\le640\eta+
+           1610(1+\sqrt{VJ})e^{-L/32}}\qquad(L\ge256).
+\end{equation}
+This second test applies to a single packet with
+$\eta_f,J_f$ as well. As a numerical check at $L=2048$,
+integrating the clipped parabola in time first gives
+$LI_L\simeq0.77920$. Integrating the three terms of
+\eqref{scan:endpoints} separately gives the same value
+to five decimals.
+
+\lead{Other response profiles.}
+The exponent also follows directly from the local form of a
+corner. Suppose the limiting target on the scan is bounded
+and, near an interior point taken as zero, equals a constant
+plus a linear function plus
+$\beta(-e\cdot y)_++o(|y|)$, where $\beta\ne0$ and the
+Euclidean unit normal $e$ lies strictly outside the double cone.
+Choose a real even nonnegative smooth Fourier bump
+$\widehat\psi$ supported in small neighborhoods of $\pm e$,
+positive on part of the normal axis. Test with
+$L^2\psi(Ly)e^{-L|y|^2}$. Its Fourier transform is the
+convolution of $\widehat\psi$ with the normalized Gaussian
+$L e^{-L|p|^2/4}/(4\pi)$ evaluated at $p/L$.
+On the whole cone it is $O(e^{-c_1 L})$ by separation.
+The physical tail outside any fixed neighborhood is also
+exponentially small in $L$.
+
+The constant term pairs exponentially weakly and the linear
+term vanishes by parity. Rescaling and dominated convergence
+give the leading pairing
+\[
+ -\frac{\beta}{2\pi L}\int_{\mathbb R}
+             \frac{\widehat\psi(k e)}{k^2}\,dk+o(1/L).
+\]
+Indeed the second derivative of the one-dimensional hinge is
+a unit mass and the frequency support avoids zero. This
+coefficient is nonzero. Comparison with
+$O(\eta)+O((1+\sqrt{VJ})e^{-c_1 L})$ for $L$ a sufficiently
+small fixed multiple of $1/\eta$ gives the same exponential
+order. A null normal would invalidate the separation step.
+
+\lead{Why the vacuum spectrum matters.}
+An arbitrary difference of two excited momenta can be spacelike.
+Applying the spectrum condition directly to an excited expectation
+would give a false proof. Equation~\eqref{scan:fock} and the
+small one-particle norm first remove precisely that contribution.
+Only then is the remaining function a vacuum matrix element.
+
+\lead{Why the open scan matters.}
+At times $t=jh$, multiplication by $e^{2\pi i m t/h}$ changes
+no sample. A bounded set of frequencies can therefore be shifted
+into the forward cone on such a grid. The exponential estimate
+cannot be inferred from those samples by using the spectrum
+condition alone. The continuous average used in Table~\ref{tab:scan}
+prevents this aliasing in time.
+
+\subsection{Bounds at finite precision}
+
+\input{cone}
+\lead{Energy in ordinary units.}
+Restore radius $r$, so the parent radius is $20r$, and let
+$\overline E$ be the total coherent energy divided by mean
+occupation, independent of amplitude. For the centered
+packets, $M=2\pi\overline E\|f\|^2/\hbar$ and
+$s_P=(10r+o(r))M$. Hence
+\begin{equation}\label{energy:physical}
+ C_A q_P(f)\le(1+o(1))\frac{(B+\sqrt{2V})\hbar}
+                                   {20\pi r\,\overline E}.
+\end{equation}
+For illustration take excursions as large as the entire
+background area in entropy units, $B=\pi r^2/(G_N\hbar)$.
+Using only $\sqrt V\le B$, the leading upper estimate on
+this error term is $(1+\sqrt2)r/(20G_N\overline E)$.
+In units of the Schwarzschild mass $r/(2G_N)$, making
+this term alone $10^{-7}$ or $10^{-4}$ takes a mean
+energy per quantum of about $2.4\times10^6$ or $2400$,
+respectively. The looser \eqref{scan:fock} gives
+$3.4\times10^6$ at $10^{-7}$. These sufficient estimates
+give neither a collapse threshold nor a necessary energy.
+The mean occupation tends to zero first.
+
+There is also a necessary range test. If $J_f=0$, evaluate
+\eqref{energy:representation} at $(0,-1/4)$. Then
+\begin{equation}\label{energy:zero}
+        C_A q_P(f)\ge 7/320-\eta-\delta_f .
+\end{equation}
+This elementary test requires no spectral estimate.
+The exponential obstruction uses the whole crossing.
+Neither statement follows from boundedness alone.
+
+\input{direct}
+\input{packet-example}
+
+\subsection{One pair of states at finite amplitude}
+
+The smooth filter of Section~\ref{sec:smooth} gives a test that can be stated entirely in
+terms of finitely many areas and one pair of normal states.
+The readout $T$ and the reference are as in Section~\ref{sec:intro}.
+The outputs need not be exactly coherent. Take a positive signal
+scale $\tau$ and form
+\[
+\begin{aligned}
+ \Delta_\pm&=D(\rho_\pm\Vert\varphi)
+           -D(\rho_\pm\circ T\Vert\omega),\\
+ J_*&=(\Delta_++\Delta_-)/\tau^2,\qquad
+ \|\overline\rho\circ T-\omega\|\le D_* .
+\end{aligned}
+\]
+The bar denotes the equal mixture and the norm is the full
+predual norm. Use a finite $h$-net of the scan square with
+Euclidean distance. Partition the square into nearest-point
+cells $C_i$, breaking ties by index. For a chosen $L\ge256$ set
+\[
+\begin{aligned}
+ w_i&=\int_{C_i} W_L,\quad
+ X=\sum_i w_i(A_i-\varphi(A_i)I),\\
+ \sigma_L&=\sqrt{\varphi(X^2)},\quad
+ B=\max_i\|A_i-\varphi(A_i)I\|.
+\end{aligned}
+\]
+In particular $\|X\|\le64 B$. The vacuum measurement needed
+here is the variance of one signed combination. A simultaneous
+measurement of noncommuting areas is unnecessary.
+
+\begin{proposition}[A finite test]\label{scan:sample}
+Suppose all four relative entropies are finite and
+\[
+ \left|\frac{\varphi(A_i)-\overline\rho(A_i)}{\tau}
+                  -\frac{K(y_i)}{10}\right|\le e_*
+\]
+on the net. Put $E_*=e_*+h/10+B D_*/\tau$ and
+$R_*=\sigma_L/64+B\sqrt{D_*}$. Then
+\begin{equation}\label{scan:samplecost}
+\begin{aligned}
+ \frac1{3L}\le{}&640 E_*+80e^{-L/32}\\
+        &+640 R_*\sqrt{J_*}+\frac{640}{3}B\tau J_* .
+\end{aligned}
+\end{equation}
+No translation law is required for this inequality.
+\end{proposition}
+
+\begin{proof}
+The slope of $K$ has magnitude at most one. Replacing $K$ by
+its values at the nearest samples in \eqref{scan:hinge} costs
+at most $64h$, and the discarded tail costs at most
+$80 e^{-L/32}$. Thus for $x=-\overline\rho(X)$,
+\[
+ \frac1{3L}\le640(e_*+h/10)+80e^{-L/32}+10x/\tau .
+\]
+Let $\chi=\overline\rho\circ T\circ\alpha$ with the recovery
+map in Lemma~\ref{scan:vector}. Then $\|\chi-\varphi\|\le D_*$.
+For $y=-\chi(X)$ and $r=\sigma_L+64B\sqrt{D_*}$ we have
+$y\le64BD_*$ and $\operatorname{Var}_{\chi}X\le r^2$.
+
+Put $b=128B/3$ and $t=\tau\sqrt{J_*}$. In the spectral law of
+$-X$ under $\chi$ the centered variable has modulus at most
+$3b$. Expanding its exponential and using
+$n!\ge2\cdot3^{n-2}$ for $n\ge2$ in
+\eqref{scan:measured} gives
+\[
+ u(x-y)\le\frac{t^2}{2}+\frac{u^2r^2}{2(1-bu)}
+                    \qquad (u>0,\ bu<1).
+\]
+Use the absolute moment bound $r^2(3b)^{n-2}$ and
+$\log(1+a)\le a$.
+Set $u=v/(1+bv)$. For every $v>0$ this gives
+$2v(x-y-bt^2/2)\le t^2+v^2r^2$. Hence
+$x-y\le rt+bt^2/2$, including when either $r$ or $t$ is zero.
+Substitution proves \eqref{scan:samplecost}.
+\end{proof}
+
+For instance, take $L=1024$ and $V=\max_i\operatorname{Var}_\varphi
+A_i>0$. If
+\[
+ E_*\le10^{-7},\quad R_*/\sqrt V\le10^{-8},\quad
+ B\tau/V\le10^{-11},
+\]
+then $VJ_*>1600$. Substituting $\sqrt{VJ_*}\le40$ in
+\eqref{scan:samplecost} would give a right side below $1/3072$,
+using $e^{32}>10^{13}$. These three precision requirements
+are independent. A small calibration error alone is insufficient.
+
+\lead{Three instantaneous positions.}
+A different test trades dense sampling for direct control
+of a vacuum variance. For any weights $\sum_i|w_i|\le1$
+and targets $F_i$ calibrated to error $e_*$ as above,
+put $S=\sum_i w_i F_i$ and form $X$ with these weights.
+Repeating the proof with $\|X\|\le B$ gives
+\begin{equation}\label{cone:finite}
+\begin{aligned}
+ S&\le E+R_X\sqrt{J_*}+\tfrac13 B\tau J_* ,\\
+ E&=e_*+BD_*/\tau,\qquad
+ R_X=\sqrt{\varphi(X^2)}+B\sqrt{D_*}.
+\end{aligned}
+\end{equation}
+Indeed $S\le e_*+x/\tau$, $y\le BD_*$ and the moment
+bound uses $b=2B/3$.
+
+Use $t=0$, $s=-1/4,0,1/4$ and weights $(1,-2,1)/4$.
+For $F=K/10$ one gets $S=7/1280$. Thus $VJ_*>1600$ if
+\[
+ E\le10^{-3},\quad R_X/\sqrt V\le10^{-4},
+             \quad B\tau/V\le10^{-7}.
+\]
+If $\sqrt{VJ_*}\le40$, the right side of
+\eqref{cone:finite} is at most
+$0.001+0.004+1600/(3\cdot10^7)<7/1280$. This example needs three
+calibrations and the variance of a single signed sum.
+Positive energy alone gives no such small variance at
+one instant.
+
+\lead{Time-averaged areas.}
+Alternatively use the operators averaged with the
+time law of Table~\ref{tab:scan}, and calibrate them
+to the corresponding averages of $K/10$. For translated
+areas these integrals lie in the weakly closed parent
+algebra. The spectral theorem gives
+$\sqrt{\varphi(X^2)}\le21\sqrt V/(20\cosh b)$,
+where $V$ bounds the original instantaneous variances.
+At $b=13$ this is below $4.75\times10^{-6}\sqrt V$.
+The 13 spatial positions give $S>226\times10^{-6}$.
+If $E\le2\times10^{-4}$, $R_X/\sqrt V\le5\times10^{-6}$
+and $B\tau/V\le10^{-7}$, then $VJ_*>25$.
+This uses genuine time averages. Replacing them by finitely
+many instantaneous readings needs an additional error bound.
+
+\lead{One nat of radiation.}
+With a continuous time average the vacuum spectrum itself
+can supply the required precision. Here is a test of the
+actual entropy difference at a specified signal size. Set
+$\tau=\lambda^2s_P(f)=1$. This normalization puts one nat
+of relative entropy in each coherent output. It does not
+specify a one-particle number state.
+
+\begin{corollary}[Nine averaged areas]\label{finite:nat}
+Use the wave in Proposition~\ref{cert:packet} at $k=10^6$,
+the readout and entropy hypotheses of
+Proposition~\ref{scan:sample}, and the positive-energy
+translations of Theorem~\ref{scan:main}. Suppose the
+instantaneous centered area has norm $B\le0.347$
+and the outputs are the two local coherent
+states at $\tau=1$. At each of the nine positions of the
+$b=9$ row of Table~\ref{tab:scan}, suppose the time average of
+\[
+  \varphi(A_y)-\overline\rho(A_y)-d_y(f)/s_P(f)
+\]
+has modulus at most $10^{-5}$. Then the mean entropy
+discarded by the readout obeys
+\begin{equation}\label{finite:loss}
+            (\Delta_++\Delta_-)/2>0.0075\ {\rm nats}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Take $D_*$ to be the norm distance of the output mixture
+from vacuum. For any equivalent global label with mean occupation
+$n$, decompose the coherent vector into its even and odd
+parts. The sign average removes their cross terms. Their
+squared norms are $p_\pm=(1\pm e^{-2n})/2$. The odd block
+costs $p_-$ in trace norm, and the even block is a difference
+of two rank-one operators with squared overlap $e^{-n}$.
+Hence after restriction
+\begin{equation}\label{finite:even}
+\begin{aligned}
+ D_*&\le p_-+\sqrt{p_-^2+2(1-e^{-n})^2}\\
+    &\le(1+\sqrt3)n .
+\end{aligned}
+\end{equation}
+Take the infimum, $\inf n=\tau q_P(f)$, to obtain
+$D_*<4.4\times10^{-8}$.
+
+Let $Y$ be minus the signed sum of the nine centered
+time averages divided by $0.347$. Its norm is at most
+one, $\varphi(Y)=0$ and $\varphi(Y^2)\le q^2$, with
+$q=21/(20\cosh9)$ by the spectral estimate for
+\eqref{cone:cost}. The signal and \eqref{cert:bounds} give
+\[
+ \overline\rho(Y)>
+      (363.2-10-32)\times10^{-6}/0.347 .
+\]
+Write $\widehat\omega=\overline\rho\circ T\circ\alpha$.
+Its distance from $\varphi$ is at most $D_*$. Since both
+states have mass one, subtract the midpoint of the spectral
+interval $[e^{-u},e^u]$ when bounding their difference on
+$e^{uY}$. For $u>0$ the power series on $[-1,1]$ gives
+\[
+ \log\widehat\omega(e^{uY})
+   \le(e^u-1-u)q^2+\tfrac12(e^u-e^{-u})D_* .
+\]
+Indeed $e^{ux}\le1+ux+(e^u-1-u)x^2$ there.
+Apply \eqref{scan:measured} at $uY$ with $u=9$.
+Using $e^9<8200$ and $\cosh9>4000$ gives
+\eqref{finite:loss}.
+\end{proof}
+
+This finite calibration concerns a pair of states and a
+specified quadratic gravitational target. It is an additional
+hypothesis beyond the derivative at zero amplitude. It does
+not assume that the full nonlinear area has no higher terms.
+Section~\ref{sec:binary} gives a realization.
+
+\lead{Connection to the continuous scan.}
+For coherent outputs at any $\tau=\lambda^2s_P$ one can
+use $D_*=(1+\sqrt3)\tau q_P(f)$ by \eqref{finite:even}.
+An additional output error in this norm can simply be
+added to $D_*$.
+
+For translated areas under the spectrum hypothesis, write
+$q(h)=\sup_{|d|\le h}\|(U(d)-I)a_{0,0}\|$. Then
+\[
+ \sigma_L\le161e^{-L/32}\sqrt V+64q(h).
+\]
+Indeed the full integral of $W_L U(y)a_{0,0}$ has norm at
+most $e^{-L/12}\sqrt V$ by \eqref{scan:leak}. The tail and
+nearest-sample replacement give the remaining terms.
+Strong continuity gives $q(h)\to0$ for each fixed model.
+There is no uniform modulus over all positive-energy models.
+This is why the finite test retains the measured variance.
+For the $L=1024$ net example, even with no other error,
+$h\le10^{-6}$.
+Disks of radius $h$ covering the square must number at least
+$1/(4\pi h^2)$, about $8\times10^{10}$ at that mesh.
+The term $BD_*/\tau$ also inherits the range sensitivity of
+\eqref{energy:physical} when the global coherent estimate is
+used. The example is a resource inequality, far from a
+feasible experimental design.
+
+\lead{An imperfect readout in the continuum.}
+Keep the calibrated areas and ideal benchmark $s_P$, but use
+the actual entropy loss of Proposition~\ref{scan:sample} in $J$.
+Put
+\[
+ \xi=\limsup_{j\to\infty}\limsup_{\lambda\downarrow0}
+ \frac{\|\overline\rho_{\lambda,f_j}\circ T-\omega\|}
+      {\lambda^2 s_P(f_j)} .
+\]
+Then \eqref{scan:scalar} holds with error $\eta+B\xi$.
+At $\xi=0$ exact coherent outputs are unnecessary.
+Indeed at fixed $L$ and fixed net take the amplitude limit
+along the loss liminf for each packet, with $D_*$ the displayed
+norm. For finite $\xi,J$ and large $j$, the terms
+$B\sqrt{D_*}$ and $B\tau J_*$ vanish. In the packet limit
+$E_*$ costs at most $\eta+h/10+B\xi$ by
+Section~\ref{sec:packets} at the finitely many samples.
+Now let $h\downarrow0$ using the bound on $\sigma_L$ above.

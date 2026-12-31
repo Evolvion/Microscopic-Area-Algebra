@@ -1,0 +1,157 @@
+\subsection{One state for a finite collection of diamonds}\label{sec:model}
+
+Can the radiative entropy exhaust the microscopic relative entropy even
+when the area costs more? We give an example with a positive area
+observable in each region. It separates the area response from the
+entropy of an independent record. We use ordinary von Neumann entropy
+and allow a constraint on a mean charge. Identifying that constraint
+with fixed proper volume, and the observable with physical area, would
+require additional dynamics.
+
+\subsubsection{Radiation and the mean constraint}
+Let $\mathcal I$ be any finite partially ordered set of diamonds with
+a largest member $*$. If necessary include a larger diamond in the
+list. Write $E\preceq D$ for inclusion. Take a consistent family of
+finite-mode bosonic systems with faithful centered Gaussian references
+$\tau_D$ and one common displaced preparation whose restrictions are
+$\omega_D(\lambda x)$. In particular the covariance on each system is
+unchanged. Such systems can be obtained by taking restrictions to
+nested nondegenerate finite symplectic spaces with faithful Gaussian
+marginals. Alternatively take one thermal oscillator per node and
+give $D$ all oscillators in its lower set. The former permits
+correlated marginals. The latter is a simple existence example.
+Here and below consistency means equality on restriction for comparable
+regions. No tensor factorization of the continuum vacuum is assumed.
+
+Put $K_D=-\log\tau_D$. With $H$ denoting entropy in nats, unitary
+displacement gives $\Delta H_D=0$. The logarithm of a faithful
+Gaussian state is quadratic up to a constant, so
+\begin{equation}\label{eq:cost}
+ \Delta\langle K_D\rangle
+ = D(\omega_D(\lambda x)\Vert\tau_D)=\lambda^2 s_D(x),
+ \qquad s_D=\mathcal S_D/\epsilon .
+\end{equation}
+This identity also follows by diagonalizing the covariance into
+thermal modes~\cite{Gaussian}. Here $s_D$ is the actual cost of
+the chosen radiation system. A finite list of oscillators need
+not give the entire free-field answer.
+
+Add one two-level register for each $E$, with
+$L_E=\operatorname{diag}(0,g_E)$, $g_E>0$,
+$\theta_E=e^{-L_E}/\operatorname{tr}e^{-L_E}$,
+$\ell_E=\langle L_E\rangle_{\theta_E}$ and
+$v_E=\operatorname{Var}_{\theta_E}L_E$.
+At the reference the registers are independent of each other and
+of the radiation. Include a given register once in every diamond
+containing its label. Write
+\[
+ B_D=\sum_{E\preceq D}(L_E-\ell_E I),\qquad
+ \sigma_D=\tau_D\otimes\bigotimes_{E\preceq D}\theta_E .
+\]
+Our admissible states preserve the expectation of $K_D+B_D$
+in every listed region. Since this charge is $-\log\sigma_D$ up
+to a scalar, each marginal obeys the exact identity
+\begin{equation}\label{eq:max}
+ H(\rho_D)-H(\sigma_D)=-D(\rho_D\Vert\sigma_D)\le0 .
+\end{equation}
+This is true on mixtures and for changes of covariance whenever
+the constraints hold. We restrict to finite charge means and entropies.
+\begin{theorem}[Simultaneous preparation]\label{th:prep}
+For each fixed incident wave $x$ and sufficiently small $|\lambda|$,
+one global product of the displaced radiation and adjusted registers
+satisfies every constraint. Under these preparations, for the unique
+signed increments $d_E$ determined by
+\begin{equation}\label{eq:mob}
+ \sum_{E\preceq D}d_E=s_D\quad (D\in\mathcal I),
+\end{equation}
+the microscopic excess at order two vanishes and the next cost is
+\begin{equation}\label{eq:q}
+ D(\rho_D\Vert\sigma_D)=\lambda^2 s_D+
+ \frac{\lambda^4}{2}\sum_{E\preceq D}\frac{d_E^2}{v_E}+O_x(\lambda^6).
+\end{equation}
+At fixed global radiation marginal, this product uniquely maximizes
+global entropy subject to the constraints.
+\end{theorem}
+\begin{proof}
+Visit the regions in any order extending inclusion. Subtract the sum
+of the already determined strict predecessors from $s_D$ to obtain
+$d_D$. This proves existence and uniqueness. On a chain all increments
+are nonnegative by data processing. On a branching family a sign
+change is allowed. Change the excited population of register $E$
+from $p_E=1/(1+e^{g_E})$ to $p_E-\lambda^2d_E/g_E$.
+All populations are interior for sufficiently small amplitude since
+the family is finite. The mean shift in $B_D$ is $-\lambda^2s_D$,
+as required. The expansion of the binary relative entropy about
+$p_E$ starts with the squared population change divided by
+$2p_E(1-p_E)$. Since $v_E=g_E^2p_E(1-p_E)$, additivity gives
+\eqref{eq:q}. Finally the constraints and fixed global radiation
+fix every register mean by \eqref{eq:mob}. Any other joint state
+with these data has the same expectation of the logarithm of the
+proposed product as the product itself. The entropy difference is
+therefore minus the relative entropy to the product.
+\end{proof}
+
+Restoring the reference registers gives compatible radiation sections.
+This can also be checked without tangent metrics by subtracting
+the two product relative entropies. The construction changes hidden
+populations at order $\lambda^2$ while their information cost starts
+at order $\lambda^4$. It preserves all ordered moments of the chosen
+radiative observables by restriction.
+\subsubsection{A positive area observable}\label{sec:positive}
+For each $D$ choose a finite column $X_D$ of commuting local
+radiation quadratures, with centered covariance $\Sigma_D>0$ and
+displaced mean $\lambda m_D(x)$. We require commutation only within
+each column. Set $w_D=A_{0,D}/(4\epsilon)$ and assume
+$w_D>\|\Sigma_D\|$. Use the bounded positive function
+\begin{align*}
+ F_D(X)&=\frac{\exp[-X^{\top}(w_DI-\Sigma_D)^{-1}X/2]}
+                   {\sqrt{\det(I-\Sigma_D/w_D)}},\\
+ \widehat A_D&=4\epsilon(w_DI+B_D)F_D(X_D).
+\end{align*}
+Choose the gaps so $\sum_{E\preceq D}\ell_E<w_D$ for every $D$.
+This is possible since $\ell_E=g_E/(1+e^{g_E})\to0$.
+The two factors act on different systems, so the area is positive
+and bounded. Put $p_D=\tfrac12\|m_D(x)\|^2$. Completing
+the square in the Gaussian integral gives
+\begin{align}
+ \frac{\langle\widehat A_D\rangle_\lambda}{4\epsilon}
+ &=(w_D-\lambda^2 s_D)\exp(-\lambda^2 p_D/w_D),\label{eq:area}\\
+ \mathcal D_D&=\epsilon(s_D+p_D),\qquad \Gamma_D=0 .\nonumber
+\end{align}
+The product state is prepared once. Each readout belongs to the
+corresponding microscopic algebra. An area observable on a smaller
+sphere need not equal the area observable of its parent.
+
+Thus $\epsilon p_D$ can reproduce a prescribed finite magnetic
+quadratic form whenever its linear coordinates are realized by these
+quadratures. This is a calibration, with no implication that every
+positive quadratic form admits the required commuting realization
+inside the free field. For example, take one thermal oscillator at
+each node and displace it in two real directions. Its relative
+entropy is a positive constant times the sum of their squares.
+Scaling the second quadrature to give one third of the cost of the
+second displacement realizes the electric and magnetic ratios
+$1$ and $4/3$ along the two axes. Taking the temperature and
+$w_D$ so that the width condition holds gives an explicit example.
+It illustrates the ratios without fixing the graviton covariance.
+
+For these product branches \eqref{eq:max} gives $b_2=\epsilon p_D$
+in \eqref{mix:balance}, with zero mixing residual when all microscopic
+information is counted. On a standing electric input where $m_D=0$,
+the first derivative of $p_D$ under any linear admixture also vanishes.
+The surplus is available as slack in the branch inequality. Counting
+it again as microscopic relative entropy would spoil \eqref{eq:q}.
+The area is absent from the objective $H$ in \eqref{eq:max}. In
+particular that maximum does not derive the area calibration.
+
+The variance has a corresponding exact decomposition. Put
+$V_D=\sum_{E\preceq D} v_E$. A second Gaussian integration gives
+\begin{equation}\label{eq:variance}
+ \frac{\operatorname{Var}_{\sigma_D}\widehat A_D}{16\epsilon^2}
+ =(w_D^2+V_D)\det(I-\Sigma_D^2/w_D^2)^{-1/2}-w_D^2
+ \ \ge V_D .
+\end{equation}
+Increasing the gaps sufficiently can lower $V_D$.
+Equation~\eqref{eq:q} shows what this costs on preparations.
+We now ask how well the tradeoff can be made to work for \emph{all}
+packets with one set of gaps.

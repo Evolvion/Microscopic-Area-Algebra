@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 114" font-family="Georgia, serif" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 95 L71.506 95 L72.167 93.333 L72.796 91.667 L73.394 90 L73.96 88.333 L74.496 86.667 L75 85 L75.474 83.333 L75.917 81.667 L76.33 80 L76.713 78.333 L77.065 76.667 L77.388 75 L77.682 73.333 L77.945 71.667 L78.179 70 L78.384 68.333 L78.559 66.667 L78.705 65 L78.821 63.333 L78.909 61.667 L78.967 60 L78.996 58.333 L78.996 56.667 L78.967 55 L78.909 53.333 L78.821 51.667 L78.705 50 L78.559 48.333 L78.384 46.667 L78.179 45 L77.945 43.333 L77.682 41.667 L77.388 40 L77.065 38.333 L76.713 36.667 L76.33 35 L75.917 33.333 L75.474 31.667 L75 30 L74.496 28.333 L73.96 26.667 L73.394 25 L72.796 23.333 L72.167 21.667 L71.506 20 L20 20Z" fill="rgb(217,237,237)" stroke="none" stroke-width="0"/>
+<path d="M20 95 L138 95 L138 20 L20 20 L20 95" fill="none" stroke="rgb(191,204,207)" stroke-width="0.55"/>
+<path d="M20 57.5 L138 57.5" fill="none" stroke="rgb(191,204,207)" stroke-width="0.47"/>
+<path d="M79 95 L79 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.47"/>
+<path d="M71.506 95 L72.167 93.333 L72.796 91.667 L73.394 90 L73.96 88.333 L74.496 86.667 L75 85 L75.474 83.333 L75.917 81.667 L76.33 80 L76.713 78.333 L77.065 76.667 L77.388 75 L77.682 73.333 L77.945 71.667 L78.179 70 L78.384 68.333 L78.559 66.667 L78.705 65 L78.821 63.333 L78.909 61.667 L78.967 60 L78.996 58.333 L78.996 56.667 L78.967 55 L78.909 53.333 L78.821 51.667 L78.705 50 L78.559 48.333 L78.384 46.667 L78.179 45 L77.945 43.333 L77.682 41.667 L77.388 40 L77.065 38.333 L76.713 36.667 L76.33 35 L75.917 33.333 L75.474 31.667 L75 30 L74.496 28.333 L73.96 26.667 L73.394 25 L72.796 23.333 L72.167 21.667 L71.506 20" fill="none" stroke="rgb(17,81,97)" stroke-width="1.6"/>
+<path d="M79 82 L79 33" fill="none" stroke="rgb(184,61,16)" stroke-width="1.15" stroke-dasharray="2 2"/>
+<text x="79" y="8" font-size="8.5" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)" font-weight="bold">(a)   Scan position</text>
+<text x="44" y="42" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(17,81,97)">K&gt;0</text>
+<text x="109" y="42" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">K=0</text>
+<text x="10" y="20" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">¼</text>
+<text x="9" y="95" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-¼</text>
+<text x="11" y="58" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">t</text>
+<text x="20" y="105" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-¼</text>
+<text x="79" y="105" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">0</text>
+<text x="138" y="105" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">¼</text>
+<text x="148" y="95" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">s</text>
+<path d="M189 95 L307 95 L307 20 L189 20 L189 95" fill="none" stroke="rgb(191,204,207)" stroke-width="0.55"/>
+<path d="M248 95 L248 20" fill="none" stroke="rgb(191,204,207)" stroke-width="0.45"/>
+<path d="M189 29.375 L190.735 31.038 L192.471 32.716 L194.206 34.411 L195.941 36.122 L197.676 37.85 L199.412 39.593 L201.147 41.353 L202.882 43.129 L204.618 44.922 L206.353 46.73 L208.088 48.555 L209.824 50.396 L211.559 52.253 L213.294 54.126 L215.029 56.016 L216.765 57.922 L218.5 59.844 L220.235 61.782 L221.971 63.736 L223.706 65.707 L225.441 67.694 L227.176 69.697 L228.912 71.717 L230.647 73.752 L232.382 75.804 L234.118 77.872 L235.853 79.956 L237.588 82.057 L239.324 84.173 L241.059 86.306 L242.794 88.455 L244.529 90.621 L246.265 92.802 L248 95 L307 95" fill="none" stroke="rgb(17,81,97)" stroke-width="1.45"/>
+<path d="M189 38.75 L190.515 40.2 L192.03 41.663 L193.545 43.138 L195.06 44.626 L196.574 46.126 L198.089 47.638 L199.604 49.163 L201.119 50.7 L202.634 52.249 L204.149 53.811 L205.664 55.385 L207.179 56.971 L208.693 58.57 L210.208 60.181 L211.723 61.805 L213.238 63.441 L214.753 65.089 L216.268 66.749 L217.783 68.422 L219.298 70.108 L220.813 71.805 L222.327 73.515 L223.842 75.238 L225.357 76.973 L226.872 78.72 L228.387 80.479 L229.902 82.251 L231.417 84.035 L232.932 85.832 L234.446 87.641 L235.961 89.462 L237.476 91.296 L238.991 93.142 L240.506 95 L307 95" fill="none" stroke="rgb(184,61,16)" stroke-width="1.45" stroke-dasharray="3 2"/>
+<text x="248" y="8" font-size="8.5" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)" font-weight="bold">(b)   Area response</text>
+<text x="180" y="20" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">¼</text>
+<text x="181" y="95" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">0</text>
+<text x="179" y="57" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">K</text>
+<text x="189" y="105" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-¼</text>
+<text x="248" y="105" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">0</text>
+<text x="307" y="105" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">¼</text>
+<text x="318" y="95" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">s</text>
+<path d="M249 32 L261 32" fill="none" stroke="rgb(17,81,97)" stroke-width="1.45"/>
+<text x="277" y="32" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(17,81,97)">t=0</text>
+<path d="M249 47 L261 47" fill="none" stroke="rgb(184,61,16)" stroke-width="1.45" stroke-dasharray="3 2"/>
+<text x="278" y="47" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(184,61,16)">t=¼</text>
+<path d="M378.5 95 L416 57.5 L453.5 95Z" fill="rgb(217,237,237)" stroke="none" stroke-width="0.5"/>
+<path d="M378.5 95 L416 57.5 L453.5 95" fill="none" stroke="rgb(17,81,97)" stroke-width="0.85"/>
+<path d="M378.5 20 L416 57.5 L453.5 20Z" fill="rgb(217,237,237)" stroke="none" stroke-width="0.5"/>
+<path d="M378.5 20 L416 57.5 L453.5 20" fill="none" stroke="rgb(17,81,97)" stroke-width="0.85"/>
+<path d="M359 57.5 L473 57.5" fill="none" stroke="rgb(56,71,79)" stroke-width="0.5"/>
+<path d="M416 95 L416 20" fill="none" stroke="rgb(56,71,79)" stroke-width="0.5"/>
+<text x="416" y="8" font-size="8.5" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)" font-weight="bold">(c)   Spectrum and test</text>
+<text x="482" y="57.5" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">p₁</text>
+<text x="407" y="21" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">p₀</text>
+<path d="M401 57.5 L371 57.5" fill="none" stroke="rgb(184,61,16)" stroke-width="3.35"/>
+<text x="401" y="68" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-1</text>
+<text x="371" y="68" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">-3</text>
+<path d="M431 57.5 L461 57.5" fill="none" stroke="rgb(184,61,16)" stroke-width="3.35"/>
+<text x="431" y="68" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">1</text>
+<text x="461" y="68" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(56,71,79)">3</text>
+<text x="416" y="105" font-size="8" text-anchor="middle" dominant-baseline="central" fill="rgb(17,81,97)">|p₀|≥ |p₁|</text>
+</svg>

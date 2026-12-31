@@ -1,0 +1,361 @@
+\section{The energy price of a fixed frequency band}\label{sec:band}
+
+A superposition in a fixed band can oscillate faster than
+every frequency used over a prescribed region. The energy
+cost of superoscillations and polynomial constructions have
+been studied in signal theory~\cite{Ferreira,Jordan} and in
+local state preparation~\cite{BKR}.
+
+There is a classical comparison for the scale of the cost.
+For the one-dimensional time and band limiting operator at
+fixed parameter $c$, Widom's eigenvalue asymptotic
+\cite{Widom}, in the normalization of
+\cite[Eq.~(5)]{BK}, gives
+\[
+  \log(1/\lambda_n(c))=2n\log(4n/(ec))+O(\log n).
+\]
+Here $e$ is the base of natural logarithms. A small eigenvalue
+by itself says little about the cost of a prescribed target.
+We locate the threshold for a three-dimensional helicity-two
+packet in the local relative entropy norm. Below it even a
+fixed fractional improvement over the vacuum is impossible
+at large carrier.
+
+Use the unit-radius convention again. Fix a nonempty interval
+$I=(\omega_-,\omega_+)$ with $0<\omega_-<\omega_+<\infty$.
+We say $g$ lies in $I$ if its one-particle spectrum of $H$
+lies there, up to sets of measure zero. Write $f_k$ for
+\eqref{scan:seed} with $x=0$, $v\perp n$, $\delta=k^{-1/2}$.
+Here $R$ denotes any fixed parent radius containing the
+scan with room to spare. Use $N_R(0)=R/2$ in place of 10.
+Define, with the infima over labels in $I$,
+\begin{equation}\label{band:inf}
+\begin{aligned}
+ \mathcal E_I(k)&=\inf_{s_P(g-f_k)\le k^{-2}}
+                       \frac{M(g)}{M(f_k)},\\
+ D_k(L)&=\inf_{M(g)\le L M(f_k)}
+                       \frac{s_P(g-f_k)}{s_P(f_k)} .
+\end{aligned}
+\end{equation}
+The energy ratio compares global waves at equal amplitude.
+The zero wave has relative error one. Write $O(k^{-\infty})$
+for decay faster than every inverse power.
+
+\begin{theorem}[Local simulation in a fixed band]\label{band:main}
+For some $C>0$ depending on the packet family, band and
+parent, put $L_\pm=\exp(2Rk\log k\pm Ck)$. Then
+\begin{equation}\label{band:transition}
+ 1-D_k(L_-)=O(k^{-\infty}),\qquad
+ D_k(L_+)=O(k^{-\infty}).
+\end{equation}
+In particular
+\begin{equation}\label{band:limit}
+      \log\mathcal E_I(k)=2Rk\log k+O(k).
+\end{equation}
+The same estimate holds for every fixed tolerance $k^{-p}$,
+$p>0$, or for a fixed relative error strictly between zero
+and one. At the upper budget one can use time-even data
+$g_k$ with $s_P(g_k)\to R/2$ and
+\begin{equation}\label{band:local}
+\begin{aligned}
+ q_P(g_k)&\le(1+o(1))/(\pi R k),\\
+ \sup_y\left|\frac{d_y(g_k)}{s_P(g_k)}
+              -\frac{2K(y)}{R}\right|&=O(k^{-1/2}).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+This is the cost of simulating a specified local wave.
+Matching only the area profile is a weaker requirement.
+The $O(k)$ term depends on the band and can matter at
+moderate $k$.
+
+\begin{proof}
+\lead{The entropy pairing.}
+Write $S(g,h)$ for the real polarization of $s_P$ and
+$K_P=-\log\Delta_P$. For a label $h$ local in $P$ and
+smooth for the conformal group,
+\begin{equation}\label{band:pair}
+                S(g,h)=\operatorname{Re}\langle g,K_P h\rangle
+\end{equation}
+for any $g$ of finite parent entropy. To see the localization
+needed on just one argument, use the coherent entropy form
+of~\cite[Lemma~2.12 and Theorem~2.13]{BCD}. Its operator is
+$c(K_P)(1-\mathcal J)c(K_P)$ with modular conjugation
+$\mathcal J$ and $c(x)^2=x/(1-e^{-x})$, continued at zero.
+First put $h_A=\mathbf1_{[-A,A]}(K_P)h$. This projection
+commutes with $\mathcal J$ by spectral reflection and
+preserves the real local subspace. On the bounded band
+$\mathcal J h_A=e^{-K_P/2}h_A$ and
+$c(-x)=e^{-x/2}c(x)$ give
+\[
+ c(K_P)(1-\mathcal J)c(K_P)h_A
+       =c(K_P)^2(1-e^{-K_P})h_A=K_Ph_A .
+\]
+Thus \eqref{band:pair} holds with $h_A$. The same identity
+on $u=h_A-h_{A'}$ bounds $S(u,u)$ by $\|u\|\|K_Pu\|$.
+Graph convergence and closedness of the entropy form pass
+the identity to $h$ without putting $g$ in the domain of
+$K_P$.
+
+Spatial translation by $t v$ is denoted by $T_t$. For $h$
+localized in the concentric ball of radius $R-2d$,
+$0<d<\min(1,R/3)$, it follows that
+\begin{equation}\label{band:translate}
+  S(T_tg,T_th)=\sum_{j=0}^2 t^j B_j(g,h),\qquad |t|\le d .
+\end{equation}
+Indeed $T_{-t}K_PT_t$ is a polynomial of degree at most two
+on smooth vectors by the conformal translation law used in
+Lemma~\ref{scan:packet}. The left side is defined for all
+finite-energy local $h$ and all $g$ in $I$. In fact
+\[
+ s_P(T_th)\le (R/2)M(h),\qquad
+ s_P(T_tg)\le C_{I,R}M(g).
+\]
+For the second bound write both translated Cauchy data as
+$\Pi$ applied to potentials, dividing their Fourier transforms
+by $|p|^4$ on the band. Cut each potential off smoothly
+outside a fixed larger ball, keeping it unchanged near the
+closed parent ball, then apply $\Pi$. The potentials have all
+fixed Sobolev norms bounded by constants times $\sqrt{\epsilon M(g)}$
+since the band avoids zero. Finite propagation and the
+enclosing-ball estimate give the claim. Approximating $h$
+as in Lemma~\ref{scan:packet} proves \eqref{band:translate}
+for finite energy by Cauchy--Schwarz in $S$, allowing a
+slight enlargement of the support. Evaluation at $0,\pm d$
+gives
+\[
+ |B_j(g,h)|\le C_{I,R}d^{-j}\sqrt{M(g)M(h)} .
+\]
+
+Let $D$ be the derivative of $T_t$ at zero on real data.
+In \eqref{band:translate} replace $g$ by $T_{-t}g$.
+Differentiate $m$ times at zero for $h$ with $m$ spatial
+derivatives of finite energy. The left side is $S(g,D^m h)$
+after differentiation. For $m\ge2$ write
+$b_{j,l}=B_j((-D)^l g,h)$. The right side becomes
+\[
+ b_{0,m}+m b_{1,m-1}+m(m-1)b_{2,m-2}.
+\]
+Omit terms with a negative index for $m=0,1$.
+The coefficients sum to $1+m^2$ for $m\ge1$.
+Using $M(D^l g)\le\omega_+^{2l}M(g)$ and absorbing
+$\max(1,\omega_+^{-2})$ into the constant gives
+\begin{equation}\label{band:detect}
+ |S(g,D^m h)|\le C_{I,R}(1+m)^2d^{-2}\omega_+^m
+                           \sqrt{M(g)M(h)} .
+\end{equation}
+These differentiations use convergence in energy on the
+band and on a fixed interior ball, respectively.
+
+\lead{A local packet with many vanishing moments.}
+Take $d=k^{-1/4}$, $a=R-3d$ and $m=\lfloor(R-4d)k\rfloor$.
+Write $h_k=\Pi X_k$ for the initial metric of $f_k$ in
+\eqref{scan:seed}. In coordinates $(y_\perp,z)$ with
+$z=v\cdot y$, one can change $X_k$ by $O(k^{-\infty})$
+in $H^5$ to a potential $X_k^*$ supported in
+$|z|\le a$, $|y_\perp|\le\delta$, such that
+\begin{equation}\label{band:moments}
+ \int z^j X_k^*(y_\perp,z)\,dz=0,\qquad 0\le j<m .
+\end{equation}
+
+Indeed set $z=a\cos\theta$ and take the cosine series of
+$X_k(y_\perp,a\cos\theta)/\sin^{13}\theta$ on $[0,\pi]$.
+Remove the modes through $m+13$, multiply back by
+$\sin^{13}\theta$ and extend by zero. The moments vanish
+since the extra sine from the Jacobian makes the test
+$\cos^j\theta\sin^{14}\theta$, a polynomial of degree
+$j+14\le m+13$ in $\cos\theta$. In particular the last
+removed mode matters for $j=m-1$.
+On the support of the initial bump, $|\cos\theta|\le\delta/a$.
+For any removed index $l$, the phases
+$\pm ka\cos\theta\pm l\theta$ have derivative of magnitude
+at least $kd/2$ for large $k$. Indeed
+$ka\sin\theta-l\ge kd-13-O(k\delta^2/a)$.
+Each integration by parts
+gains at least a factor $O(k^{-1/4})$. Indeed each derivative
+of the envelope costs $O(\sqrt k)$, and the $i$th derivative
+of the reciprocal phase derivative is $O_i((kd)^{-1}d^{-i})$.
+Thus every removed coefficient, also after fixed transverse
+derivatives, is $O(k^{-\infty})$ uniformly in $l$. Derivatives
+of the cosine polynomials in $z$ cost only powers of $k$ by
+Markov's inequality. The factor $(1-z^2/a^2)^{13/2}$ allows
+zero extension in $H^5$.
+
+Let $f_k^*$ have metric $\Pi X_k^*$ and zero velocity.
+The support cylinder lies in the ball of radius $R-2d$.
+Thus $s_P(f_k^*-f_k)=O(k^{-\infty})$. By
+\eqref{band:moments} we can write $f_k^*=D^m b_k$ for
+transverse traceless data with the same support bound.
+Integrate the potential $m$ times from the left in $z$,
+adjusting the sign of $D$, and then apply $\Pi$.
+For $z>a$ the convolution kernel $(z-y)^{m-1}/(m-1)!$
+is a polynomial in $y$ on the whole support, so the
+moments kill the primitive there. Compute derivatives
+on the full line before restricting to $[-a,a]$. They
+commute with this one-sided convolution in distributions,
+so the primitive of each component of $\nabla\Pi X_k^*$
+has the same support. On that interval the kernel is
+needed only at arguments in $[0,2a]$. Its $L^1$ norm
+there is $(2a)^m/m!$. Young's inequality thus gives
+\[
+ \sqrt{M(b_k)}\le \frac{(2a)^m}{m!}\sqrt{M(f_k^*)}.
+\]
+All intermediate derivatives have finite energy by the
+same argument with fewer integrations. Now \eqref{band:detect}
+gives
+\begin{equation}\label{band:lower}
+ |S(g,f_k^*)|\le C_{I,R} k^3\,
+              \frac{(2a\omega_+)^m}{m!}\sqrt{M(g)} .
+\end{equation}
+Since $m=Rk+O(k^{3/4})$, $\log(m!)=Rk\log k+O(k)$.
+Call the coefficient of $\sqrt{M(g)}$ in \eqref{band:lower}
+$A_k$. Completing the square with $r_k=f_k-f_k^*$ gives
+\begin{equation}\label{band:finite}
+ D_k(L)\ge1-\frac{s_P(r_k)+2A_k\sqrt{L M(f_k)}}{s_P(f_k)} .
+\end{equation}
+Indeed $s_P(g)-2S(g,r_k)\ge-s_P(r_k)$. At $L_-$ the
+second numerator term is exponentially small for sufficiently
+large $C$. Since $s_P(f_k)\to R/2$ and $D_k\le1$, this
+proves the first half of \eqref{band:transition}.
+
+\lead{Synthesis on a slightly larger ball.}
+Set $R'=R+d$, $\gamma=d$. Approximate $e^{iqu}$ for
+$|u|\le R'$ and $0\le q\le(1+\gamma)k$ using frequencies
+in $I$. Set $N=\lceil(1+\gamma)^2 R'k\rceil$. For each
+fixed derivative order $j$, the Chebyshev truncation
+$P_{q,N}$ on this interval has $C^j$ error $O(k^{-\infty})$.
+Indeed shifting the Fourier contour for $e^{iqR'\cos\theta}$
+by distance $\alpha=\sqrt\gamma$ bounds the coefficient at
+index $l$ by $2\exp(qR'\sinh\alpha-l\alpha)$. For large $k$,
+$\sinh\alpha\le(1+\gamma/2)\alpha$. The tail starts with
+an exponential $e^{-c k\gamma^{3/2}}$ and the powers $l^{2j}$
+from differentiation cost only polynomial factors in the sum.
+The monomial coefficients of $P_{q,N}$ are bounded by $C_R^N$
+by the Chebyshev recurrence, uniformly for these $R'$.
+
+Choose a nonnegative smooth weight $w$ compactly supported
+in $I$, positive on a closed subinterval of nonzero length.
+There is a smooth density $a_q$ supported in the
+band, with
+\begin{equation}\label{band:match}
+\begin{aligned}
+ \int \mu^j a_q(\mu)\,d\mu
+       &= i^{-j}j!\,[u^j]P_{q,N},\quad 0\le j\le2N,\\
+ \|a_q\|_1+\|a_q\|_2&\le C^N N! .
+\end{aligned}
+\end{equation}
+The moments above $N$ are zero. To see the bound, a
+polynomial of degree at most $2N$ and unit $L^2(w\,d\mu)$
+norm has coefficients of size at most $C^N$. Expand on the
+positive subinterval in normalized Legendre polynomials.
+The expansion coefficients are bounded by Cauchy--Schwarz,
+and the three-term recurrence and affine rescaling give the
+exponential coefficient bound. Consequently the prescribed
+moment functional has norm at most $C^N N!$. Take its Riesz
+representative in this polynomial space and multiply by $w$.
+The moments are real because $P_{q,N}(-u)=\overline{P_{q,N}(u)}$.
+The construction is linear in the prescribed moments, hence
+measurable in $q$.
+
+Taylor expansion now reproduces $P_{q,N}$ exactly through
+order $2N$. For every fixed $j$, the remaining $C^j$ error in
+$\int e^{i\mu u}a_q(\mu)\,d\mu$ is at most
+$C_j^N N!/(2N+1-j)!$. Imposing the extra zero moments is
+what makes this error small despite the large coefficient
+norm.
+
+\lead{Maintaining the constraints.}
+Apply the construction to the tensor potential $X_k$
+inside \eqref{scan:seed}, including its prefactor, so
+$h_k=\Pi X_k$. Discard frequencies of magnitude above
+$(1+\gamma)k$. Their distance to the carriers in units of
+$\sqrt k$ is at least $k^{1/4}$, so Schwartz decay gives a
+rapidly decreasing error with every fixed derivative.
+In the remaining Fourier integral write
+$p=q\theta$, $\theta\in S^2$, and replace each
+$e^{iq\theta\cdot y}$ by the integral above with
+$u=\theta\cdot y$. Call the result $Y_k$. The real density
+preserves the reality condition. The field with initial data
+$h_g=\Pi Y_k$, $\dot h_g=0$ lies in $I$ and satisfies the
+constraints exactly. On the ball of radius $R'$ the error
+$Y_k-X_k$ tends to zero faster than any power in each fixed
+smooth norm. Globally,
+\begin{equation}\label{band:upper}
+                      M(g)\le k^C (C^N N!)^2 .
+\end{equation}
+Indeed the new Fourier transform in polar coordinates is
+\[
+ \widehat Y_k(\mu\theta)=\mu^{-2}
+ \int_0^{(1+\gamma)k} a_q(\mu)\widehat X_k(q\theta)q^2\,dq .
+\]
+Cauchy--Schwarz, Plancherel and
+\eqref{band:match} suffice, since $\mu$ stays away from zero,
+$\Pi$ is bounded on this band and $\|X_k\|_2$ grows at most
+polynomially.
+
+Choose a smooth cutoff $\zeta$ equal to one near the closed
+parent ball and supported strictly inside $R'$, with derivatives
+of each order $j$ bounded by $C_j d^{-j}$. The compact
+initial difference
+\[
+        h_{\rm err}=\Pi[\zeta(Y_k-X_k)],\qquad
+        \dot h_{\rm err}=0
+\]
+represents $g-f_k$ throughout $P$ by finite propagation.
+Its energy and one-particle norm are rapidly decreasing.
+By monotonicity and the enclosing-ball calculation in
+Lemma~\ref{scan:packet},
+$s_P(g-f_k)\le R'M(h_{\rm err})/2$.
+The two displacements of the difference coincide on the
+local Weyl algebra. In particular $f_k+f_{\rm err}$ is an
+admissible representative in \eqref{energy:budget}.
+The square root of the local coherent entropy is a seminorm
+by the coherent-state entropy formula
+\cite[Theorem~2.13]{BCD}. Consequently the parent entropy
+converges to that of the simulated packet.
+
+The local quadratic area calculation in
+Section~\ref{sec:packets} is continuous in the smooth data on
+the scan. Its bulk and rim terms are quadratic in the field
+and its first derivatives after integration by parts. The
+two linear boundary equations have the bounded inverses
+given there. Thus changing a polynomially growing packet by
+a rapidly decreasing smooth error changes all these
+coefficients by a rapidly decreasing amount. This proves
+\eqref{band:local} by \eqref{energy:carrier} and
+\eqref{energy:shape}, without the full comparison
+\eqref{eq:given}. Since $N=Rk+O(k^{3/4})$, the logarithm
+of the upper bound in \eqref{band:upper} is
+$2Rk\log k+O(k)$. Enlarging $C$ in $L_\pm$ gives the
+second half of \eqref{band:transition}. The two budgets
+bracket the infimum in \eqref{band:inf} for large $k$,
+also for the other tolerances stated.
+\end{proof}
+
+\lead{An interpolation example.}
+On the line consider
+$F_n(u)=\int_1^2 a_n(\mu)e^{i\mu u}d\mu$. Require that
+$F_n$ agree with $e^{3iu}$ at zero through derivative
+order $n$. The least squared norm of the density is
+\begin{equation}\label{band:toy}
+ \|a_n\|_2^2=\sum_{m=0}^n(2m+1)P_m(3)^2 ,
+\end{equation}
+where $P_m$ here is a Legendre polynomial. Indeed the
+moments represent evaluation of every polynomial of degree
+at most $n$ at $\mu=3$. Projecting onto the orthonormal
+basis $\sqrt{2m+1}P_m(2\mu-3)$ gives the minimum.
+The values are $873$, $956025$ and $1236971150289$ for
+$n=2,4,8$. Figure~\ref{fig:band} shows both the accuracy
+and the norm. This diagnostic uses a different constraint
+and norm from \eqref{band:inf}.
+\input{interpolation}
+
+\lead{Which scale diverges?}
+The incident mean energy per quantum now stays between
+$\hbar\omega_-$ and $\hbar\omega_+$ in the units of the scan.
+The ratio of total energy to parent entropy grows instead.
+If every band superposition must be calibrated, the sequence
+in \eqref{band:local} recovers Theorem~\ref{scan:main} at
+$R=20$. At fixed global energy per unit local entropy this
+sequence is unavailable.

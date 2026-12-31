@@ -1,0 +1,180 @@
+\section{What the bounds distinguish}\label{sec:discussion}
+
+Two areas with identical vacuum statistics at each cut
+can behave differently under changes of the cut.
+For nested diamonds the commutator slope in
+\eqref{micro:slope} controls the energy carried by the
+centered vacuum vector. A vanishing slope forces a
+translation-invariant response. A finite, positive slope
+allows the exponential order \eqref{micro:rate} in the
+explicit scalar model.
+
+For the linear boundary graviton response the optimal slope
+at resolution $d$ and relative error $e$ is
+$\pi c(1-e)^2/(3d)$, as an infimum over radial densities
+and bounded readouts. The first variation uses the stress
+term of the vacuum interval modular Hamiltonian. For strictly
+nested measuring diamonds the entire signal in
+\eqref{ads:cross} comes from interlacing pairs within the
+averages, with the bracket of Kaplan and Marolf~\cite{KM}.
+No sharp nested pair contributes.
+
+Theorem~\ref{curve:main} asks the same bounded observable
+to match a second derivative that every linear stress
+smearing inside the diamond misses. For one fixed pulse
+or a fixed finite set of its translates the additional
+cost stays finite and positive as the width shrinks.
+Theorem~\ref{all:main} gives a different answer for all
+exterior pulses in both chiralities. At vanishing error
+the second response adds $\pi\sigma(c)/(3d)$ to the
+optimal slope, with $\sigma(c)\to1$. At fixed positive
+error one may still use a broader profile for the second
+response. Equation~\eqref{all:limits} quantifies the
+difference. On the classical phase space,
+Proposition~\ref{br:main} recovers finite changes of length
+from two families of averaged Poisson brackets.
+
+In the quantum problem the price of all derivatives is
+$\pi c^2/[3d(c-1)]$ for $c>1$. The same price suffices
+for convergence on smooth families of finite deformations.
+Theorem~\ref{orb:main} constructs a local observable with
+that full mean. Its action on the orbit is unique among
+calibrated limits. Even the derivative tests force the
+norms of centered approximants to diverge.
+At $c=1$ the observable still exists, but its vacuum vector
+has infinite translation energy. Even its variance changes
+order with resolution, from a logarithm for the second
+tests to a squared logarithm for the full orbit. A flat
+profile is optimal for the slope. The variance at the next
+order selects the arcsine law across the band. We have
+fixed the mean length law in the stress vacuum sector.
+A geometric thermal state agrees locally with one of
+these deformations. Corollary~\ref{orb:kms} therefore
+gives the same mean as the classical rotating black hole
+formula on the line. Uniqueness of the self-adjoint
+extension and an interpretation on general states remain
+open.
+
+For the two assignments in Theorem~\ref{code:main},
+exact recovery at each cut separately does not determine
+inclusion across cuts. For the assignment that tracks the
+wave, detecting a fixed fraction of the projection gap at
+small separation $|s|$ costs energy of order $b/s^2$ at
+fixed smearing width $b$. Even allowing other encodings,
+an inner readout and a readout on the outer complement
+cannot both have uniformly small probability error in
+this regime by Corollary~\ref{joint:main}. Resolving
+all sectors at once costs more. Without an energy cap
+the optimal worst-case error approaches $1/2$ as the
+number of labels grows and the cuts approach through
+nonzero separations. This holds both for individual
+probabilities and for total variation. The energy
+used to test inclusion, the incident wave energy and the
+entropy discarded by the radiation channel are separate
+resources.
+
+\lead{Testing a microscopic model.}
+First check whether nested areas commute on a common space
+of states. If they do, \eqref{micro:floor} applies under the
+stated continuity and vacuum hypotheses without estimating
+the loss. Otherwise specify the incident waves, area range
+and readout. Use \eqref{energy:budget} for one wave,
+\eqref{scan:exponential} for the packet sequence or
+Corollary~\ref{finite:nat} for one finite pair.
+Theorem~\ref{scan:grid} treats arrays without translation
+covariance.
+
+\lead{Which waves are available?}
+A fixed frequency band permits simulation of the prescribed
+local packet. The logarithm of the required global energy
+ratio is $2Rk\log k+O(k)$ even for fixed fractional error.
+Below the lower budget in \eqref{band:transition} the gain
+over vacuum is smaller than every inverse power. Also
+bounding global energy per unit local entropy permits
+zero loss under \eqref{eq:given}. The transverse
+trace-free projection cancels the curvature factor.
+Summing the variances with their energy weights gives
+a sufficient range of order $L_\eta^4$. On classes
+with interior the necessary range grows at least
+linearly in $L_\eta$. Closing this gap remains open.
+
+\lead{Limits.}
+The fourth-order tests take the amplitude limit first.
+Finite cost on each wave
+need not bound $J$. Minimum packet width, state-dependent
+area or nonuniform spectral tails can invalidate the scan.
+An experimental exclusion would need resource and error
+estimates at the physical cutoff. Matching only an area
+profile could cost less than simulating the wave in
+Theorem~\ref{band:main}. The constructions leave the
+full quantum dynamics of geometric area and the entropy prescription
+in \eqref{mix:cubic} open.
+
+\lead{Appendices.}
+Appendices~\ref{app:information} and \ref{app:time} treat
+nested regions, \ref{app:fields} register models,
+\ref{app:radius} radial optima and \ref{app:branch}
+fourth-order entropy. Appendix~\ref{app:packet} proves
+the uniform finite-frequency estimates.
+Appendix~\ref{app:pulses} computes the two-stress
+contribution to the slope and the single-pulse examples.
+Appendix~\ref{app:orbit} gives the current construction,
+the sum over all weights and the variance kernels.
+Lemma~\ref{orb:compression} fixes the current norm.
+Corollary~\ref{orb:dual} identifies the vacuum dual net
+on the line and supplies its conformal action.
+Corollary~\ref{orb:kms} evaluates the thermal mean.
+Appendix~\ref{app:many} proves the joint limit for
+the two complete sector measurements.
+
+\lead{Formal verification.}
+Lean 4 checks the variational and Hilbert space reductions,
+the parent and local norm estimates from their stated inputs,
+packet moments, the surface correction, the finite tests and
+the exponential implication of \eqref{energy:single}.
+For nested cuts it checks the energy bound. For geodesics
+it checks the radial norm, the crossing kernel, the
+optima given the Hilbert space inputs, the series for
+the second response and the reconstruction
+estimates given the classical bracket and smoothness bounds.
+For the full orbit it verifies the endpoint derivative.
+For Lemma~\ref{orb:compression} it constructs the
+bosonic occupation space, the positive-momentum packets
+and the real smeared field. On a dense domain of finite
+energy it computes both ordered products on the vacuum
+and verifies their commutator. Given the affine action,
+its second-quantized energy, bounded Weyl implementation,
+half-line data and one stress derivative, it proves
+the field estimate, smooth-domain invariance, the scalar
+commutator and the projection identity. It then proves
+cyclicity by creation words. With the current net
+generation, duality and additivity inputs it identifies
+the interval dual in Corollary~\ref{orb:dual}. The
+repository maps these inputs to the argument in
+Appendix~\ref{app:orbit}. Lean sums
+the energy from the component norms, checks the tail
+estimates and constructs a self-adjoint extension from
+the Cayley, reflection and projection comparison data.
+It establishes uniqueness on the orbit and divergence
+of the norms given dense probes and unbounded target
+means. It checks the variance coefficients
+from the kernel estimates, the finite harmonic sum, the
+control of the cosine moments and the Gram coefficient
+limit given the sector expansion.
+The proofs also cover code compression, the
+distance from mode overlaps, the universal binary construction,
+the finite trace witness for complete readouts, the
+thermal chord formula, the weighted range bound from
+the local estimates, moment cancellation and the
+transition from factorial bounds. Field theory recovery,
+conformal flow, the gravitational and stress tensor calculations,
+the simultaneous realization of the net and energy
+inputs, the free stress decomposition, the transformation
+law \eqref{orb:affine}, the conformal and split
+consequences, localization and
+strong convergence of the approximants, the construction
+of the deficiency spaces and projection comparison,
+integral transforms and the full band construction rely on
+written arguments. The repository
+lists the scope for each result and gives independent checks
+of both tables, the geodesic response and the packet geometry.

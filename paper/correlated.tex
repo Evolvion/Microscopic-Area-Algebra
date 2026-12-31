@@ -1,0 +1,202 @@
+\subsection{Can correlations remove the cost?}\label{sec:correlated}
+
+The charge of an inner region need not be the covariance projection
+of an outer charge. For a correlated classical reference its negative
+log probability changes by a conditional surprisal on adding a new
+coordinate, and the conditional mean of that increment can depend on
+the old coordinates. We allow this freedom and now control
+$V_{\max}=\max_i\operatorname{Var}_\theta B_i$ over the whole chain.
+This agrees with $V$ for orthogonal increments.
+
+Write $C_{ij}=\sum_{k\le i}A_{jk}$ for the cumulative responses,
+with $A$ as in \eqref{eq:row}. Define the real Hilbert space
+factorization norm
+\begin{equation}\label{eq:gamma}
+ \gamma_2(C)=\inf_{C_{ij}=\langle b_i,u_j\rangle}
+     \left(\max_i\|b_i\|\right)\left(\max_j\|u_j\|\right).
+\end{equation}
+Only the span of the $b_i$ is needed. The triangular matrix $C$
+has positive diagonal, so this span has dimension $n$.
+One can normalize one maximum to one and take limits of bounded
+factorizations in $\mathbb R^n$. Thus the minimum is attained.
+
+\begin{theorem}[Correlated charges]\label{th:correlated}
+For the same targets on a finite chain, the infimum of
+\[
+ V_{\max}\sup_{s_n>0}\frac{2Q(x)}{s_n(x)^2}
+\]
+over all systems satisfying \eqref{eq:shifts} is $\gamma_2(C)^2$.
+The infimum is unchanged if each $B_i$ is required to be the centered
+negative logarithm of the marginal of one faithful finite classical
+reference on a nested family. In this realization all the $B_i$
+can simultaneously be made arbitrarily small in operator norm.
+\end{theorem}
+
+\begin{proof}
+\textbf{Lower bound, including quantum charges.}
+Put $J=\sup 2Q/s_n^2$ and assume $J<\infty$.
+Apply \eqref{eq:var} to arbitrary linear combinations of the $B_i$
+and optimize over one overall multiplier. For any real $\alpha_i$,
+\begin{equation}\label{eq:lin}
+ \left|\sum_i\alpha_i s_i(x)/s_n(x)\right|
+ \le \sqrt J\,\left\|\sum_i\alpha_i B_i\right\|_0 .
+\end{equation}
+Pass to each annular limit from Appendix~\ref{sec:matrix}.
+This defines a bounded linear functional of norm at most $\sqrt J$
+on the span of the charge vectors for each column of $C$.
+The Riesz representatives give $u_j$ in \eqref{eq:gamma} with
+$b_i=B_i$. No measurement of incompatible charges together was used.
+
+\lead{Upper bound with actual marginal logarithms.}
+Choose a minimizing factorization and scale the rows by a common
+positive number, with inverse scaling on the columns. By orthogonal
+coordinates adapted to the increasing row spans, the matrix $B$
+of rows $b_i^{\top}$ is lower triangular and invertible.
+Each normalized response $s(x)/s_n(x)$ is a convex combination
+of columns of $C$, so
+\begin{equation}\label{eq:coefficient}
+  \|B^{-1}s(x)\|\le s_n(x)\max_j\|u_j\|.
+\end{equation}
+
+Take independent fair signs $Z_1,\ldots,Z_n$. At step $i$ attach
+a label chosen uniformly from $1,\ldots,m_i(Z_1,\ldots,Z_i)$,
+conditionally independently of earlier labels given the signs.
+With $b_0=0$ choose
+\[
+ m_i(Z)=\left\lceil
+     \exp\{L+(b_i-b_{i-1})\cdot Z\}\right\rceil .
+\]
+Define the sample space by these allowed histories, so the reference
+is faithful on it. Observations up to step $i$ form nested classical
+algebras. The probability of a given history through $i$ is exactly
+$2^{-i}\prod_{k\le i}m_k^{-1}$. On centering its negative logarithm,
+the constants disappear and the linear terms telescope, giving
+\[
+   B_i(Z)=b_i\cdot Z+O_{n,B}(e^{-L})
+\]
+uniformly on the histories. Let $\widetilde B_{ik}=\mathbb E_0[B_i Z_k]$.
+This triangular matrix converges to $B$ and is invertible for large $L$.
+
+Use the density relative to the reference
+\begin{equation}\label{eq:tilt}
+ 1-\lambda^2\,Z\cdot\widetilde B^{-1}s(x).
+\end{equation}
+It is positive for sufficiently small amplitude, has mass one,
+and changes all the means by exactly $-\lambda^2 s_i(x)$.
+Expanding the relative entropy gives
+$2Q(x)=\|\widetilde B^{-1}s(x)\|^2$. The convergence of the inverse
+is uniform on the compact convex hull of normalized responses.
+Also $\operatorname{Var}_\theta B_i\to\|b_i\|^2$.
+Now use \eqref{eq:coefficient} and let $L$ tend to infinity.
+Scaling the original rows down before taking that limit makes every
+centered logarithm small. The dimension of the classical system and
+the uncentered entropies are not bounded in this construction.
+\end{proof}
+
+For a finite radiation system as in Appendix~\ref{sec:model}, the
+product with this reservoir retains the maximum \eqref{eq:max}
+in each region. Indeed $K_i+B_i$ is again the marginal negative
+logarithm up to a constant. The same positive area construction
+works for $\|B_i\|<w_i$. In the radial problem the theorem concerns
+the reservoir and the prescribed costs, including when those costs
+come from a continuum field. It supplies no density matrix for a
+type III algebra.
+\subsubsection{How many radial scales are resolved?}
+
+Let $M$ be the number of occupied bins of the depths $y_i$,
+using $(2^{-l-1},2^{-l}]$, $l=0,1,\ldots$. The logarithmic norm and its leading constant for the
+triangular prefix matrix are known~\cite{Mathias,MNT,HKUU}.
+The point here is to identify the relevant size for arbitrary
+radii and control the difference from a prefix matrix.
+
+\begin{theorem}[Number of occupied scales]\label{th:scales}
+With absolute constants uniform over the placement of all radii,
+\begin{equation}\label{eq:many}
+ \gamma_2(C)=\frac{\log M}{\pi}+O(1).
+\end{equation}
+In particular the square root of the optimal product grows as
+$\log\log n/\pi+O(1)$ for the uniform grid. Even without
+orthogonality of the charges, arbitrarily many occupied scales
+preclude a common bound on both resources.
+\end{theorem}
+
+\begin{proof}
+\textbf{Lower bound.}
+Choose one index per occupied bin in increasing order and restrict
+to the corresponding rows and columns. For this $M$ by $M$ matrix
+$C'$ we have $C'_{ij}=0$ above the diagonal. For $i>j$,
+\[
+ C'_{ij}\ge 1-2^{1-(i-j)} .
+\]
+To check this, for original indices $k\ge l$ put $t=R_{l-1}$.
+Factoring the lapse gives
+\[
+ \frac{N_{R_k}(t)}{N_R(t)}
+ =\left(1-\frac{y_{k+1}}{y_l}\right)
+   \frac{1+t/R_k}{1+t/R}\ge 1-\frac{y_{k+1}}{y_l}.
+\]
+The bin separation now gives the displayed estimate.
+
+Use $H_{ij}=1/(i-j)$ off the diagonal and $H_{ii}=0$.
+Its operator norm is at most $\pi$ since it is a compression of
+the Fourier multiplier $i_{\rm c}(\pi-\theta)$ on $0<\theta<2\pi$,
+where $i_{\rm c}^2=-1$. The Fourier coefficients follow by one
+integration by parts. Applying this bound componentwise to
+\eqref{eq:gamma} and using Cauchy--Schwarz,
+\begin{align*}
+ \pi M\gamma_2(C)&\ge\sum_{ij}H_{ij}C'_{ij}\\
+ &\ge \sum_{d=1}^{M-1}\frac{(M-d)(1-2^{1-d})}{d}\\
+ &=M\log M-O(M).
+\end{align*}
+
+\lead{Upper bound.}
+Split each cumulative sum into its completed bins and its partial
+sum within the current bin. We use the classical square root of
+the prefix matrix~\cite{FHU,HKUU}. For $k\ge0$ put
+$c_k=4^{-k}\binom{2k}{k}$. The lower triangular matrix with
+entries $c_{i-j}$ squares to the inclusive prefix matrix by the
+power series of $(1-z)^{-1/2}$. Its row and column squared norms
+are at most
+\[
+  L_M=\sum_{k=0}^{M-1}c_k^2=\frac{\log M}{\pi}+O(1)
+\]
+by Stirling's formula. For each column $j$ of $C$, group the
+probability masses $A_{ji}$ by bin. Apply the first copy of the
+triangular factor to this probability vector. Its image has norm
+at most $\sqrt{L_M}$ by convexity. A row of the second factor
+for the previous occupied bin, or zero in the first bin, recovers the
+mass of all completed bins.
+
+For the remaining partial sum give index $i$ weight
+$w_i=2^{l}h_i$ in bin $l$, with $h_i=y_i-y_{i+1}$. These weights
+sum to at most one in each bin. In a separate Euclidean space use
+row entries $\sqrt{w_i}$ on the current bin up to the query index,
+zero elsewhere. Use column entries $A_{ji}/\sqrt{w_i}$ for all
+$i$. For $i\ge j$ one has $A_{ji}\le 2h_i/y_j$ by
+\eqref{eq:density}, and $2^l y_j\ge2^l y_i>1/2$.
+Thus $A_{ji}/w_i\le4$ and the squared column norm is at most
+$4\sum_i A_{ji}=4$. The squared row norm is at most one.
+Multiply these partial-sum rows by $\sqrt2$ and divide the
+corresponding columns by $\sqrt2$. Taking direct sums proves
+$\gamma_2(C)\le L_M+2$.
+\end{proof}
+
+\begin{example}[Two radii]\label{ex:two}
+With $a=R_1/R$ the rows of $C$ are $(a,0)$ and $(1,1)$.
+For independent layers the minimax solution is $p_1=a/2$,
+$K=1/(1-a/2)$, by equating the two costs in \eqref{eq:duality}.
+For correlated charges,
+\[
+ \gamma_2(C)^2=1/(1-a^2/4).
+\]
+To see this, normalize the maximum column norm to one. Append
+orthogonal components to make both columns unit, extending the
+rows by zeros. If the columns make angle $2\theta$, their sum
+requires the second row to have norm at least $1/\cos\theta$.
+The first row must be orthogonal to the second column, so its
+norm is at least $a/\sin(2\theta)$. Both minima are attained
+for a fixed angle by projection. The larger is minimized at
+$\sin\theta=a/2$. In particular $a=1/2$ gives $4/3$ versus
+$16/15$. The correlated value is an infimum for the finite
+logarithmic realization.
+\end{example}

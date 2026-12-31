@@ -1,0 +1,213 @@
+\section{One readout for all area levels}\label{app:many}
+
+Replace the binary question of Corollary~\ref{joint:main}
+by a request for the entire area distribution. At each
+cut of Theorem~\ref{code:main} resolve oscillator levels
+$0,\ldots,m-2$ and merge the rest into outcome $m-1$,
+$m\ge2$. Call the projectors $E_{D,j}$, so $E_{D,0}=E_d$
+in \eqref{micro:projector}. For any $0\le S_0<\cdots<S_{m-1}$ set
+\[
+ A_D=\sum_{j=0}^{m-1} S_j E_{D,j},\qquad
+ \mathcal L_D=\mathcal N_D\cap\{A_D\}' .
+\]
+
+For the two cuts estimate both distributions by the
+marginals of one joint measurement $G_{ij}$. By the
+product and isometry arguments of Corollary~\ref{joint:main}
+this is equivalent to allowing arbitrary encodings with
+commuting readouts. For true and estimated distributions
+$p,q$ use the errors $\max_j |p_j-q_j|$ and
+$\tfrac12\sum_j|p_j-q_j|$. Let $\varepsilon_m(s),\tau_m(s)$
+respectively be the infima over joint measurements of the
+worst error over both cuts and all normal logical states,
+without an energy cap.
+
+\begin{theorem}[Simultaneous sector readout]\label{joint:many}
+For each spectrum one encoding gives exact complementary
+recovery of $\mathcal L_D$ and $\mathcal L_D'$ at each
+cut separately, with mean conditional auxiliary entropy
+$\rho(A_D)$ in every normal state $\rho$. For the pair,
+\begin{equation}\label{many:limit}
+ \varepsilon_m(s),\ \tau_m(s)\ \longrightarrow\ \tfrac12
+ \quad (m\to\infty,\ s\to0,\ s\ne0).
+\end{equation}
+There is no restriction on the relative rates.
+\end{theorem}
+
+\begin{proof}
+\lead{Encoding.}
+Give each of two registers mutually orthogonal blocks of
+dimensions $\lceil e^{S_j}\rceil$. In the matching
+pair of blocks choose a bipartite unit vector of entropy
+$S_j$. This is possible by continuity along Schmidt
+probabilities from a point mass to the uniform law.
+As in Theorem~\ref{code:main}, append a fixed product
+state and conjugate the two tensor algebras by a unitary
+mapping this state to the chosen vector in each sector.
+Orthogonality on either register removes the cross terms
+in \eqref{code:compression}. Left compression gives the
+diagonal blocks in $\mathcal N_D$ and every element of
+$\mathcal L_D$ lifts directly. Each $E_{D,j}$ has full
+central support since it is a nonzero projection in a
+unital oscillator factor. Thus on the right every element
+of $\mathcal N_D'\vee\{E_{D,j}\}_j=\mathcal L_D'$ has
+the unique form $\sum_j E_{D,j}Y_j$ with
+$Y_j\in\mathcal N_D'$. Lift $Y_j$ on the entire right
+block $j$ before conjugation. This gives the two recoveries.
+The conditional entropy averages to $\sum_j S_j\rho(E_{D,j})$.
+
+\lead{A fixed displacement.}
+In the two-mode representation of Theorem~\ref{code:main}
+set both projection centers to zero by a common Weyl
+translation. This is possible for every $0<c<1$, where
+$c=c(s)$ is the mode overlap. Write $a,b_2$ for the
+annihilators of the outer mode and its orthogonal partner.
+Fix $z>0$. Displacing the second mode by
+$-z/\sqrt{1-c^2}$ preserves the outer test and takes
+the inner annihilator to $ca+\sqrt{1-c^2}\,b_2-z$.
+This displacement can grow because the error is uniform
+over all states.
+
+Let $e_j$ be the first-mode number basis, $N=a^*a$,
+$W(z)=\exp(za^*-\bar z a)$ and $f_j=W(z)e_j$. Thus
+$(a-z)^*(a-z)f_j=jf_j$. The number distribution
+$p_{kj}=|\langle e_k,f_j\rangle|^2$ has mean $j+z^2$ and
+variance $z^2(2j+1)$ since
+$W(z)^*NW(z)=N+z(a+a^*)+z^2$.
+It is symmetric in $k,j$ because conjugating $W(z)$ by
+number parity gives $W(z)^*$.
+
+\lead{Two families in a common space.}
+Fix an integer $1\le R<m$. Compress to the second-mode
+vacuum, a fixed unit multiplicity vector and the first $R$
+levels of the outer mode. Let $P$ denote the last projection.
+For $j<R$ put
+\[
+ t_j=\|Pf_j\|^2=\sum_{k<R}p_{kj},\qquad
+ h_j=\sum_{k<R}c^k p_{kj}.
+\]
+The outer test succeeds with certainty on $e_j$. On the
+unnormalized vector $Pf_j$ the inner test gives weight
+at least $h_j^2$ to $j$. Indeed its range before
+compression contains the rotation of $f_j\otimes e_0$.
+The vacuum matrix element of the rotation in the second
+mode is $c^N$ by conservation of occupation and the
+binomial expansion. Hence the overlap with
+$Pf_j\otimes e_0$ is $h_j$. By $1-c^k\le k(1-c)$,
+\[
+ 0\le t_j-h_j\le d_j(1-c),\qquad d_j=\sum_{k<R}k p_{kj}.
+\]
+The truncated moment $d_j$ is at most $j+z^2$. Keeping
+only the retained levels reduces the slope below.
+
+\lead{Weighting the two tests.}
+Take any $r_j\ge\max_{k<R}\sqrt{p_{kj}}$ and put
+$w_j=1/(1+r_j)$. For $i,j<R$ we have
+\[
+ w_i|e_i\rangle\langle e_i|+w_j|f_j\rangle\langle f_j|\le I .
+\]
+Indeed the two-vector Gram matrix is bounded by the
+identity since
+$w_i w_j p_{ij}\le (1-w_i)(1-w_j)$ by symmetry.
+This estimate persists under compression by $P$.
+
+Let $M_i,F_j$ be the marginals of the compressed joint
+effects. If the single-probability error is at most $e$,
+then for $j<R$
+\[
+\begin{aligned}
+ \langle e_j,M_j e_j\rangle&\ge1-e,\\
+ \langle Pf_j,F_j Pf_j\rangle&\ge h_j^2-e t_j .
+\end{aligned}
+\]
+Multiply both inequalities by $w_j$ and sum. Each joint
+effect pairs with the compressed sum of two weighted
+projections, omitting a term when its label is at least
+$R$. The trace of the sum of the effects is $R$. Thus
+\begin{equation}\label{many:trace}
+ \sum_{j<R} w_j\big[1+h_j^2-e(1+t_j)\big]\le R .
+\end{equation}
+The left side is continuous in $e$, so the bound holds
+at the infimum. Using $h_j^2\ge t_j^2-2t_jd_j(1-c)$ gives
+\begin{equation}\label{many:finite}
+\begin{aligned}
+ \varepsilon_m(s)&\ge a_R-b_R(1-c),\\
+ D_R&=\sum_{j<R}w_j(1+t_j),\\
+ a_R&=\frac{\sum_{j<R}w_j(1+t_j^2)-R}{D_R},\\
+ b_R&=\frac{2\sum_{j<R}w_jt_jd_j}{D_R}.
+\end{aligned}
+\end{equation}
+
+\lead{The joint limit.}
+Take $z=1$ and $r_j=\sup_{k\ge0}\sqrt{p_{kj}}$. To see that
+$r_j\to0$, consider the characteristic function of the
+number on $f_j$. For $x=2(1-\cos t)$ the Weyl relations
+and normal ordering give
+\[
+\begin{aligned}
+ |\langle f_j,e^{itN}f_j\rangle|
+ &=|\langle e_j,W(e^{it}-1)e_j\rangle|\\
+ &=e^{-x/2}|L_j(x)|
+\end{aligned}
+\]
+with $L_j$ the ordinary Laguerre polynomial. For fixed
+$x>0$ the expression tends to zero by the Laguerre
+asymptotic~\cite[Eq.~18.15.14]{Laguerre}. It is bounded
+by one. Fourier inversion bounds every atom by the
+mean modulus on a period, which tends to zero by
+dominated convergence. This is uniform in the outcome.
+
+For $j\le R-R^{2/3}$, Chebyshev's inequality gives
+$1-t_j\le(2R+1)/(R^{2/3}-1)^2$ for $R>1$.
+Only $o(R)$ indices are excluded. Thus the averages of
+$w_j,w_jt_j,w_jt_j^2$ all tend to one, so $a_R\to1/2$.
+Choose $R$ large and then $|s|$ small. The bound holds
+uniformly in $m>R$ and $c(s)\to1$. Total variation
+dominates each single-probability error. Conversely,
+measure either cut with equal probability and guess
+the other outcome uniformly. This gives
+$\tau_m(s)\le(1-1/m)/2$.
+\end{proof}
+
+At $s=0$ both errors vanish. The divergent displacement
+precludes a fixed energy interpretation of this test.
+
+\lead{Finite examples.}
+Twelve labels suffice to exceed the binary maximum
+$(2-\sqrt2)/4$. For $0.9999\le c<1$ the error exceeds
+$0.14726$, $0.15569$ and $0.16301$ for $m\ge12,13,14$,
+respectively. For $m\ge344$ and $0.99999\le c<1$ it
+exceeds $0.35264$. The random strategy gives upper bounds
+$11/24$ at twelve labels and $343/688$ at 344.
+These tests leave open whether fewer labels suffice.
+
+Set $z=1/\sqrt q$. For each row and all $m>R$ use
+\eqref{many:finite} with the indicated $q$.
+\[
+\begin{array}{rr|rr}
+ R & q & \text{lower bound on }a_R & \text{upper bound on }b_R\\ \hline
+ 11&3&0.1476409&3.802\\
+ 12&3&0.1561141&4.231\\
+ 13&3&0.1634799&4.662\\
+ 25&2&0.2154154&9.636\\
+ 100&1&0.3036503&42.459\\
+ 343&1&0.3542236&158.299
+\end{array}
+\]
+All bounds are strict. To compute the probabilities,
+expand $W(z)\exp(-t a^*/z)e_0$ in the number basis.
+The coefficient of $e_k$ is proportional to
+$e^t(1-qt)^k$, giving
+\[
+ p_{kj}=\frac{C_j(k)^2}{e^{1/q}q^{k+j}k!j!},\qquad
+ \sum_{j\ge0} C_j(k)\frac{t^j}{j!}=e^t(1-qt)^k .
+\]
+Iterate $C_{j+1}=[1+q(j-k)]C_j-qjC_{j-1}$ from
+$C_{-1}=0,C_0=1$. Enclose $e^{1/q}$ by its series
+through order 16 with remainder in $[0,2/(q^{17}17!)]$.
+Take $r_j$ to be the first multiple of $10^{-4}$ strictly
+above the resulting upper bound on
+$\max_{k<R}\sqrt{p_{kj}}$. Sum the probability bounds
+for $t_j$ and $d_j$. In $a_R$ use lower endpoints in the
+numerator and upper ones in the denominator. Reverse
+these choices in $b_R$.

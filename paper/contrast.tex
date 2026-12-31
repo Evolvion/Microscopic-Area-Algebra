@@ -1,0 +1,107 @@
+\subsubsection{Does a noncommuting area evade the variance bound?}
+\label{sec:contrast}
+
+The entropy argument above only treats functions of commuting
+magnetic coordinates. There is a second, more general variance
+test. We compare four coherent preparations for a positive form
+with a moving reservoir. It suffices that the
+reservoir have the same second-order response in the two scalar
+towers. The conclusion concerns variance, without an entropy
+interpretation for a noncommuting operator.
+
+Let $A$ denote area divided by $4\epsilon$, a positive self-adjoint
+operator on free Fock space tensored with a finite reservoir.
+The reference is the Fock vacuum times a faithful reservoir state
+$\theta$. Its mean is $w$. Use a normalized coherent vector
+$|\lambda f\rangle$ and a product reservoir state
+$\theta_{\lambda,f}=\theta+\lambda^2 L(f)+o_f(\lambda^2)$
+in trace norm. Test the response
+\begin{equation}\label{eq:contrast}
+ \langle A\rangle_{\lambda,f}=w-\lambda^2(s(f)+p(f))+o_f(\lambda^2),
+\end{equation}
+where $s=\mathcal S_D/\epsilon$ and $p=\mathcal P_D/\epsilon$.
+At each angular label $(j,m)$ take a common dense set of real radial
+spectral tests $u\in L^2(\mathbb R_+,dk)$, for example smooth tests
+compactly supported away from zero. Prepare $u_B,\mathrm i u_B,
+u_E,\mathrm i u_E$, using identical spectral coordinates in the two
+towers. Assume that $L$ agrees between towers at equal phases.
+The single compensating register of Appendix~\ref{sec:model} has
+this property when its target is the continuum cost $s$.
+
+\begin{theorem}[Four preparations with a reservoir]\label{th:contrast}
+Assume the frozen expectation of $A$ in $|z f\rangle\otimes\theta$
+is finite and locally bounded near $z=0$ in the complex plane for
+each such test line. This holds automatically for bounded $A$.
+If \eqref{eq:contrast} holds through angular degree $J$, then
+\begin{equation}\label{eq:variancefloor}
+ \operatorname{Var}_{0} A
+ \ge \tfrac12\operatorname{tr}\Sigma_{\le J}^2
+       -\frac{\pi^2}{4}\sum_{j=2}^J\frac1{2j+3}.
+\end{equation}
+The right hand side is asymptotic to $\pi^2 J/2$.
+Thus no single such area with finite vacuum variance can match
+the response at all degrees.
+\end{theorem}
+
+\begin{proof}
+Assume finite variance. Purify $\theta$ by a unit vector $\xi$
+and extend $A$ by the identity on the purifying space. Put
+$v=(A-w)\Omega\xi$, with $\Omega$ the Fock vacuum and tensor
+products with $\xi$ implicit where convenient. For the unnormalized
+exponential vector
+$e(z f)=\sum_{d\ge0}z^d f^{\otimes d}/\sqrt{d!}$,
+the function $A^{1/2}e(z f)\xi$ is holomorphic near zero.
+Indeed it is locally bounded, and its scalar products with vectors
+in the dense domain of $A^{1/2}$ are holomorphic by self-adjointness.
+Approximation extends this to all scalar products. The Cauchy
+formula gives the vector series, with coefficients in the graph by
+closedness. By faithfulness the same argument applies separately to
+each reservoir basis vector, since each squared norm in an eigenbasis
+is controlled by the frozen expectation divided by the corresponding
+eigenvalue.
+
+Consequently the finite matrix of the form on a normalized coherent
+vector tends to its vacuum matrix $T_0$. The reservoir contributes
+$\operatorname{tr}(T_0 L(f))$ to the quadratic coefficient. Only
+this scalar needs to agree between towers. For frozen $\theta$ the
+quadratic coefficient is
+\[
+ q(f)=\|A^{1/2}f\xi\|^2-w\|f\|^2+
+ \sqrt2\,\operatorname{Re}\langle v,f^{\otimes2}\xi\rangle .
+\]
+The first two terms cancel in $q(f)-q(\mathrm i f)$.
+
+For degree $j$ define real maps $U_j,V_j$ by the kernels
+$\sqrt{\pi/k}\,w_j(k,Rs)$ and $\sqrt{\pi/k}\,w_{j+1}(k,Rs)$,
+respectively, using the spectral functions after \eqref{eq:kernel}.
+Their products with their adjoints are $\Sigma_j$ and
+$\Sigma_{j+1}$. These identities define bounded adjoints first
+on tests. In the two phases the nonzero magnetic mean vectors per
+unit amplitude are $2U_j u$ for $u_B$ and $-2V_j u$ for
+$\mathrm i u_E$, by the coherent displacement of the position
+and momentum fields. Thus
+\begin{align*}
+ p(u_B)&=2\|U_j u\|^2,& p(\mathrm i u_B)&=0,\\
+ p(\mathrm i u_E)&=2\|V_j u\|^2,& p(u_E)&=0.
+\end{align*}
+Write $R_j=U_j^*U_j+V_j^*V_j$. Subtract the two phase differences.
+The free cost $s$ agrees between towers, as does the reservoir term.
+What remains is
+\[
+ \operatorname{Re}\left\langle v,
+ \frac{u_B^{\otimes2}-u_E^{\otimes2}}{\sqrt2}\,\xi\right\rangle
+ =-\tfrac12\langle u,R_j u\rangle .
+\]
+Both sides are continuous in $u$ after this cancellation. Extend by
+density and use a real orthonormal eigenbasis of the compact positive
+$R_j$. The difference tensors are orthonormal, including across
+angular labels. Bessel's inequality gives
+$\|v\|^2\ge\tfrac14\sum_{j=2}^J(2j+1)\operatorname{tr}R_j^2$.
+Appendix~\ref{app:kernel} bounds the difference of the two kernels
+and gives \eqref{eq:variancefloor}.
+\end{proof}
+
+Multiplication by $16\epsilon^2$ restores the variance of physical
+area. A reservoir whose own response distinguishes the four waves
+can alter the test. No bound on a physical cutoff follows without
+an independent bound on fluctuations.

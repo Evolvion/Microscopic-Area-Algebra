@@ -1,0 +1,134 @@
+\subsection{Finite length from classical brackets}\label{sec:nonlinear}
+
+There is also a question at finite deformation. Can one
+recover the length of a geodesic from brackets of averages
+on strictly nested diamonds? Here the observables are
+classical functions on the smooth boundary-graviton orbit
+of the planar vacuum. We use the Poisson bracket on that
+orbit. No identification with a finite-$c$ quantum
+commutator is assumed.
+
+For a fixed radius $v_0>0$ and increasing smooth uniformizing
+maps $U_\pm$ with positive derivative, set
+\begin{equation}\label{br:chord}
+\begin{aligned}
+ D_\pm&=\frac{U_\pm'(v_0)U_\pm'(-v_0)}
+              {[U_\pm(v_0)-U_\pm(-v_0)]^2},\\
+ \Delta\mathcal L&=-\frac c{12}\sum_\pm\log(4v_0^2D_\pm).
+\end{aligned}
+\end{equation}
+The second expression is the change from vacuum in
+length divided by $4G_3$. The relation between the interval
+length and the endpoint density $D_\pm$ also underlies the
+Liouville equation on the space of intervals
+\cite[Sec.~4]{CausalKinematics}. We give a way to extract
+the two densities using only averaged brackets.
+
+\lead{The data.}
+Choose an even smooth probability density $m$ supported
+strictly inside $(-2,2)$, positive on $[-1,1]$. For
+$0<h<v_0/6$ use two diamonds with radii $v_0+3h$ and
+$v_0+h$. In their respective averages the constituent
+radii are
+\[
+ v=v_0+h(1+x),\qquad u=v_0+h(-1+y),
+\]
+with $d\mu=m(x)m(y)\,dx\,dy$. Thus both instruments
+average inwards over width $4h$.
+Choose one null coordinate $\sigma$ and put the two centers
+at $-h/2,h/2$ in that coordinate, both at zero in the other.
+The displacement in the shifted coordinate is $h$, less
+than the radius gap $2h$. Let $B_\sigma(h)$ be half the
+Poisson bracket of the outer and inner averages of length
+in units of $4G_3$, in that order. With $\delta=2+x-y$ put
+\[
+ P=\int_{|\delta|<1}d\mu,\qquad
+ J=\int_{|\delta|<1}(1-\delta^2)\,d\mu>0 .
+\]
+
+\begin{proposition}[Recovery at finite deformation]\label{br:main}
+For either choice of shifted coordinate,
+\begin{equation}\label{br:estimate}
+ \widehat D_{\sigma,h}:=\frac{P-4B_\sigma(h)/\kappa}{2Jh^2}
+                      =D_\sigma+O(h^2).
+\end{equation}
+Inserting the two estimates in \eqref{br:chord} recovers
+$\Delta\mathcal L$ to $O(h^2)$ at any fixed smooth
+deformation. Errors at most $\varepsilon$ in each
+$B_\sigma(h)/\kappa$ add at most $2\varepsilon/(Jh^2)$
+to the error in each density. With $h$ proportional to
+$\varepsilon^{1/4}$ the length error is $O(\sqrt\varepsilon)$
+for fixed maps, radius and profile.
+\end{proposition}
+
+\begin{proof}
+In the unshifted coordinate the projected intervals are
+nested and the bracket vanishes. In the shifted one let
+\[
+\begin{aligned}
+ a&=-h/2-v,& b&=-h/2+v,\\
+ a'&=h/2-u,& b'&=h/2+u .
+\end{aligned}
+\]
+The only contributing order is $a<a'<b<b'$, equivalent
+to $|\delta|<1$ since $v+u>h$.
+Write $U=U_\sigma$. The classical formula
+\cite[Eqs.~(4.35)--(4.36)]{KM} gives
+\begin{equation}\label{br:kernel}
+\begin{aligned}
+ \frac{B_\sigma(h)}{\kappa}
+     &=\frac14\int_{|\delta|<1}(1-2q)\,d\mu ,\\
+ q&=\frac{[U(b')-U(b)][U(a')-U(a)]}
+          {[U(b)-U(a)][U(b')-U(a')]} .
+\end{aligned}
+\end{equation}
+Indeed the one-coordinate coefficient $6\pi/c$ is
+multiplied by $(4G_3)^{-2}/2=c^2/72$. The bracket is
+integrable since $0<q<1$ on this ordering. Equivalently
+one can first smear the two length functionals in their
+radii in the stress calculation of~\cite[Sec.~4.4]{KM}.
+The endpoint step functions are locally bounded, and
+the coincidence sets have measure zero.
+
+Put $[a,b]_U=\int_0^1 U'((1-z)a+zb)\,dz$. Factoring
+the two short differences in the numerator gives
+\[
+\begin{aligned}
+ q&=h^2(1-\delta^2)Z_h,\\
+ Z_h&=\frac{[b,b']_U[a,a']_U}
+              {[U(b)-U(a)][U(b')-U(a')]} .
+\end{aligned}
+\]
+Consequently $\widehat D_{\sigma,h}$ is the average of
+$Z_h$ with the fixed probability weight
+$(1-\delta^2)d\mu/J$ on the contributing set.
+At zero $Z_0=D_\sigma$. For small signed $h$ the divided
+differences are smooth with denominators bounded away from
+zero. Replacing $(h,x,y)$ by $(-h,-y,-x)$ interchanges
+the two pairs of endpoints and preserves $Z$ as well as
+the weight. Thus the average of the continued $Z_h$ is
+even. Taylor's inequality bounds the error by
+$h^2\sup|\partial_h^2 Z_h|/2$ on the compact integration
+range. The data error follows by subtraction. Since
+$D_\pm>0$, the logarithms are locally Lipschitz, proving
+the last claim.
+\end{proof}
+
+For instance take $U_+(x)=x+\lambda x^3$ near the measured
+interval, $\lambda\ge0$, with a smooth increasing extension,
+and $U_-(x)=x$. With $a=\lambda v_0^2$ the recovered length is
+\[
+ \Delta\mathcal L=-\frac c6\log\frac{1+3a}{1+a}.
+\]
+It contains a nonzero quadratic term $2ca^2/3$.
+For a numerical check take $v_0=1$, $\lambda=1/2$ and
+$m(x)$ proportional to $\exp[-1/(1-(4x/7)^2)]$ on
+$|x|<7/4$, zero outside. The exact change divided by $c$
+is $-\log(5/3)/6$. Direct quadrature of \eqref{br:kernel}
+at $h=1/16,1/32,1/64$ gives absolute errors in this ratio
+of about $5.03$, $1.25$ and $0.312$ times $10^{-5}$.
+The leading bracket $\kappa P/4$ alone carries no information
+about this deformation. The information is in its
+order-$h^2$ correction. The width here shrinks together
+with the gap, whereas the slope in Theorem~\ref{ads:main}
+takes the gap to zero at fixed width.

@@ -1,0 +1,78 @@
+\lead{Stronger bounds at finite error.}
+We can test the same matrix element using finitely many
+spatial positions and a continuous average in time.
+Table~\ref{tab:scan} gives lower bounds at larger errors.
+The weights were found numerically. Their verification
+requires neither optimality nor a frequency cutoff.
+
+Choose a row with parameter $b$. Normalize its signed
+integers $u_j$ by $w_j=u_j/\sum_i|u_i|$, and put
+$s_j=x_j/400$. Split $w_j$ equally between $\pm s_j$.
+For time take $t=v/4$ with the probability law $\mu_b$
+of \eqref{par:windowtransform}. Its second moment in $t$
+is $\tanh(b)/(16b)$ by the second derivative at zero.
+The target $K/10$ pairs with this product measure to at
+least
+\begin{equation}\label{cone:signal}
+ S_b=\frac1{20}\sum_{x_j>0}w_j
+             \left(s_j-\frac{s_j^2}2-\frac1{32b}\right).
+\end{equation}
+Indeed $K(t,s_j)=0$ for $s_j\ge0$. At negative positions
+where the weight is negative, $2s_j-s_j^2\ge1/16$, so the
+quadratic is never clipped. At positive weight clipping
+can only help. The total weight away from zero is positive.
+
+\input{conetable}
+
+At $z=|p_1|/4$ the spatial Fourier factor is
+\[
+             P(z)=\sum_j w_j\cos(x_j z/100).
+\]
+On the cone $|p_0|\ge|p_1|$, the modulus of the time
+factor is bounded by $1/\cosh b$ when $z\ge b$.
+Below that point it is at most
+$\cosh(\sqrt{b^2-z^2})/\cosh b$ by monotonicity of the
+hyperbolic cosine. Each row satisfies
+\[
+  \max_{0\le z\le b}|P(z)|\cosh\sqrt{b^2-z^2}\le 21/20 .
+\]
+Thus testing \eqref{scan:cone} divided by 10 gives
+\begin{equation}\label{cone:cost}
+ S_b\le\eta+\frac{21}{20\cosh b}\sqrt{VJ}.
+\end{equation}
+Use $\eta_f,J_f$ for a single packet as before. In
+particular at total error $10^{-4}$ the product exceeds
+$2\times10^{10}$ using 29 spatial positions.
+
+It suffices to calibrate each time-averaged operator
+against the corresponding average of $d_y$ directly.
+Apply Lemma~\ref{scan:vector}'s argument to these operators.
+Their centered norms are bounded by $B$. The same spectral
+test bounds the norm of the signed sum of vacuum vectors
+by $21\sqrt V/(20\cosh b)$ using the instantaneous variance.
+This gives \eqref{cone:cost} without exchanging a limit
+and an integral.
+
+Here are reproducible details of the finite arithmetic.
+Put $u=z^2/b^2$ and $C(v)=\cosh(b\sqrt v)$. In both
+$C(1-u)$ and $P(b\sqrt u)$ truncate the respective power
+series in $1-u$ and $u$ after degree 60. Each error is
+at most $d=2b^{122}/122!$ by a geometric tail estimate.
+Since $|P|\le1$, the product error is at most
+$d(1+C_{60}(1))<10^{-3}$. For the resulting polynomial
+$\sum_j a_j u^j$ use the degree 120 Bernstein coefficients
+\[
+        c_i=\sum_{j=0}^i a_j
+                   \binom{i}{j}\big/\binom{120}{j}.
+\]
+The Bernstein basis is nonnegative and sums to one.
+Subdivide the interval at its midpoint, taking successive
+adjacent averages of the coefficient list. The left
+and right edges of the triangle, read from the respective
+endpoints, give the two new lists by the binomial identity.
+After at most six subdivisions along any branch, every
+coefficient has modulus at most $1049/1000$. This checks
+the entire interval. Substituting $C_{60}(1)\le\cosh b$
+in the lower bound for $\sqrt{VJ}$ gives the printed
+values. The accompanying code uses integer arithmetic
+throughout this check.
