@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "Cite the paper for the scientific results. Cite the accompanying source files when using the calculations or formal proofs."
 type: software
+repository-code: https://github.com/Evolvion/Microscopic-Area-Algebra
+url: https://evolvion.github.io/Microscopic-Area-Algebra/
 license: MIT
 title: "Microscopic Area, Positive Energy and the Cost of Resolving Causal Diamonds — companion files"
 authors:
