@@ -631,3 +631,15 @@
     });
   }
 })();
+
+/* Evolvion guide interface */
+;(() => {
+  if (typeof document === 'undefined' || !document.currentScript || document.getElementById('evg-assets')) return
+  const css = document.createElement('link'), js = document.createElement('script')
+  css.id = 'evg-assets'
+  css.rel = 'stylesheet'
+  css.href = 'guide/evolvion.css?v=224e5f34b9a5'
+  js.src = 'guide/evolvion.js?v=224e5f34b9a5'
+  document.head.append(css, js)
+})()
+/* End Evolvion guide interface */

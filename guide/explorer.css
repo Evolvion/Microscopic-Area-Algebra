@@ -85,3 +85,5 @@
 @media (scripting:none) {
   .proofs .filter,.proofs #proof-jump {display:none}
 }
+
+.proofs #proof-jump select {overflow:hidden}

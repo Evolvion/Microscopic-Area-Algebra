@@ -1,4 +1,18 @@
-/* Offline review. Neither notes nor email drafts are sent by this page. */
+// The reader runs after parsing. Measure first, then wrap only formulas
+// that may outgrow a phone-width column when the viewport changes.
+;(() => {
+  const formulas = [...document.querySelectorAll('.passage p math[display="inline"]')]
+  const wide = formulas.filter((m) => m.getBoundingClientRect().width > 230)
+  for (const formula of wide) {
+    const box = document.createElement('span')
+    box.className = 'display'
+    box.style.cssText = 'display:inline-block;max-width:100%;vertical-align:middle;padding:0'
+    formula.replaceWith(box)
+    box.append(formula)
+  }
+})()
+
+;/* Offline review. Neither notes nor email drafts are sent by this page. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -269,3 +283,15 @@
   window.addEventListener('load',progress);
   window.addEventListener('scroll',progress,{passive:true});
 })();
+
+/* Evolvion guide interface */
+;(() => {
+  if (typeof document === 'undefined' || !document.currentScript || document.getElementById('evg-assets')) return
+  const css = document.createElement('link'), js = document.createElement('script')
+  css.id = 'evg-assets'
+  css.rel = 'stylesheet'
+  css.href = 'guide/evolvion.css?v=224e5f34b9a5'
+  js.src = 'guide/evolvion.js?v=224e5f34b9a5'
+  document.head.append(css, js)
+})()
+/* End Evolvion guide interface */

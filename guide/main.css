@@ -70,24 +70,24 @@
 .area-guide .paper-title cite {font:italic 1.08em var(--serif)}
 .area-guide .intro .links {margin-top:27px;align-items:center;gap:16px 21px;font-size:.975rem}
 .area-guide main .primary {font-size:1rem;padding:13px 20px}
-.area-guide .intro .rim {padding:clamp(17px,2.05vw,30px);color:#ebf9f4;background:#0c333a;border-radius:12px;box-shadow:0 2px 3px #1537380b}
-.rim-head,.rim-values,.rim-range {display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.area-guide :is(.intro, .eg-lab) .rim {padding:clamp(17px,2.05vw,30px);color:#ebf9f4;background:#0c333a;border-radius:12px;box-shadow:0 2px 3px #1537380b}
+.rim-head,:is(#eg-example, .intro) .rim-values,.rim-range {display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
 .area-guide .rim h2 {font-size:clamp(1.22rem,1.74vw,1.56rem);line-height:1.13;letter-spacing:-.02em}
-.rim .times {display:flex;gap:4px;border:1px solid #618589;border-radius:7px;padding:3px}
-.rim .times button {border-radius:4px;padding:6px 12px;color:#dcf4ec;font-size:.875rem}
-.rim .times button:hover {background:#23515a;color:white}
-.rim .times button[aria-pressed=true] {background:#d9f1e8;color:#0c373b}
+:is(#eg-example, .intro) .rim .times {display:flex;gap:4px;border:1px solid #618589;border-radius:7px;padding:3px}
+:is(#eg-example, .intro) .rim .times button {border-radius:4px;padding:6px 12px;color:#dcf4ec;font-size:.875rem}
+:is(#eg-example, .intro) .rim .times button:hover {background:#23515a;color:white}
+:is(#eg-example, .intro) .rim .times button[aria-pressed=true] {background:#d9f1e8;color:#0c373b}
 .rim svg {display:block;width:100%;height:auto;margin:8px 0 14px}
 .rim .rim-axes {stroke:#58777c;stroke-width:1;fill:none}
 .rim text {font:500 17px var(--sans);fill:#c5e1dd}
 .rim #rim-position {fill:#ffce91}
-.rim-values {border-top:1px solid #416269;padding:15px 0 0;font-weight:580;font-size:.94rem}
-.rim-values output {font:500 1.26rem/1 var(--serif);margin-left:.42em;color:#ffc589}
+:is(#eg-example, .intro) .rim-values {border-top:1px solid #416269;padding:15px 0 0;font-weight:580;font-size:.94rem}
+:is(#eg-example, .intro) .rim-values output {font:500 1.26rem/1 var(--serif);margin-left:.42em;color:#ffc589}
 .rim-range {font-size:.85rem;color:#c3dfda}
 .area-guide .rim #at-rim {font-size:.86rem;color:#d9f1e8;text-decoration:underline;text-underline-offset:.2em;padding:5px 8px}
 .area-guide .rim p {color:#d8e9e5;font-size:.923rem;line-height:1.48;margin:12px 0 0}
-.area-guide .rim a {color:#93efda}
-.area-guide .rim a:hover,.area-guide .rim #at-rim:hover {color:#ffc589}
+.area-guide :is(#eg-example, .intro) .rim a {color:#93efda}
+.area-guide :is(#eg-example, .intro) .rim a:hover,.area-guide .rim #at-rim:hover {color:#ffc589}
 .area-guide .chapters {border-block:1px solid var(--rule);display:grid;grid-template-columns:repeat(8,auto);justify-content:space-between;gap:6px 12px;padding:14px 0}
 .area-guide .chapters a {display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-size:.97rem;font-weight:570;padding:3px 0}
 .area-guide .chapters span {color:var(--rust);font:italic 1.18em var(--serif);font-variant-numeric:tabular-nums}
@@ -206,7 +206,7 @@
   .area-guide .intro h1 {max-width:12em;font-size:clamp(2.6rem,8vw,4.2rem)}
   .area-guide .intro .lead {max-width:35em;margin:18px 0 14px}
   .area-guide .intro .links {margin-top:20px}
-  .area-guide .intro .rim,.area-guide .lab {width:100%;max-width:620px;margin-inline:auto}
+  .area-guide :is(.intro, .eg-lab) .rim,.area-guide .lab {width:100%;max-width:620px;margin-inline:auto}
 }
 @media (max-width:640px) {
   .area-guide .chapters {grid-template-columns:repeat(3,auto)}
@@ -221,20 +221,20 @@
   .area-guide .chapters {grid-template-columns:1fr 1fr}
   .area-guide .chapters a {font-size:.91rem}
   .rim text {font-size:21px}
-  .rim-values {font-size:.85rem}
-  .rim-values output {font-size:1.08rem;margin-left:.2em}
+  :is(#eg-example, .intro) .rim-values {font-size:.85rem}
+  :is(#eg-example, .intro) .rim-values output {font-size:1.08rem;margin-left:.2em}
   .area-guide .proof-routes span {display:block;width:auto}
-  .area-guide .rim .times button {padding:6px 9px}
+  .area-guide :is(#eg-example, .intro) .rim .times button {padding:6px 9px}
   .area-guide #nonlinear .readings output {font-size:clamp(1.16rem,5.6vw,1.5rem)}
   .area-guide .readings.triple {grid-template-columns:1.15fr 1fr 1fr;gap:.4rem;align-items:end}
   .area-guide .readings.triple output {font-size:clamp(1.12rem,5.2vw,1.38rem)}
 }
 @media (max-width:370px) {
-  .area-guide .intro .rim {padding:14px}
+  .area-guide :is(.intro, .eg-lab) .rim {padding:14px}
   .area-guide .intro .links {font-size:.85rem;gap:9px}
   .area-guide main .primary {padding:11px 10px;font-size:.85rem}
   .area-guide .rim h2 {font-size:1.09rem}
-  .area-guide .rim .times button {padding:5px 7px}
-  .rim-values {font-size:.8rem}
-  .rim-values output {font-size:1rem}
+  .area-guide :is(#eg-example, .intro) .rim .times button {padding:5px 7px}
+  :is(#eg-example, .intro) .rim-values {font-size:.8rem}
+  :is(#eg-example, .intro) .rim-values output {font-size:1rem}
 }
